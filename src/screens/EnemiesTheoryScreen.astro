@@ -1,0 +1,19 @@
+---
+// Screen (v0.7.0): Enemies theory — Arepo's labelled editorial lens.
+import EnemiesTheory from '../components/enemies/EnemiesTheory';
+import { EnemiesNav } from '../components/enemies/shared';
+import { accent, eyebrow, h1, hero, lead } from '../components/tokens';
+---
+  <section class={hero}>
+    <p class={eyebrow}>Enemies of the People · theory</p>
+    <h1 class={h1}>The lens, <em class={accent}>labelled</em></h1>
+    <p class={lead}>
+      Deconstruction of the enemy/people binary and a Marxist account of systematic
+      integration and community resource distribution — Arepo’s stated editorial framing,
+      kept visibly separate from the tiered evidence.
+    </p>
+    <EnemiesNav current="/enemies/theory" />
+  </section>
+  <div class="mt-3">
+    <EnemiesTheory client:load />
+  </div>

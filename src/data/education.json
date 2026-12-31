@@ -1,0 +1,646 @@
+{
+  "modules": [
+    {
+      "slug": "how-government-is-layered",
+      "title": "How Government Is Layered",
+      "summary": "Federal, state, county, city and school governments — who does what, and why your streetlight and your senator live in different buildings.",
+      "minutes": 18,
+      "lessons": [
+        {
+          "slug": "five-layers",
+          "title": "The five layers",
+          "body": [
+            "Most Americans are governed by at least five layers at once: federal, state, county, city (or town), and special districts such as school boards. Each layer has its own elected officials, budget, meetings and elections — often on different dates.",
+            "POLIS organizes officials by level for exactly this reason. A broken streetlight is usually city or county; Medicaid is state-plus-federal; immigration enforcement is federal, but a county sheriff's cooperation policy is local. Routing an issue to the right layer is half of civic power."
+          ],
+          "keyTerms": [
+            {
+              "term": "federalism",
+              "definition": "Power divided between national and state governments, each with protected spheres."
+            },
+            {
+              "term": "special district",
+              "definition": "A local government for one purpose, e.g. schools, water, transit."
+            },
+            {
+              "term": "home rule",
+              "definition": "State-granted authority for cities/counties to govern local matters."
+            }
+          ],
+          "quiz": {
+            "q": "Your county school board is best described as:",
+            "options": [
+              "A federal agency",
+              "A special-purpose local government",
+              "A committee of the state legislature",
+              "A private nonprofit"
+            ],
+            "answerIndex": 1,
+            "explain": "School boards are elected local governments with their own budgets and tax authority."
+          }
+        },
+        {
+          "slug": "who-does-what",
+          "title": "Who does what: a routing guide",
+          "body": [
+            "Roads: interstates are federal-funded/state-run, arterials often county, neighborhood streets city. Police: city police inside cities, sheriff in unincorporated county, state patrol on highways. Water, zoning and permits are usually city/county.",
+            "When in doubt, check the property: inside city limits or unincorporated? That one fact decides which commission, which police, and which zoning board you deal with. In Gwinnett, Duluth residents answer to both Duluth City Hall and the county Board of Commissioners."
+          ],
+          "keyTerms": [
+            {
+              "term": "unincorporated",
+              "definition": "Land not inside any city; county is the local government."
+            },
+            {
+              "term": "zoning",
+              "definition": "Local rules for land use: residential, commercial, density, setbacks."
+            },
+            {
+              "term": "jurisdiction",
+              "definition": "The territory and topics a government legally controls."
+            }
+          ],
+          "quiz": {
+            "q": "A pothole on a neighborhood street inside Duluth city limits is primarily:",
+            "options": [
+              "Federal Highway Administration",
+              "City of Duluth public works",
+              "U.S. Senate",
+              "Georgia Supreme Court"
+            ],
+            "answerIndex": 1,
+            "explain": "Local streets inside a city are the city's responsibility."
+          }
+        },
+        {
+          "slug": "budgets-are-policy",
+          "title": "Budgets are policy with numbers",
+          "body": [
+            "Every layer passes a budget, and the budget is where values become line items: bus frequency, library hours, road resurfacing, jail staffing. Hearings and adoption votes are public, and comment periods are your leverage point.",
+            "Example: Gwinnett County's proposed FY2027 budget ($2.65B, presented Dec 1, 2026) was adopted after public comment in January 2027. Showing up before adoption matters; after adoption, you are asking for an amendment."
+          ],
+          "keyTerms": [
+            {
+              "term": "appropriation",
+              "definition": "Legal authority to spend public money for a stated purpose."
+            },
+            {
+              "term": "fiscal year",
+              "definition": "A government's 12-month budget year; may not match the calendar."
+            },
+            {
+              "term": "millage rate",
+              "definition": "Property tax rate per $1,000 of assessed value."
+            }
+          ],
+          "quiz": {
+            "q": "The best time to influence a county budget is:",
+            "options": [
+              "After adoption, at a ribbon-cutting",
+              "During proposal and public-comment period before adoption",
+              "Only on Election Day",
+              "Never; budgets are secret"
+            ],
+            "answerIndex": 1,
+            "explain": "Comment before the adoption vote can change line items."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "voting-and-elections",
+      "title": "Voting & Elections",
+      "summary": "Registration, primaries, runoffs, certification and why local elections decided by hundreds of votes run your daily life.",
+      "minutes": 20,
+      "lessons": [
+        {
+          "slug": "registration-and-id",
+          "title": "Registration, ID and deadlines",
+          "body": [
+            "Register at vote.gov or your state portal; deadlines are typically 15-30 days before an election. Georgia requires photo ID to vote in person and ID numbers for absentee ballots under SB 202 (2021).",
+            "Check registration after every move, name change or long gap. Same-day registration exists in some states, not Georgia — plan ahead."
+          ],
+          "keyTerms": [
+            {
+              "term": "voter registration",
+              "definition": "Official enrollment to vote at your current address."
+            },
+            {
+              "term": "absentee ballot",
+              "definition": "Ballot cast by mail or early, outside Election Day polling place."
+            },
+            {
+              "term": "provisional ballot",
+              "definition": "Ballot cast when eligibility is questioned, counted after verification."
+            }
+          ],
+          "quiz": {
+            "q": "In Georgia, if you move counties in October, you should:",
+            "options": [
+              "Assume registration follows you automatically",
+              "Update registration before the deadline (about 30 days before Election Day)",
+              "Vote twice to be safe",
+              "Wait four years"
+            ],
+            "answerIndex": 1,
+            "explain": "Registration is address-based; update it before the deadline."
+          }
+        },
+        {
+          "slug": "primaries-runoffs",
+          "title": "Primaries, runoffs and ranked choice",
+          "body": [
+            "Primaries choose party nominees; in one-party-dominant districts the primary is the real election. Georgia requires a majority winner, so top-two runoffs happen when nobody clears 50% — as in Ruwa Romman's June 2026 primary runoff.",
+            "Some cities use ranked-choice voting, where you rank candidates and low finishers are eliminated. The rules differ by place; POLIS tags the system on each race."
+          ],
+          "keyTerms": [
+            {
+              "term": "primary",
+              "definition": "Election choosing a party's nominee."
+            },
+            {
+              "term": "runoff",
+              "definition": "Second election between top finishers when no majority."
+            },
+            {
+              "term": "ranked-choice voting",
+              "definition": "Voters rank candidates; instant elimination rounds decide."
+            }
+          ],
+          "quiz": {
+            "q": "Georgia's majority requirement means a 45% plurality winner:",
+            "options": [
+              "Wins outright",
+              "Faces a runoff against the second-place finisher",
+              "Is appointed by the governor",
+              "Must resign"
+            ],
+            "answerIndex": 1,
+            "explain": "Georgia requires 50%+1; otherwise a runoff."
+          }
+        },
+        {
+          "slug": "certification",
+          "title": "Counting, canvass and certification",
+          "body": [
+            "Election night numbers are unofficial. Counties canvass (audit and reconcile) results, then the state certifies. Georgia certified Nov 2026 results on Nov 20, 2026 — Bottoms 54.3%, Ossoff 59.0%, Romman 66.0% in SD-7.",
+            "Certification is a ministerial duty, not a chance to overturn outcomes. Recounts and contests follow state law thresholds and courts."
+          ],
+          "keyTerms": [
+            {
+              "term": "canvass",
+              "definition": "Official review and reconciliation of election returns."
+            },
+            {
+              "term": "certification",
+              "definition": "Formal declaration that results are final."
+            },
+            {
+              "term": "recount",
+              "definition": "Re-tabulation of ballots under legal procedures."
+            }
+          ],
+          "quiz": {
+            "q": "Election-night TV totals are:",
+            "options": [
+              "Certified final results",
+              "Unofficial until canvass and certification",
+              "Decided by networks",
+              "Secret"
+            ],
+            "answerIndex": 1,
+            "explain": "Only canvass/certification makes results official."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "congress-and-lawmaking",
+      "title": "Congress & Lawmaking",
+      "summary": "How a bill becomes law, what committee chairs actually control, and how leadership transitions work (Jan 3, 2027 edition).",
+      "minutes": 22,
+      "lessons": [
+        {
+          "slug": "bill-to-law",
+          "title": "How a bill becomes law",
+          "body": [
+            "A bill is introduced, referred to committee, marked up, passed by House and Senate in identical form, then signed (or vetoed) by the president. Most bills die in committee, which is why chairs matter.",
+            "Example: the Inflation Reduction Act passed the Senate 51-50 on Aug 7, 2022 and the House 220-207 on Aug 12, and was signed Aug 16."
+          ],
+          "keyTerms": [
+            {
+              "term": "markup",
+              "definition": "Committee session amending a bill before reporting it out."
+            },
+            {
+              "term": "conference",
+              "definition": "Negotiation reconciling House and Senate versions."
+            },
+            {
+              "term": "veto",
+              "definition": "Presidential rejection; Congress can override with two-thirds."
+            }
+          ],
+          "quiz": {
+            "q": "Most bills die:",
+            "options": [
+              "On the president's desk",
+              "In committee, without a floor vote",
+              "In the Supreme Court",
+              "At the printer"
+            ],
+            "answerIndex": 1,
+            "explain": "Committee gatekeeping kills most legislation."
+          }
+        },
+        {
+          "slug": "chairs-and-gavels",
+          "title": "Committee chairs and gavels",
+          "body": [
+            "Chairs set hearings, choose witnesses, control markups and hire committee staff. When a chamber flips, every gavel changes party. On Jan 3, 2027 Democrats take both chambers: Jeffries is in line for Speaker, Schumer for Senate Majority Leader.",
+            "Accuracy matters: Schumer announced Senate chairs Dec 16, 2026; Jeffries announced House chairs Dec 10, 2026. Attributing House picks to a senator is a category error POLIS fact-checks."
+          ],
+          "keyTerms": [
+            {
+              "term": "gavel",
+              "definition": "Symbol of committee/chamber authority held by the chair/Speaker."
+            },
+            {
+              "term": "ranking member",
+              "definition": "Top minority-party member of a committee."
+            },
+            {
+              "term": "oversight",
+              "definition": "Congressional investigation of executive agencies."
+            }
+          ],
+          "quiz": {
+            "q": "Who announced incoming House committee chairs in Dec 2026?",
+            "options": [
+              "Chuck Schumer",
+              "Hakeem Jeffries, Speaker-designate",
+              "The Supreme Court",
+              "State governors"
+            ],
+            "answerIndex": 1,
+            "explain": "Jeffries announced House chairs Dec 10; Schumer announced Senate chairs Dec 16."
+          }
+        },
+        {
+          "slug": "reconciliation-and-filibuster",
+          "title": "Filibuster, cloture and reconciliation",
+          "body": [
+            "Most Senate bills need 60 votes to end debate (cloture). Budget reconciliation bills need only 51 but must be primarily fiscal. The 2025 One Big Beautiful Bill passed the Senate 51-50 via reconciliation; the American Rescue Plan did too in 2021.",
+            "Knowing the vehicle tells you the vote threshold and what amendments are allowed."
+          ],
+          "keyTerms": [
+            {
+              "term": "filibuster",
+              "definition": "Extended debate blocking a vote absent cloture."
+            },
+            {
+              "term": "cloture",
+              "definition": "Vote (usually 60) to end debate."
+            },
+            {
+              "term": "reconciliation",
+              "definition": "51-vote budget process for fiscal measures."
+            }
+          ],
+          "quiz": {
+            "q": "A reconciliation bill in the Senate needs:",
+            "options": [
+              "100 votes",
+              "A simple majority (51, or 50 plus VP)",
+              "Unanimous consent",
+              "A constitutional amendment"
+            ],
+            "answerIndex": 1,
+            "explain": "Reconciliation bypasses the 60-vote cloture threshold for fiscal bills."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "state-and-local-power",
+      "title": "State & Local Power",
+      "summary": "Governors, legislatures, county commissions and mayors — the governments that touch housing, schools, policing and roads.",
+      "minutes": 19,
+      "lessons": [
+        {
+          "slug": "governors",
+          "title": "Governors and state legislatures",
+          "body": [
+            "Governors sign/veto bills, run agencies, propose budgets and command the National Guard. Georgia's transition from Brian Kemp to Keisha Lance Bottoms in Jan 2027 — first Black woman elected governor in U.S. history — shows how one election flips agency leadership statewide.",
+            "State legislatures draw districts, set election law, fund schools and preempt (override) city ordinances. Georgia flipped its state House in Nov 2026 while Republicans kept a smaller Senate majority."
+          ],
+          "keyTerms": [
+            {
+              "term": "preemption",
+              "definition": "State law overriding local ordinances."
+            },
+            {
+              "term": "term limit",
+              "definition": "Legal cap on terms in an office (Kemp, Newsom, Whitmer in 2026)."
+            },
+            {
+              "term": "line-item veto",
+              "definition": "Governor striking individual budget items; rules vary by state."
+            }
+          ],
+          "quiz": {
+            "q": "Brian Kemp left office in Jan 2027 because:",
+            "options": [
+              "He lost a recall",
+              "Term limits; Bottoms won the 2026 election",
+              "He became president",
+              "The office was abolished"
+            ],
+            "answerIndex": 1,
+            "explain": "Kemp was term-limited; Bottoms defeated Rick Jackson."
+          }
+        },
+        {
+          "slug": "county-commissions",
+          "title": "County commissions: the workhorse layer",
+          "body": [
+            "County commissions run courts' facilities, elections administration, public health, libraries, transit and unincorporated zoning. Gwinnett's five-member board, chaired at-large by Nicole Love Hendrickson, adopts a multi-billion-dollar budget.",
+            "District commissioners like Kirkland Carden (District 1) are your route for rezonings, Flock camera policy and data-center rules."
+          ],
+          "keyTerms": [
+            {
+              "term": "board of commissioners",
+              "definition": "Elected county governing body."
+            },
+            {
+              "term": "rezoning",
+              "definition": "Changing a parcel's allowed land use, after public hearing."
+            },
+            {
+              "term": "public comment",
+              "definition": "Resident testimony entered into the official record."
+            }
+          ],
+          "quiz": {
+            "q": "A rezoning in unincorporated Gwinnett is decided by:",
+            "options": [
+              "U.S. Congress",
+              "Gwinnett Board of Commissioners after public hearing",
+              "The mayor of Atlanta",
+              "A private HOA only"
+            ],
+            "answerIndex": 1,
+            "explain": "County commission decides unincorporated zoning."
+          }
+        },
+        {
+          "slug": "mayors-and-councils",
+          "title": "Mayors, councils and city managers",
+          "body": [
+            "Strong-mayor cities (NYC, Chicago, LA) give mayors budget and agency power. Council-manager cities (Duluth, GA) hire a professional manager; the mayor presides and votes. Zohran Mamdani (NYC, from Jan 2026) and Nithya Raman (LA, from Dec 14, 2026) are strong-mayor examples; Greg Whitlock in Duluth is council-manager.",
+            "Know your form of government before you demand action from the wrong desk."
+          ],
+          "keyTerms": [
+            {
+              "term": "strong mayor",
+              "definition": "Mayor controls budget/agencies directly."
+            },
+            {
+              "term": "council-manager",
+              "definition": "Elected council hires appointed manager to run operations."
+            },
+            {
+              "term": "ordinance",
+              "definition": "Local law passed by council/commission."
+            }
+          ],
+          "quiz": {
+            "q": "Duluth, Georgia's form of government is:",
+            "options": [
+              "Strong mayor",
+              "Council-manager",
+              "Monarchy",
+              "No government"
+            ],
+            "answerIndex": 1,
+            "explain": "Duluth is council-manager; Mayor Whitlock presides with five council members."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "rights-and-courts",
+      "title": "Rights & Courts",
+      "summary": "Constitutional rights, courts at every layer, and how to tell a rights claim from a policy preference.",
+      "minutes": 21,
+      "lessons": [
+        {
+          "slug": "bill-of-rights",
+          "title": "The Bill of Rights in daily life",
+          "body": [
+            "Speech, press, assembly, religion, due process and equal protection constrain every layer of government. A city can regulate parade routes for safety; it cannot ban a viewpoint.",
+            "Rights are enforced mainly through courts, but also through public-records laws, open-meetings acts and press coverage."
+          ],
+          "keyTerms": [
+            {
+              "term": "due process",
+              "definition": "Fair procedures before government deprives life, liberty or property."
+            },
+            {
+              "term": "equal protection",
+              "definition": "Government must treat similarly situated people alike."
+            },
+            {
+              "term": "open meetings act",
+              "definition": "Law requiring public bodies to meet/decide in public."
+            }
+          ],
+          "quiz": {
+            "q": "A city council may:",
+            "options": [
+              "Ban criticism of the mayor",
+              "Set neutral time/place rules for public comment",
+              "Close all meetings permanently",
+              "Arrest journalists for reporting"
+            ],
+            "answerIndex": 1,
+            "explain": "Content-neutral rules are allowed; viewpoint bans are not."
+          }
+        },
+        {
+          "slug": "court-layers",
+          "title": "Court layers and what they decide",
+          "body": [
+            "Trial courts find facts; appellate courts review law; state supreme courts are final on state law; the U.S. Supreme Court is final on federal constitutional questions. Most cases end at trial level.",
+            "Election contests, zoning appeals and records lawsuits each have specific courts and short deadlines — calendar them."
+          ],
+          "keyTerms": [
+            {
+              "term": "jurisdiction",
+              "definition": "Court's authority over subject/territory."
+            },
+            {
+              "term": "appeal",
+              "definition": "Request for higher court to review legal errors."
+            },
+            {
+              "term": "standing",
+              "definition": "Plaintiff's concrete stake required to sue."
+            }
+          ],
+          "quiz": {
+            "q": "Final word on Georgia state law (not federal) is:",
+            "options": [
+              "U.S. Senate",
+              "Georgia Supreme Court",
+              "County commission",
+              "A jury in another state"
+            ],
+            "answerIndex": 1,
+            "explain": "State supreme courts are final on state law."
+          }
+        },
+        {
+          "slug": "records-and-transparency",
+          "title": "Public records: your superpower",
+          "body": [
+            "Open-records laws let residents request emails, contracts, budgets and bodycam policies. Georgia's Open Records Act generally requires response within three business days. Ask narrowly, in writing, and appeal denials.",
+            "POLIS accountability posts should link primary records — minutes, budgets, roll-call votes — not screenshots of claims."
+          ],
+          "keyTerms": [
+            {
+              "term": "public record",
+              "definition": "Document made/kept by government, presumptively open."
+            },
+            {
+              "term": "redaction",
+              "definition": "Removing exempt portions (e.g. private personal data)."
+            },
+            {
+              "term": "sunshine law",
+              "definition": "Open meetings/records transparency statute."
+            }
+          ],
+          "quiz": {
+            "q": "Best first step to verify a claim about a council vote:",
+            "options": [
+              "Share a viral post",
+              "Read the official minutes / roll-call record",
+              "Guess",
+              "Ask a chatbot with no sources"
+            ],
+            "answerIndex": 1,
+            "explain": "Primary records beat secondary claims."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "organizing-and-accountability",
+      "title": "Organizing & Accountability",
+      "summary": "From a broken streetlight to a budget line: issue routing, testimony, coalitions and tracking promises.",
+      "minutes": 17,
+      "lessons": [
+        {
+          "slug": "route-the-issue",
+          "title": "Route the issue, name the decider",
+          "body": [
+            "Write the ask in one sentence, name who can grant it, find the meeting or budget where it is decided, and bring evidence. Streetlight: city/county public works. Bus frequency: transit budget. Chair pick claim: check which chamber, which leader, which date.",
+            "Vague anger dissipates; routed asks accumulate into records officials must answer."
+          ],
+          "keyTerms": [
+            {
+              "term": "decider",
+              "definition": "Person/body with legal authority to grant the ask."
+            },
+            {
+              "term": "ask",
+              "definition": "Specific, winnable demand with a date."
+            },
+            {
+              "term": "escalation",
+              "definition": "Planned next steps if the first ask is ignored."
+            }
+          ],
+          "quiz": {
+            "q": "A strong civic ask includes:",
+            "options": [
+              "Only outrage",
+              "Decider, specific action, deadline, evidence",
+              "Threats",
+              "No names or dates"
+            ],
+            "answerIndex": 1,
+            "explain": "Specific routed asks get answers."
+          }
+        },
+        {
+          "slug": "testimony-that-lands",
+          "title": "Testimony that lands",
+          "body": [
+            "Two minutes: who you are, where you live, the concrete impact, the specific vote you want, and a one-page handout for the record. Personal story plus one number beats a lecture.",
+            "Coordinate speakers so each adds a new fact or constituency; repetition wastes the room's attention."
+          ],
+          "keyTerms": [
+            {
+              "term": "public hearing",
+              "definition": "Formal session for resident testimony on a proposal."
+            },
+            {
+              "term": "for the record",
+              "definition": "Entered into official minutes/files."
+            },
+            {
+              "term": "handout",
+              "definition": "One-page written version of testimony for officials."
+            }
+          ],
+          "quiz": {
+            "q": "Effective two-minute testimony leads with:",
+            "options": [
+              "Your full biography",
+              "Identity, impact, specific requested vote",
+              "Insults",
+              "Unrelated national issues"
+            ],
+            "answerIndex": 1,
+            "explain": "Impact plus a clear vote request lands."
+          }
+        },
+        {
+          "slug": "track-promises",
+          "title": "Track promises after the vote",
+          "body": [
+            "Record what was promised, by whom, by when — then check. POLIS records pages exist for this: dated actions, positions and sources for each official, 2021-2026 and forward.",
+            "Accountability is a calendar, not a mood: budget adoption dates, chair gavels on Jan 3, inaugurations, runoff deadlines. Put them in your phone."
+          ],
+          "keyTerms": [
+            {
+              "term": "accountability",
+              "definition": "Answerability of officials for promises and votes."
+            },
+            {
+              "term": "scorecard",
+              "definition": "Published tracking of officials' actions vs pledges."
+            },
+            {
+              "term": "follow-up",
+              "definition": "Scheduled check that a commitment happened."
+            }
+          ],
+          "quiz": {
+            "q": "After winning a budget line, you should:",
+            "options": [
+              "Forget it",
+              "Track spending and report back publicly",
+              "Assume implementation",
+              "Delete records"
+            ],
+            "answerIndex": 1,
+            "explain": "Implementation tracking closes the loop."
+          }
+        }
+      ]
+    }
+  ]
+}

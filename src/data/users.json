@@ -1,0 +1,118 @@
+{
+  "note": "Seed/example citizens only — no real private individuals.",
+  "users": [
+    {
+      "handle": "seed-duluth-neighbor",
+      "name": "Seed Citizen — Duluth Neighbor (example)",
+      "typology": "citizen",
+      "state": "GA",
+      "city": "duluth-ga",
+      "county": "gwinnett-ga",
+      "tags": [
+        "roads",
+        "parks"
+      ],
+      "bio": "Seed/example citizen profile for POLIS onboarding demo. Replace with real opt-in users.",
+      "joined": "2026-12-30"
+    },
+    {
+      "handle": "seed-gwinnett-organizer",
+      "name": "Seed Organizer — Gwinnett (example)",
+      "typology": "organizer",
+      "state": "GA",
+      "city": "lawrenceville-ga",
+      "county": "gwinnett-ga",
+      "tags": [
+        "transit",
+        "housing",
+        "mutual-aid"
+      ],
+      "bio": "Seed/example organizer profile.",
+      "joined": "2026-12-30"
+    },
+    {
+      "handle": "seed-local-reporter",
+      "name": "Seed Journalist — Local Beat (example)",
+      "typology": "journalist",
+      "state": "GA",
+      "city": "atlanta-ga",
+      "county": "fulton-ga",
+      "tags": [
+        "accountability",
+        "meetings"
+      ],
+      "bio": "Seed/example journalist profile; not affiliated with any outlet.",
+      "joined": "2026-12-30"
+    },
+    {
+      "handle": "seed-uga-student",
+      "name": "Seed Student — Athens (example)",
+      "typology": "student",
+      "state": "GA",
+      "city": "athens-ga",
+      "county": "clarke-ga",
+      "tags": [
+        "education",
+        "housing"
+      ],
+      "bio": "Seed/example student profile.",
+      "joined": "2026-12-30"
+    },
+    {
+      "handle": "seed-chicago-renter",
+      "name": "Seed Citizen — Chicago Renter (example)",
+      "typology": "citizen",
+      "state": "IL",
+      "city": "chicago-il",
+      "county": "cook-il",
+      "tags": [
+        "housing",
+        "transit"
+      ],
+      "bio": "Seed/example citizen profile for national expansion demo.",
+      "joined": "2026-12-30"
+    },
+    {
+      "handle": "seed-nyc-transit-rider",
+      "name": "Seed Citizen — NYC Transit Rider (example)",
+      "typology": "citizen",
+      "state": "NY",
+      "city": "new-york-ny",
+      "county": "new-york-ny",
+      "tags": [
+        "transit",
+        "childcare"
+      ],
+      "bio": "Seed/example citizen profile.",
+      "joined": "2026-12-30"
+    },
+    {
+      "handle": "seed-la-tenant",
+      "name": "Seed Organizer — LA Tenant (example)",
+      "typology": "organizer",
+      "state": "CA",
+      "city": "los-angeles-ca",
+      "county": "los-angeles-ca",
+      "tags": [
+        "housing",
+        "affordability"
+      ],
+      "bio": "Seed/example organizer profile.",
+      "joined": "2026-12-30"
+    },
+    {
+      "handle": "seed-savannah-parent",
+      "name": "Seed Citizen — Savannah Parent (example)",
+      "typology": "citizen",
+      "state": "GA",
+      "city": "savannah-ga",
+      "county": "chatham-ga",
+      "tags": [
+        "education",
+        "libraries"
+      ],
+      "bio": "Seed/example citizen profile.",
+      "joined": "2026-12-30"
+    }
+  ]
+}

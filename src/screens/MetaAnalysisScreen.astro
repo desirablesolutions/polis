@@ -1,0 +1,123 @@
+---
+// Screen (v0.9.0, Lane B): /meta/analysis — critical senior-dev report.
+// Long-form twin: docs/META_ANALYSIS.md. Scores are judgment, labeled as such.
+import { META_NAV, META_OVERALL, META_SCORES } from '../data/meta';
+import { accent, body, btn, card, chip, eyebrow, h1, h2, h3, hero, lead, mono, muted, small } from '../components/tokens';
+const verdictClass = (v: string) => v === 'fulfills' ? 'text-polis-teal border-polis-teal/60' : v === 'mostly' ? 'text-polis-gold border-polis-gold/60' : 'text-polis-rose border-polis-rose/60';
+const axioms = [
+  'A1 · The citizen is a node, not an audience. Every surface assumes agency and routes to a desk that can act.',
+  'A2 · Fact over propaganda: every claim carries source, date, and epistemic status; uncertainty is a rendered type.',
+  'A3 · Accountability is surgical: exact legal-status labels, sourced edges, right of reply — never a hit list.',
+  'A4 · Hand-ups, not handouts: consent-first, alias by default, Housing First; dignity is a schema constraint.',
+  'A5 · Rank by leverage × feasibility, never by outrage. Attention is not the currency; landed citizen acts are.',
+  'A6 · Locale is the unit of power: nation → state → county → city drill-down; seeded deep or honest scaffold.',
+  'A7 · No ads, no data sale, no fake anything. Stubs throw; empty states confess.',
+];
+const transforms = [
+  'T1 · Instrumentize(X): any civic domain X → index + methodology + equations/graph + compare/detector + data export. (Living-cost, enemies, news, hand-up all instantiate it.)',
+  'T2 · Dossier(entity): profile + 5-year record + typology tags + plane position + provenance. Officials, entities, citizens, news sources.',
+  'T3 · Ledgerize(event): money/vote/promise/offense → sourced entry with exact status label and removal/correction terms.',
+  'T4 · Packetize(need): consent-scoped intake → case packet addressed to a named official; the person sends, never the system.',
+  'T5 · Localize(surface): re-scope any instrument by locale filter + tag search; scaffold honestly where unseeded.',
+  'T6 · Receipt(claim): attach source + date + status + uncertainty band; render the band next to the number it touches.',
+];
+---
+<section class={hero}>
+  <p class={eyebrow}>Meta · analysis · critical report</p>
+  <h1 class={h1}>Concept 8.5, instrument <em class={accent}>6.2</em></h1>
+  <p class={lead}>
+    {META_OVERALL.note} Author intent — a civic instrument for responsible citizenry,
+    fact over propaganda, hand-ups, surgical accountability — is legible and largely
+    honored by the build. What is missing is not vision; it is live identity, editorial
+    process, and funded humans. Scores below are senior-dev judgment, argued point by point.
+  </p>
+  <nav aria-label="Meta sections" class="flex flex-wrap gap-1.5">
+    {META_NAV.map((n) => <a href={n.href} aria-current={n.href === '/meta/analysis' ? 'page' : undefined} class={`${btn} bevel-btn ${n.href === '/meta/analysis' ? 'border-polis-rose/60 text-polis-rose' : ''}`}>{n.label}</a>)}
+  </nav>
+</section>
+
+<section class="mt-4" aria-label="Scores">
+  <p class={eyebrow}>Point by point · fulfills / falls short / fails</p>
+  <h2 class={`${h2} mt-1`}>Scores, <em class={accent}>with receipts</em></h2>
+  <div class="mt-3 flex flex-col gap-2">
+    {META_SCORES.map((s) => (
+      <article class={`${card} bevel-card`}>
+        <p class="flex flex-wrap items-center gap-2">
+          <span class={`${mono} text-[18px] font-bold ${s.score >= 8 ? 'text-polis-teal' : s.score >= 6 ? 'text-polis-gold' : 'text-polis-rose'}`}>{s.score}/10</span>
+          <strong>{s.dimension}</strong>
+          <span class={`${chip} ${verdictClass(s.verdict)}`}>{s.verdict}</span>
+        </p>
+        <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-polis-border" role="img" aria-label={`${s.dimension}: ${s.score} of 10`}>
+          <div class="h-full rounded-full" style={`width:${s.score * 10}%;background:linear-gradient(90deg,var(--polis-plum),#c94f83)`}></div>
+        </div>
+        <p class={`${body} ${muted} mt-2`}>{s.note}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<section class={`${card} bevel-card mt-5`} aria-label="User intent vs author intent">
+  <p class={eyebrow}>Intent audit</p>
+  <h2 class={`${h2} mt-1`}>Whose intent does it <em class={accent}>serve</em>?</h2>
+  <p class={`${body} ${muted} mt-2`}>
+    <strong class="text-polis-text">Author intent (Arepo):</strong> a civic instrument that makes responsible
+    citizenry the default — fact over propaganda, hand-ups over handouts, surgical accountability
+    over vibes. Verdict: <em>fulfilled in grammar, pending in operations.</em> The typology system
+    itself encodes the ethics; a contributor cannot easily build a dishonest surface inside it.
+  </p>
+  <p class={`${body} ${muted} mt-2`}>
+    <strong class="text-polis-text">User intent (resident, 11pm, phone):</strong> "What is happening, who decides,
+    what can I do before the deadline, who can help me?" Verdict: <em>partially served.</em> Deadlines,
+    meetings, budget, and crisis lines answer it; the 60-route control room and local-only actions
+    tax it. First-run progressive disclosure is the highest-leverage UX fix in the system.
+  </p>
+  <p class={`${body} ${muted} mt-2`}>
+    <strong class="text-polis-text">Adversary intent:</strong> brigading, impersonation, defamation-by-submission,
+    node capture. Verdict: <em>currently unopposed</em> because nothing is server-side — safe by absence,
+    not by design. Auth day is adversary day; plan moderation and legal before, not after.
+  </p>
+</section>
+
+<section class="mt-5" aria-label="Generative grammar">
+  <p class={eyebrow}>Reverse-engineered metaprogram</p>
+  <h2 class={`${h2} mt-1`}>The grammar that <em class={accent}>generates</em> POLIS</h2>
+  <p class={`${body} ${muted} mt-2`}>
+    POLIS reads as the output of a small generative grammar. State the axioms and transforms,
+    and new surfaces (this /meta section included) fall out by instantiation rather than invention.
+  </p>
+  <article class={`${card} bevel-card mt-3`}>
+    <h3 class={h3}>Axioms</h3>
+    <ul class={`${body} ${muted} mt-2 list-disc space-y-1.5 pl-5`}>
+      {axioms.map((a) => <li>{a}</li>)}
+    </ul>
+  </article>
+  <article class={`${card} bevel-card mt-3`}>
+    <h3 class={h3}>Typologies (the nouns)</h3>
+    <p class={`${body} ${muted} mt-2`}>
+      Locale (nation/state/county/city) · Node (citizen/official/entity, 15-type tags) ·
+      Instrument (index/methodology/equations/detector/data) · Ledger entry · Case file ·
+      Packet · Post/action · Source · Sector. Every route is a typology instance at a locale scope.
+    </p>
+  </article>
+  <article class={`${card} bevel-card mt-3`}>
+    <h3 class={h3}>Transforms (the verbs)</h3>
+    <ul class={`${body} ${muted} mt-2 list-disc space-y-1.5 pl-5`}>
+      {transforms.map((t) => <li>{t}</li>)}
+    </ul>
+    <p class={`${small} ${muted} mt-2`}>
+      Production rule of the whole system: <span class={mono}>Surface := Instrumentize(Domain) ∘ Localize ∘ Receipt</span>,
+      rendered through registry-as-data. A feature that cannot be expressed in the grammar is
+      either a grammar extension (argue it in SPEC) or it does not belong.
+    </p>
+  </article>
+</section>
+
+<section class={`${card} bevel-card mt-5 border-polis-gold/50`} aria-label="Verdict">
+  <p class={eyebrow}>Verdict</p>
+  <p class={`${body} mt-2`}>
+    Ship the humans, then the identity, then the federation — in that order. Fund an editor/moderator
+    before a database; write the correction SLA before the comment system; recruit a second operator
+    before a second county. The code is ahead of the institution. Close that gap and the 6.2 becomes
+    the 8.5 the concept already earns. Long-form: <span class={mono}>docs/META_ANALYSIS.md</span>.
+  </p>
+</section>

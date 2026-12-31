@@ -1,0 +1,82 @@
+[
+ {
+  "title": "Budget comment submitted — confirmation 90164",
+  "when": "Submitted Dec 29, 2026 · adoption Jan 5, 2027",
+  "level": "county",
+  "virtual": true,
+  "score": 25,
+  "who": "Chair Hendrickson / BOC",
+  "link": "https://www.gwinnettcounty.gov/government/departments/board-of-commissioners/meetings",
+  "kind": "win"
+ },
+ {
+  "title": "Gwinnett Democrats general meeting (virtual)",
+  "when": "Thu Jan 7, 2027 · 7pm",
+  "level": "county",
+  "virtual": true,
+  "score": 20,
+  "who": "Gwinnett Democrats",
+  "link": "https://www.mobilize.us/georgiademocrats/?country=US&state=GA",
+  "kind": "action"
+ },
+ {
+  "title": "Georgia Equality advocacy training (Zoom)",
+  "when": "Sat Jan 23, 2027 · 11:30am",
+  "level": "state",
+  "virtual": true,
+  "score": 20,
+  "who": "Georgia Equality",
+  "link": "https://secure.ngpvan.com/40mOpelgK0609NVGBG6n3w2",
+  "kind": "action"
+ },
+ {
+  "title": "Apply to serve on a county board",
+  "when": "January appointment season",
+  "level": "county",
+  "virtual": true,
+  "score": 18,
+  "who": "Commissioner Carden (District 1)",
+  "link": "https://www.gwinnettcounty.gov/government/departments/board-of-commissioners/about",
+  "kind": "action"
+ },
+ {
+  "title": "Duluth City Council — matters from citizens",
+  "when": "Mon Jan 11, 2027 · 6pm",
+  "level": "city",
+  "virtual": false,
+  "score": 16,
+  "who": "Mayor Whitlock + Council",
+  "link": "https://www.duluthga.net/government/mayor___city_council/index.php",
+  "kind": "action"
+ },
+ {
+  "title": "Atlanta DSA convention — Gwinnett Branch seats",
+  "when": "Sat Jan 16, 2027 · 2–6pm Atlanta",
+  "level": "county",
+  "virtual": false,
+  "score": 18,
+  "who": "Atlanta DSA",
+  "link": "https://atldsa.org/2027-convention/",
+  "kind": "action"
+ },
+ {
+  "title": "Fair Districts GA virtual town hall",
+  "when": "Tue Jan 19, 2027 · 7pm",
+  "level": "state",
+  "virtual": true,
+  "score": 15,
+  "who": "Fair Districts GA",
+  "link": "https://www.eventbrite.com/e/fair-districts-ga-virtual-town-hall-the-moment-is-now-time-for-change-tickets-2007324322083?aff=ebdssbdestsearch",
+  "kind": "action"
+ },
+ {
+  "title": "First open-records request + publish log",
+  "when": "Days 14–30",
+  "level": "county",
+  "virtual": true,
+  "score": 16,
+  "who": "County Clerk / custodian",
+  "link": "https://law.justia.com/codes/georgia/2018/title-50/chapter-18/article-4/section-50-18-71/",
+  "kind": "action"
+ }
+]

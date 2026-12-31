@@ -1,0 +1,20 @@
+---
+// Screen (v0.6.0): Flourishing-Deficit / Untenability Detector. Registry owns route.
+import DetectorExplorer from '../components/living-cost/DetectorExplorer';
+import LivingCostNav from '../components/living-cost/LivingCostNav';
+import { accent, eyebrow, h1, hero, lead } from '../components/tokens';
+---
+  <section class={hero}>
+    <p class={eyebrow}>Living-Cost Observatory · detector</p>
+    <h1 class={h1}>The untenability <em class={accent}>detector</em></h1>
+    <p class={lead}>
+      Every locale ranked by its flourishing deficit — the distance from a full-time
+      minimum wage to a life with rest, saving, and slack in it. Red means the wage
+      does not cover even the minimal basket: untenable without debt, transfers,
+      extra jobs, or going without, however legal the wage is.
+    </p>
+    <LivingCostNav current="/living-cost/detector" />
+  </section>
+  <div class="mt-3">
+    <DetectorExplorer client:load />
+  </div>

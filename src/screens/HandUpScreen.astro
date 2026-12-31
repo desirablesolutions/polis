@@ -1,0 +1,207 @@
+---
+// Screen (v0.8.0): Hand-Up — homelessness response with dignity.
+// Route/title/Layout owned by src/routes/registry.ts + [...path].astro.
+// Data contract (Lane A): src/data/handup.ts exports HANDUP_STATS,
+// HANDUP_SECTORS, HANDUP_RESOURCES. Field access below is normalized defensively so minor naming
+// variants in the data lane do not break this screen.
+import { HANDUP_STATS, HANDUP_SECTORS as SECTORS, HANDUP_RESOURCES as RESOURCES } from '../data/handup';
+import {
+  accent, body, btn, btnPrimary, card, chipGold, chipRose, chipTeal, eyebrow,
+  grid2, grid3, h1, h2, h3, hero, lead, link, mono, muted, small,
+} from '../components/tokens';
+
+type Any = Record<string, any>;
+const asArray = (v: any): Any[] =>
+  Array.isArray(v) ? v : v && typeof v === 'object'
+    ? Object.entries(v).map(([k, val]) =>
+        val && typeof val === 'object' ? { id: k, ...val } : { id: k, value: val })
+    : [];
+const pick = (o: Any, ...keys: string[]) => {
+  for (const k of keys) if (o?.[k] !== undefined && o?.[k] !== null && o?.[k] !== '') return o[k];
+  return undefined;
+};
+
+const stats = asArray(HANDUP_STATS as any).map((s) => ({
+  id: String(pick(s, 'id', 'key', 'slug') ?? pick(s, 'label', 'name', 'title') ?? 'stat'),
+  label: String(pick(s, 'label', 'name', 'title') ?? 'Indicator'),
+  value: pick(s, 'value', 'display', 'figure', 'count'),
+  unit: pick(s, 'unit', 'suffix'),
+  note: pick(s, 'note', 'blurb', 'description', 'context', 'detail'),
+  source: pick(s, 'source', 'sourceName'),
+  sourceUrl: pick(s, 'sourceUrl', 'url', 'href'),
+  asOf: [pick(s, 'scope'), pick(s, 'asOf', 'date', 'year', 'period')].filter(Boolean).join(' · ') || undefined,
+}));
+const sectors = asArray(SECTORS as any).map((s) => ({
+  id: String(pick(s, 'id', 'key', 'slug') ?? pick(s, 'label', 'name', 'title') ?? 'sector'),
+  label: String(pick(s, 'label', 'name', 'title') ?? 'Support'),
+  blurb: pick(s, 'plainNeed', 'blurb', 'description', 'note', 'detail'),
+  firstStep: pick(s, 'firstStep'),
+}));
+const resources = asArray(RESOURCES as any).map((r) => ({
+  id: String(pick(r, 'id', 'key', 'slug') ?? pick(r, 'name', 'label', 'title') ?? 'resource'),
+  name: String(pick(r, 'name', 'label', 'title', 'org', 'organization') ?? 'Resource'),
+  blurb: pick(r, 'blurb', 'description', 'note', 'detail', 'services'),
+  phone: pick(r, 'phone', 'tel', 'call'),
+  url: pick(r, 'url', 'href', 'website'),
+  hours: pick(r, 'hours', 'availability') ?? (r.verified ? `Verified: ${r.verified}` : undefined),
+  category: Array.isArray(r.tags) ? r.tags.slice(0, 3).join(' · ') : pick(r, 'category', 'kind', 'type'),
+  area: pick(r, 'scope', 'area', 'locale', 'coverage', 'location'),
+}));
+
+const subroutes = [
+  { href: '/handup/intake', title: 'Intake — tell it once, on your terms', body: 'Consent-first, alias by default, coarse locale only. Builds a case packet addressed to an official you choose. It never sends anything — you do, if and when you decide.' },
+  { href: '/handup/academy', title: 'Academy — skills toward income', body: 'Short, practical learning paths tied to real work: digital basics, trades readiness, and the paperwork of getting hired, without prerequisites that screen people out.' },
+  { href: '/handup/phaneron', title: 'Phaneron — make the need visible', body: 'The public picture: where need concentrates, what capacity exists, and where the gaps are — aggregate and anonymous, never a map of where a person sleeps.' },
+  { href: '/handup/tracker', title: 'Tracker — follow your case', body: 'Your cases on this device only: draft → consented → sent by you → acknowledged → referred → housed / working, with follow-up dates and an outcome log you control.' },
+];
+const nav = [
+  { href: '/handup', label: 'Hand-Up' },
+  { href: '/handup/intake', label: 'Intake' },
+  { href: '/handup/academy', label: 'Academy' },
+  { href: '/handup/phaneron', label: 'Phaneron' },
+  { href: '/handup/tracker', label: 'Tracker' },
+];
+---
+  <section class={hero}>
+    <p class={eyebrow}>Hand-Up · housing first, dignity always</p>
+    <h1 class={h1}>A hand up, <em class={accent}>not a handout line</em></h1>
+    <p class={lead}>
+      People without housing are neighbors without a door that locks — not a problem
+      category. Hand-Up starts from <strong>Housing First</strong>: a stable home is the
+      platform everything else stands on, not a prize for passing tests first. No
+      sobriety, employment, or paperwork preconditions; support wraps around the
+      person, at their pace, with their consent.
+    </p>
+    <nav aria-label="Hand-Up sections" class="flex flex-wrap gap-1.5">
+      {nav.map((n) => (
+        <a href={n.href} aria-current={n.href === '/handup' ? 'page' : undefined}
+           class={`${btn} bevel-btn ${n.href === '/handup' ? 'border-polis-rose/60 text-polis-rose' : ''}`}>{n.label}</a>
+      ))}
+    </nav>
+  </section>
+
+  <section class={`${card} bevel-card mt-3 border-polis-rose/50`} aria-label="Crisis help, right now">
+    <p class={eyebrow}>Need help tonight?</p>
+    <h2 class={`${h2} mt-1`}>Crisis lines — free, confidential, 24/7</h2>
+    <div class={`${grid2} mt-3`}>
+      <p class={body}><a class={`${link} text-[16px]`} href="tel:211">Call 2-1-1</a><br />
+        <span class={muted}>United Way 211 — local shelter, food, rent and utility help, coordinated entry.</span></p>
+      <p class={body}><a class={`${link} text-[16px]`} href="tel:988">Call or text 9-8-8</a><br />
+        <span class={muted}>Suicide &amp; Crisis Lifeline — emotional distress, any hour, no judgment.</span></p>
+      <p class={body}><a class={`${link} text-[16px]`} href="tel:+18007997233">1-800-799-7233</a><br />
+        <span class={muted}>National Domestic Violence Hotline — or text <strong>START</strong> to 88788. Safety planning included.</span></p>
+      <p class={body}><a class={`${link} text-[16px]`} href="tel:911">Call 9-1-1</a><br />
+        <span class={muted}>Immediate danger to life. If calling is unsafe, text-to-911 works in many Georgia counties.</span></p>
+    </div>
+    <p class={`${small} ${muted} mt-3`}>
+      Veterans: dial 988 then press 1. LGBTQ youth: Trevor Project 1-866-488-7386.
+      You do not need to complete any form here to use these lines.
+    </p>
+  </section>
+
+  <section class="mt-4" aria-label="Start here">
+    <div class={grid2}>
+      {subroutes.map((s) => (
+        <article class={`${card} bevel-card`}>
+          <h2 class={h3}><a class={link} href={s.href}>{s.title}</a></h2>
+          <p class={`${body} ${muted} mt-1`}>{s.body}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="mt-5" aria-label="The picture in numbers">
+    <p class={eyebrow}>The picture in numbers</p>
+    <h2 class={`${h2} mt-1`}>What the <em class={accent}>counts</em> say — and what they miss</h2>
+    <p class={`${body} ${muted} mt-1`}>
+      Point-in-time counts undercount: they miss people doubled up, in cars, in
+      motels, or avoiding being found. Treat every figure as a floor, not a ceiling.
+      Why the math breaks is priced locale by locale in the
+      <a class={link} href="/living-cost">Living-Cost Observatory</a> — when full-time
+      work cannot cover the minimal basket, homelessness is an arithmetic outcome,
+      not a character one.
+    </p>
+    {stats.length > 0 ? (
+      <div class={`${grid3} mt-3`}>
+        {stats.map((s) => (
+          <article class={`${card} bevel-card`}>
+            <p class={`${mono} text-[24px] font-bold leading-none text-polis-gold`}>
+              {s.value !== undefined ? String(s.value) : '—'}{s.unit ? <span class="text-[13px]"> {String(s.unit)}</span> : null}
+            </p>
+            <h3 class={`${h3} mt-2`}>{s.label}</h3>
+            {s.note ? <p class={`${small} ${muted} mt-1`}>{String(s.note)}</p> : null}
+            <p class={`${small} ${muted} mt-2`}>
+              {s.asOf ? <span class={chipGold}>{String(s.asOf)}</span> : null}{' '}
+              {s.sourceUrl
+                ? <a class={link} href={String(s.sourceUrl)} rel="noopener noreferrer" target="_blank">{s.source ? String(s.source) : 'Source'}</a>
+                : s.source ? String(s.source) : null}
+            </p>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <p class={`${card} bevel-card ${body} ${muted} mt-3`}>Statistics are being seeded; the crisis lines and intake above work regardless.</p>
+    )}
+  </section>
+
+  <section class="mt-5" aria-label="Support sectors">
+    <p class={eyebrow}>Support sectors</p>
+    <h2 class={`${h2} mt-1`}>One person, <em class={accent}>whole life</em></h2>
+    <p class={`${body} ${muted} mt-1`}>
+      Housing rarely arrives alone — it comes with health, documents, income, and
+      safety attached. Pick any sector to start an intake with it pre-selected;
+      you choose what is shared, section by section.
+    </p>
+    <div class={`${grid3} mt-3`}>
+      {sectors.map((s) => (
+        <article class={`${card} bevel-card`}>
+          <h3 class={h3}>{s.label}</h3>
+          {s.blurb ? <p class={`${small} ${muted} mt-1`}>{String(s.blurb)}</p> : null}
+          {s.firstStep ? <p class={`${small} ${muted} mt-1`}><strong class="text-polis-teal">First step:</strong> {String(s.firstStep)}</p> : null}
+          <p class="mt-2"><a class={btn} href={`/handup/intake?sector=${encodeURIComponent(s.id)}`}>Start with {s.label}</a></p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="mt-5" aria-label="Resources">
+    <p class={eyebrow}>Resources</p>
+    <h2 class={`${h2} mt-1`}>Doors that <em class={accent}>open</em></h2>
+    <div class="mt-3 flex flex-col gap-3">
+      {resources.map((r) => (
+        <article class={`${card} bevel-card`}>
+          <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+            <h3 class={h3}>{r.name}</h3>
+            {r.category ? <span class={chipTeal}>{String(r.category)}</span> : null}
+            {r.area ? <span class={chipRose}>{String(r.area)}</span> : null}
+          </div>
+          {r.blurb ? <p class={`${body} ${muted} mt-1`}>{String(r.blurb)}</p> : null}
+          <p class={`${small} mt-2 flex flex-wrap gap-x-4 gap-y-1`}>
+            {r.phone ? <a class={link} href={`tel:${String(r.phone).replace(/[^+\d]/g, '')}`}>{String(r.phone)}</a> : null}
+            {r.url ? <a class={link} href={String(r.url)} rel="noopener noreferrer" target="_blank">Website</a> : null}
+            {r.hours ? <span class={muted}>{String(r.hours)}</span> : null}
+          </p>
+        </article>
+      ))}
+      {resources.length === 0 ? (
+        <p class={`${card} bevel-card ${body} ${muted}`}>Resource listings are being seeded — 2-1-1 above can route you today.</p>
+      ) : null}
+    </div>
+  </section>
+
+  <section class={`${card} bevel-card mt-5`} aria-label="Your rights here">
+    <p class={eyebrow}>Your rights here</p>
+    <h2 class={`${h2} mt-1`}>Consent is the whole design</h2>
+    <ul class={`${body} ${muted} mt-2 list-disc space-y-1.5 pl-5`}>
+      <li><strong class="text-polis-text">Alias by default.</strong> Use any name; a legal name is never required to ask for help here.</li>
+      <li><strong class="text-polis-text">Coarse locale only.</strong> City or county — never an exact location, never where you sleep.</li>
+      <li><strong class="text-polis-text">Nothing is sent for you.</strong> Intake builds a packet on this device; sending it is your act, to an official you pick.</li>
+      <li><strong class="text-polis-text">Export and delete anytime.</strong> Your cases live in this browser's storage and nowhere else.</li>
+      <li><strong class="text-polis-text">Story optional.</strong> Needs and asks stand on their own; no one must perform hardship to deserve housing.</li>
+    </ul>
+    <p class="mt-3 flex flex-wrap gap-2">
+      <a class={`${btnPrimary} bevel-btn`} href="/handup/intake">Begin intake</a>
+      <a class={`${btn} bevel-btn`} href="/handup/tracker">Open my tracker</a>
+      <a class={`${btn} bevel-btn`} href="/living-cost">Living-Cost Observatory</a>
+    </p>
+  </section>

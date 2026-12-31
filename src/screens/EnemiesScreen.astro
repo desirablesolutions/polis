@@ -1,0 +1,20 @@
+---
+// Screen (v0.7.0): Enemies of the People — case-file ledger.
+// Route/title/Layout owned by src/routes/registry.ts + [...path].astro.
+import EnemiesIndex from '../components/enemies/EnemiesIndex';
+import { EnemiesNav } from '../components/enemies/shared';
+import { accent, eyebrow, h1, hero, lead } from '../components/tokens';
+---
+  <section class={hero}>
+    <p class={eyebrow}>Enemies of the People · case files</p>
+    <h1 class={h1}>Named to be <em class={accent}>cured,</em> not condemned</h1>
+    <p class={lead}>
+      Dossiers on conduct that harms the commons — every claim tiered, sourced, and answered
+      by a right of reply printed on the file itself. Grace first, surgery where needed,
+      exoneration in public when earned.
+    </p>
+    <EnemiesNav current="/enemies" />
+  </section>
+  <div class="mt-3">
+    <EnemiesIndex client:load />
+  </div>

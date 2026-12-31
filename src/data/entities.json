@@ -1,0 +1,309 @@
+{
+  "entities": [
+    {
+      "slug": "gwinnett-county-gov",
+      "name": "Gwinnett County Government",
+      "handle": "gwinnettgov",
+      "typology": "agency",
+      "state": "GA",
+      "city": "lawrenceville-ga",
+      "tags": [
+        "budget",
+        "transit",
+        "public-safety",
+        "meetings"
+      ],
+      "bio": "County government for 983k residents; Board of Commissioners chaired by Nicole Love Hendrickson. Proposed FY2027 budget $2.65B, adoption Jan 5, 2027.",
+      "links": {
+        "official": "https://www.gwinnettcounty.gov"
+      }
+    },
+    {
+      "slug": "gcps",
+      "name": "Gwinnett County Public Schools",
+      "handle": "gcps",
+      "typology": "school",
+      "state": "GA",
+      "city": "lawrenceville-ga",
+      "tags": [
+        "education",
+        "youth"
+      ],
+      "bio": "One of Georgia's largest school districts; Board of Education chaired by Dr. Tarece Johnson-Morgan (District V) as of Dec 2026.",
+      "links": {
+        "official": "https://www.gcpsk12.org"
+      }
+    },
+    {
+      "slug": "atlanta-dsa",
+      "name": "Atlanta Democratic Socialists of America",
+      "handle": "atlantadsa",
+      "typology": "nonprofit",
+      "state": "GA",
+      "city": "atlanta-ga",
+      "tags": [
+        "labor",
+        "housing",
+        "mutual-aid"
+      ],
+      "bio": "Metro Atlanta chapter of Democratic Socialists of America; electoral and mutual-aid organizing.",
+      "links": {
+        "official": "https://atldsa.org"
+      }
+    },
+    {
+      "slug": "georgia-equality",
+      "name": "Georgia Equality",
+      "handle": "georgiaequality",
+      "typology": "nonprofit",
+      "state": "GA",
+      "city": "atlanta-ga",
+      "tags": [
+        "lgbtq-rights",
+        "voting-rights"
+      ],
+      "bio": "Statewide LGBTQ advocacy organization founded 1995.",
+      "links": {
+        "official": "https://georgiaequality.org"
+      }
+    },
+    {
+      "slug": "aclu-georgia",
+      "name": "ACLU of Georgia",
+      "handle": "acluofgeorgia",
+      "typology": "nonprofit",
+      "state": "GA",
+      "city": "atlanta-ga",
+      "tags": [
+        "voting-rights",
+        "policing",
+        "immigration"
+      ],
+      "bio": "Georgia affiliate of the ACLU; voting-rights and civil-liberties litigation.",
+      "links": {
+        "official": "https://www.acluga.org"
+      }
+    },
+    {
+      "slug": "fair-fight",
+      "name": "Fair Fight Action",
+      "handle": "fairfight",
+      "typology": "nonprofit",
+      "state": "GA",
+      "city": "atlanta-ga",
+      "tags": [
+        "voting-rights"
+      ],
+      "bio": "Voting-rights organization founded by Stacey Abrams after 2018 governor race.",
+      "links": {
+        "official": "https://fairfight.com"
+      }
+    },
+    {
+      "slug": "ride-gwinnett",
+      "name": "Ride Gwinnett",
+      "handle": "ridegwinnett",
+      "typology": "agency",
+      "state": "GA",
+      "city": "lawrenceville-ga",
+      "tags": [
+        "transit",
+        "infrastructure"
+      ],
+      "bio": "Gwinnett County transit system (local/express bus, paratransit, microtransit pilots).",
+      "links": {
+        "official": "https://www.gwinnettcounty.com/government/departments/transportation/ride-gwinnett"
+      }
+    },
+    {
+      "slug": "duluth-city-gov",
+      "name": "City of Duluth, Georgia",
+      "handle": "cityofduluthga",
+      "typology": "agency",
+      "state": "GA",
+      "city": "duluth-ga",
+      "tags": [
+        "zoning",
+        "parks",
+        "meetings"
+      ],
+      "bio": "Council-manager city in Gwinnett; Mayor Greg Whitlock, council meets second Monday monthly.",
+      "links": {
+        "official": "https://www.duluthga.net"
+      }
+    },
+    {
+      "slug": "gwinnett-library",
+      "name": "Gwinnett County Public Library",
+      "handle": "gwinnettlib",
+      "typology": "library",
+      "state": "GA",
+      "city": "lawrenceville-ga",
+      "tags": [
+        "libraries",
+        "education",
+        "broadband"
+      ],
+      "bio": "County public library system, 15 branches.",
+      "links": {
+        "official": "https://www.gwinnettpl.org"
+      }
+    },
+    {
+      "slug": "example-main-street-bakery",
+      "name": "EXAMPLE: Main Street Bakery (seed business)",
+      "handle": "examplebakery",
+      "typology": "business",
+      "state": "GA",
+      "city": "duluth-ga",
+      "tags": [
+        "small-business"
+      ],
+      "bio": "Seed example business profile showing how a local shop appears in POLIS. Not a real endorsement or listing; replace with verified businesses.",
+      "links": {
+        "official": null
+      }
+    },
+    {
+      "slug": "example-duluth-auto-repair",
+      "name": "EXAMPLE: Duluth Auto Repair (seed business)",
+      "handle": "exampleautorepair",
+      "typology": "business",
+      "state": "GA",
+      "city": "duluth-ga",
+      "tags": [
+        "small-business"
+      ],
+      "bio": "Seed example business profile for UI demonstration, clearly labeled. Replace with verified businesses before public launch.",
+      "links": {
+        "official": null
+      }
+    },
+    {
+      "slug": "ajc",
+      "name": "The Atlanta Journal-Constitution",
+      "handle": "ajc",
+      "typology": "media",
+      "state": "GA",
+      "city": "atlanta-ga",
+      "tags": [
+        "accountability"
+      ],
+      "bio": "Metro Atlanta's major daily newspaper.",
+      "links": {
+        "official": "https://www.ajc.com"
+      }
+    },
+    {
+      "slug": "gwinnett-daily-post",
+      "name": "Gwinnett Daily Post",
+      "handle": "gwinnettdailypost",
+      "typology": "media",
+      "state": "GA",
+      "city": "lawrenceville-ga",
+      "tags": [
+        "accountability",
+        "meetings"
+      ],
+      "bio": "Gwinnett County local newspaper.",
+      "links": {
+        "official": "https://www.gwinnettdailypost.com"
+      }
+    },
+    {
+      "slug": "afl-cio-georgia",
+      "name": "Georgia AFL-CIO",
+      "handle": "georgiaaflcio",
+      "typology": "union",
+      "state": "GA",
+      "city": "atlanta-ga",
+      "tags": [
+        "labor"
+      ],
+      "bio": "State federation of labor unions.",
+      "links": {
+        "official": "https://www.georgiaaflcio.org"
+      }
+    },
+    {
+      "slug": "mutual-aid-atlanta",
+      "name": "Mutual Aid Atlanta (example network)",
+      "handle": "mutualaidatl",
+      "typology": "mutual-aid",
+      "state": "GA",
+      "city": "atlanta-ga",
+      "tags": [
+        "mutual-aid",
+        "food-access"
+      ],
+      "bio": "Seed profile for mutual-aid networks in metro Atlanta; verify current chapters before outreach.",
+      "links": {
+        "official": null
+      }
+    },
+    {
+      "slug": "league-women-voters-ga",
+      "name": "League of Women Voters of Georgia",
+      "handle": "lwvga",
+      "typology": "nonprofit",
+      "state": "GA",
+      "city": "atlanta-ga",
+      "tags": [
+        "voting-rights",
+        "education"
+      ],
+      "bio": "Nonpartisan voter education and registration.",
+      "links": {
+        "official": "https://lwvga.org"
+      }
+    },
+    {
+      "slug": "dsa-national",
+      "name": "Democratic Socialists of America",
+      "handle": "dsa",
+      "typology": "nonprofit",
+      "state": "NY",
+      "city": "new-york-ny",
+      "tags": [
+        "labor",
+        "housing"
+      ],
+      "bio": "National democratic socialist organization; chapters incl. Atlanta and NYC (Mamdani/Raman milieu).",
+      "links": {
+        "official": "https://www.dsausa.org"
+      }
+    },
+    {
+      "slug": "vote-dot-gov",
+      "name": "Vote.gov",
+      "handle": "votedotgov",
+      "typology": "agency",
+      "state": "DC",
+      "city": "washington-dc",
+      "tags": [
+        "voting-rights",
+        "education"
+      ],
+      "bio": "Official U.S. voter registration portal.",
+      "links": {
+        "official": "https://vote.gov"
+      }
+    },
+    {
+      "slug": "census-bureau",
+      "name": "U.S. Census Bureau",
+      "handle": "uscensusbureau",
+      "typology": "agency",
+      "state": "DC",
+      "city": "washington-dc",
+      "tags": [
+        "budget",
+        "accountability"
+      ],
+      "bio": "Population data source for locales and redistricting.",
+      "links": {
+        "official": "https://www.census.gov"
+      }
+    }
+  ]
+}

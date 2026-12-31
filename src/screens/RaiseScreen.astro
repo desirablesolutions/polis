@@ -1,0 +1,73 @@
+---
+// Screen (v0.5.0): single-file page body. Route/title/Layout are owned by
+// src/routes/registry.ts + src/pages/[...path].astro — do not add <Layout> here.
+import { MapPin, Megaphone, Route } from 'lucide-react';
+import Composer from '../components/Composer';
+import LocalFeed from '../components/social/LocalFeed';
+import { normalizeLocales, normalizePosts, normalizeUserHandles } from '../services/local-store';
+import { accent, body, card, chipGold, eyebrow, grid3, h1, h2, h3, hero, lead, muted, small } from '../components/tokens';
+
+// Lane A seed data loaded tolerantly so this page builds before/without it.
+const dataFiles = import.meta.glob('../data/*.json', { eager: true }) as Record<string, any>;
+const raw = (name: string) => dataFiles[`../data/${name}`]?.default;
+const locales = normalizeLocales(raw('locales.json'));
+const seedPosts = normalizePosts(raw('posts.json'));
+const mentionSuggestions = normalizeUserHandles(raw('users.json'));
+
+const steps = [
+  {
+    icon: MapPin,
+    title: '1 · Place it',
+    body: 'Exact corner, city, county. A stop sign without a locale is a rumor; with one, it is a work order waiting to happen.',
+  },
+  {
+    icon: Megaphone,
+    title: '2 · Name it',
+    body: 'One headline, one problem, one ask. Tag the issue, mention who owns the fix — official, org, or neighbor.',
+  },
+  {
+    icon: Route,
+    title: '3 · Route it',
+    body: 'It lands in your local feed under Watching and For Gwinnett. Bookmark, share-copy, and bring the receipts to the meeting.',
+  },
+];
+---
+  <section class={hero}>
+    <p class={eyebrow}>Raise action · the agora's intake desk</p>
+    <h1 class={h1}>See something? <em class={accent}>Raise it.</em></h1>
+    <p class={lead}>
+      Broken stop sign, dead streetlight, a budget line that smells, a deadline
+      closing Friday — if it has a place and an owner, it belongs here.
+    </p>
+    <p class="flex flex-wrap items-center gap-2">
+      <span class={chipGold}>pre-auth preview</span>
+      <span class={`${small} ${muted}`}>Posts save on this device and join your local feed below until accounts launch.</span>
+    </p>
+  </section>
+
+  <div class="mt-3 flex flex-col gap-4">
+    <Composer client:load locales={locales} mentionSuggestions={mentionSuggestions} />
+
+    <section aria-label="How raising an action works">
+      <h2 class={`${h2} mb-3`}>How it <em class={accent}>works</em></h2>
+      <div class={grid3}>
+        {steps.map((s) => (
+          <article class={card}>
+            <s.icon size={18} strokeWidth={1.75} className="text-polis-gold" aria-hidden />
+            <h3 class={`${h3} mt-2`}>{s.title}</h3>
+            <p class={`${body} ${muted} mt-1`}>{s.body}</p>
+          </article>
+        ))}
+      </div>
+      <p class={`${small} ${muted} mt-3`}>
+        New here? <a href="/welcome" class="font-bold text-polis-rose underline-offset-4 hover:underline">Set up your node</a>
+        {' '}so actions carry your handle, place, and typology — or learn the system first in{' '}
+        <a href="/education" class="font-bold text-polis-rose underline-offset-4 hover:underline">Education</a>.
+      </p>
+    </section>
+
+    <section aria-label="Your local feed">
+      <h2 class={`${h2} mb-3`}>The <em class={accent}>feed</em></h2>
+      <LocalFeed client:load virtual pageSize={5} seedPosts={seedPosts} />
+    </section>
+  </div>

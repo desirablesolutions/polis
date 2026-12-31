@@ -1,0 +1,19 @@
+---
+// Screen (v0.7.0): tech-giant influence per municipality — reach × dependence.
+import EnemiesInfluence from '../components/enemies/EnemiesInfluence';
+import { EnemiesNav } from '../components/enemies/shared';
+import { accent, eyebrow, h1, hero, lead } from '../components/tokens';
+---
+  <section class={hero}>
+    <p class={eyebrow}>Enemies of the People · influence</p>
+    <h1 class={h1}>Reach is popularity. <em class={accent}>Dependence is power.</em></h1>
+    <p class={lead}>
+      Platform influence in each municipality, plotted by how many residents it touches
+      against how hard it is to leave. The top-right corner is unaccountable infrastructure —
+      and an argument for public alternatives.
+    </p>
+    <EnemiesNav current="/enemies/influence" />
+  </section>
+  <div class="mt-3">
+    <EnemiesInfluence client:load />
+  </div>

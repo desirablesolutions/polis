@@ -1,0 +1,19 @@
+---
+// Screen (v0.6.0): Living-cost open data. Registry owns route/title/Layout.
+import DataTables from '../components/living-cost/DataTables';
+import LivingCostNav from '../components/living-cost/LivingCostNav';
+import { accent, eyebrow, h1, hero, lead } from '../components/tokens';
+---
+  <section class={hero}>
+    <p class={eyebrow}>Living-Cost Observatory · data</p>
+    <h1 class={h1}>Receipts, <em class={accent}>downloadable</em></h1>
+    <p class={lead}>
+      The whole dataset as CSV and JSON, the field dictionary that defines it,
+      data quality and uncertainty per locale, and every source behind the inputs.
+      Recompute the detector yourself — that is what it is for.
+    </p>
+    <LivingCostNav current="/living-cost/data" />
+  </section>
+  <div class="mt-3">
+    <DataTables client:load />
+  </div>

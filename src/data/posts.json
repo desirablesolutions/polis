@@ -1,0 +1,340 @@
+{
+  "note": "Seed posts. Infrastructure examples are labeled EXAMPLE TEMPLATE. Schumer post is a sourced correction (Senate chairs, not House).",
+  "posts": [
+    {
+      "id": "post-seed-streetlight",
+      "authorHandle": "seed-duluth-neighbor",
+      "authorType": "citizen",
+      "title": "EXAMPLE: Broken streetlight on our block — how to report it",
+      "body": "EXAMPLE TEMPLATE (seed post, not a verified hazard): A streetlight is out near our intersection in Duluth. In POLIS you would pin the location, add a photo, and route it to Gwinnett County / Georgia Power. Use this template: location, nearest cross street, pole number if visible, how long it has been out, and safety impact.",
+      "category": "infrastructure",
+      "state": "GA",
+      "county": "gwinnett-ga",
+      "city": "duluth-ga",
+      "tags": [
+        "roads",
+        "public-safety"
+      ],
+      "mentions": [
+        "gwinnett-county-gov",
+        "duluth-city-gov"
+      ],
+      "createdAt": "2026-12-28T18:00:00-05:00",
+      "likes": 12,
+      "comments": 3,
+      "status": "open"
+    },
+    {
+      "id": "post-seed-stop-sign",
+      "authorHandle": "seed-duluth-neighbor",
+      "authorType": "citizen",
+      "title": "EXAMPLE: Faded / knocked-down stop sign report template",
+      "body": "EXAMPLE TEMPLATE (seed post): Stop sign down at a neighborhood intersection. Template fields: intersection, direction of travel affected, photo, date noticed, near-miss description. Route: City of Duluth public works / Gwinnett DOT depending on road ownership.",
+      "category": "infrastructure",
+      "state": "GA",
+      "county": "gwinnett-ga",
+      "city": "duluth-ga",
+      "tags": [
+        "roads",
+        "public-safety"
+      ],
+      "mentions": [
+        "duluth-city-gov",
+        "greg-whitlock"
+      ],
+      "createdAt": "2026-12-28T18:05:00-05:00",
+      "likes": 9,
+      "comments": 2,
+      "status": "open"
+    },
+    {
+      "id": "post-schumer-chairs-corrected",
+      "authorHandle": "seed-local-reporter",
+      "authorType": "journalist",
+      "title": "Fact-check: Schumer picked SENATE chairs (Dec 16) — Jeffries picked HOUSE chairs (Dec 10)",
+      "body": "A circulating claim says Chuck Schumer recently picked House committee chairs. Verified record: Schumer, as incoming Senate Majority Leader, announced SENATE Democratic chairs for the 120th Congress on Dec 16, 2026 (Sherrod Brown–Agriculture, Elizabeth Warren–Banking, Bernie Sanders–HELP, Patty Murray–Appropriations). HOUSE chairs were announced by Speaker-designate Hakeem Jeffries on Dec 10, 2026 after House Democratic Caucus ratification (Joe Morelle–House Administration, Brendan Boyle–Budget, Jim McGovern–Rules). Both slates take gavels Jan 3, 2027. Sources linked; do not attribute House picks to Schumer.",
+      "category": "accountability",
+      "state": "DC",
+      "county": "district-of-columbia-dc",
+      "city": "washington-dc",
+      "tags": [
+        "accountability",
+        "meetings"
+      ],
+      "mentions": [
+        "chuck-schumer",
+        "hakeem-jeffries",
+        "elizabeth-warren",
+        "bernie-sanders"
+      ],
+      "createdAt": "2026-12-30T10:00:00-05:00",
+      "likes": 48,
+      "comments": 11,
+      "status": "acknowledged",
+      "sourceUrl": "https://www.democrats.senate.gov/newsroom/press-releases/leader-schumer-announces-committee-chairmanships-for-the-120th-congress"
+    },
+    {
+      "id": "post-gwinnett-budget-2027",
+      "authorHandle": "seed-gwinnett-organizer",
+      "authorType": "organizer",
+      "title": "Gwinnett FY2027 budget: $2.65B proposed Dec 1 — adoption Jan 5, comment now",
+      "body": "Chairwoman Hendrickson presented the proposed $2.65 billion FY2027 budget Dec 1, 2026 (public safety, youth, core services). Adoption vote is Jan 5, 2027. Read the proposal, check transit/housing/library lines, and submit public comment before adoption.",
+      "category": "policy",
+      "state": "GA",
+      "county": "gwinnett-ga",
+      "city": "lawrenceville-ga",
+      "tags": [
+        "budget",
+        "transit",
+        "housing"
+      ],
+      "mentions": [
+        "nicole-hendrickson",
+        "kirkland-carden",
+        "gwinnett-county-gov"
+      ],
+      "createdAt": "2026-12-29T09:00:00-05:00",
+      "likes": 64,
+      "comments": 18,
+      "status": "open",
+      "sourceUrl": "https://www.gwinnettcounty.gov/news-events/media-releases/boc-media-releases"
+    },
+    {
+      "id": "post-bottoms-transition",
+      "authorHandle": "seed-local-reporter",
+      "authorType": "journalist",
+      "title": "Georgia transition: Bottoms takes office in January — what changes day one?",
+      "body": "Keisha Lance Bottoms won Nov 3, 2026 (54.3%) and succeeds Brian Kemp in January 2027, with Democrats also winning lt. governor, secretary of state and attorney general, and flipping the state House. Track agency heads, Medicaid/healthcare, voting administration and budget amendments here.",
+      "category": "policy",
+      "state": "GA",
+      "county": "fulton-ga",
+      "city": "atlanta-ga",
+      "tags": [
+        "healthcare",
+        "voting-rights",
+        "budget"
+      ],
+      "mentions": [
+        "keisha-lance-bottoms",
+        "brian-kemp"
+      ],
+      "createdAt": "2026-12-29T11:00:00-05:00",
+      "likes": 87,
+      "comments": 24,
+      "status": "open",
+      "sourceUrl": "https://www.britannica.com/biography/Keisha-Lance-Bottoms"
+    },
+    {
+      "id": "post-romman-sd7",
+      "authorHandle": "seed-gwinnett-organizer",
+      "authorType": "organizer",
+      "title": "Ruwa Romman moves to State Senate SD-7 on Jan 11 — district priorities thread",
+      "body": "Romman won SD-7 (Lawrenceville–Peachtree Corners) with 66% and takes office Jan 11, 2027. Affordability was her stated focus. Post district needs: housing costs, healthcare access, school funding.",
+      "category": "policy",
+      "state": "GA",
+      "county": "gwinnett-ga",
+      "city": "duluth-ga",
+      "tags": [
+        "affordability",
+        "healthcare",
+        "education"
+      ],
+      "mentions": [
+        "ruwa-romman"
+      ],
+      "createdAt": "2026-12-29T12:00:00-05:00",
+      "likes": 53,
+      "comments": 14,
+      "status": "open",
+      "sourceUrl": "https://accessnorthga.com/news/state-rep-ruwa-romman-wins-election-for-state-senate-d7"
+    },
+    {
+      "id": "post-carden-flock-townhall",
+      "authorHandle": "seed-duluth-neighbor",
+      "authorType": "citizen",
+      "title": "Accountability: Flock cameras, ICE enforcement & data centers — Carden town hall questions",
+      "body": "Commissioner Carden hosted a town hall with Gwinnett Police and Planning & Development on license-plate reader technology, federal immigration enforcement policy, and data-center zoning review. Questions to keep asking: data retention, who can query Flock data, audit logs, opt-outs.",
+      "category": "accountability",
+      "state": "GA",
+      "county": "gwinnett-ga",
+      "city": "lawrenceville-ga",
+      "tags": [
+        "policing",
+        "immigration",
+        "accountability"
+      ],
+      "mentions": [
+        "kirkland-carden",
+        "gwinnett-county-gov"
+      ],
+      "createdAt": "2026-12-29T13:00:00-05:00",
+      "likes": 71,
+      "comments": 29,
+      "status": "acknowledged",
+      "sourceUrl": "https://www.gwinnettcounty.gov/news-events/media-releases/boc-media-releases"
+    },
+    {
+      "id": "post-ride-gwinnett",
+      "authorHandle": "seed-gwinnett-organizer",
+      "authorType": "organizer",
+      "title": "Ride Gwinnett: which routes need frequency first?",
+      "body": "Seed discussion: map the bus trips you actually need — jobs, school, medical — and where headways make them impossible. Aggregate demand is evidence for budget season.",
+      "category": "infrastructure",
+      "state": "GA",
+      "county": "gwinnett-ga",
+      "city": "lawrenceville-ga",
+      "tags": [
+        "transit",
+        "affordability"
+      ],
+      "mentions": [
+        "ride-gwinnett",
+        "nicole-hendrickson"
+      ],
+      "createdAt": "2026-12-29T14:00:00-05:00",
+      "likes": 39,
+      "comments": 16,
+      "status": "open"
+    },
+    {
+      "id": "post-gcps-board",
+      "authorHandle": "seed-savannah-parent",
+      "authorType": "citizen",
+      "title": "How to speak at a school board meeting (GCPS example)",
+      "body": "Seed guide post: find agenda, sign up for public comment, keep remarks to the agenda item, bring a one-page handout, follow up in writing. GCPS board chaired by Dr. Tarece Johnson-Morgan as of Dec 2026.",
+      "category": "education",
+      "state": "GA",
+      "county": "gwinnett-ga",
+      "city": "lawrenceville-ga",
+      "tags": [
+        "education",
+        "meetings"
+      ],
+      "mentions": [
+        "gcps"
+      ],
+      "createdAt": "2026-12-29T15:00:00-05:00",
+      "likes": 28,
+      "comments": 6,
+      "status": "open"
+    },
+    {
+      "id": "post-mamdani-2k",
+      "authorHandle": "seed-nyc-transit-rider",
+      "authorType": "citizen",
+      "title": "NYC 2-K and fast buses: what other cities can copy?",
+      "body": "Mayor Mamdani's first year included free 2-K launch with Gov. Hochul and a Dec 2026 tax proposal for childcare/buses/housing (needs state approval). Discussion: funding mechanism, state preemption, timelines.",
+      "category": "policy",
+      "state": "NY",
+      "county": "new-york-ny",
+      "city": "new-york-ny",
+      "tags": [
+        "childcare",
+        "transit",
+        "taxes"
+      ],
+      "mentions": [
+        "zohran-mamdani"
+      ],
+      "createdAt": "2026-12-29T16:00:00-05:00",
+      "likes": 92,
+      "comments": 31,
+      "status": "open",
+      "sourceUrl": "https://www.nyc.gov/mayors-office/news/2026/12/promises-made--promises-kept--mayor-mamdani-delivers-free-2-k--f"
+    },
+    {
+      "id": "post-la-raman",
+      "authorHandle": "seed-la-tenant",
+      "authorType": "organizer",
+      "title": "LA has a new mayor: Nithya Raman sworn in Dec 14 — tenant priorities",
+      "body": "Raman defeated Karen Bass Nov 3 and took office Dec 14, 2026. Housing/affordability thread for LA renters ahead of 2028 Olympics planning.",
+      "category": "policy",
+      "state": "CA",
+      "county": "los-angeles-ca",
+      "city": "los-angeles-ca",
+      "tags": [
+        "housing",
+        "affordability"
+      ],
+      "mentions": [
+        "nithya-raman",
+        "karen-bass"
+      ],
+      "createdAt": "2026-12-29T17:00:00-05:00",
+      "likes": 44,
+      "comments": 12,
+      "status": "open",
+      "sourceUrl": "https://www.kensingtonsalesgroup.com/resources/2026-mayoral-election-results.html"
+    },
+    {
+      "id": "post-chicago-budget",
+      "authorHandle": "seed-chicago-renter",
+      "authorType": "citizen",
+      "title": "Chicago budget shortfall: who pays?",
+      "body": "Mayor Brandon Johnson's tax proposals vs an $882M shortfall reported mid-Dec 2026, with re-election in 2027. Track council votes and service impacts.",
+      "category": "policy",
+      "state": "IL",
+      "county": "cook-il",
+      "city": "chicago-il",
+      "tags": [
+        "budget",
+        "taxes",
+        "housing"
+      ],
+      "mentions": [
+        "brandon-johnson"
+      ],
+      "createdAt": "2026-12-29T18:00:00-05:00",
+      "likes": 35,
+      "comments": 19,
+      "status": "open"
+    },
+    {
+      "id": "post-mutual-aid-fridge",
+      "authorHandle": "seed-gwinnett-organizer",
+      "authorType": "organizer",
+      "title": "Mutual aid: community fridge / food access map for Gwinnett (seed)",
+      "body": "Seed post to collect verified food-access points, hours, and donation needs. Verify each entry before publishing; no home addresses.",
+      "category": "mutual-aid",
+      "state": "GA",
+      "county": "gwinnett-ga",
+      "city": "duluth-ga",
+      "tags": [
+        "mutual-aid",
+        "food-access"
+      ],
+      "mentions": [
+        "mutual-aid-atlanta"
+      ],
+      "createdAt": "2026-12-29T19:00:00-05:00",
+      "likes": 57,
+      "comments": 9,
+      "status": "open"
+    },
+    {
+      "id": "post-meeting-calendar",
+      "authorHandle": "seed-local-reporter",
+      "authorType": "journalist",
+      "title": "January 2027 civic calendar: Congress Jan 3, GA session Jan 11, Gwinnett budget Jan 5",
+      "body": "Key dates: 120th Congress convenes and Speaker vote Jan 3, 2027; Gwinnett budget adoption Jan 5; Georgia General Assembly convenes Jan 11 (Romman sworn into Senate); Bottoms inauguration mid-January. Add your city/county meetings.",
+      "category": "meeting",
+      "state": "GA",
+      "county": "gwinnett-ga",
+      "city": "lawrenceville-ga",
+      "tags": [
+        "meetings",
+        "accountability"
+      ],
+      "mentions": [
+        "hakeem-jeffries",
+        "chuck-schumer",
+        "keisha-lance-bottoms",
+        "ruwa-romman"
+      ],
+      "createdAt": "2026-12-30T09:00:00-05:00",
+      "likes": 66,
+      "comments": 8,
+      "status": "acknowledged"
+    }
+  ]
+}

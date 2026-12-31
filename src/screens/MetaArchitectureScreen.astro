@@ -1,0 +1,80 @@
+---
+// Screen (v0.9.0, Lane B): /meta/architecture.
+// LANE C SLOT: diagrams + schema catalog are Lane C's deliverable.
+// Agreed import path: src/components/MermaidDiagram.tsx (default export),
+// props { chart: string; title?: string; id?: string }. If Lane C ships a
+// different prop name, this file is the only Lane B line to adapt.
+// Schema catalog slot: Lane C component/data imported below the diagrams
+// once it lands; until then the marked slot renders the contract.
+import MermaidDiagram, { ARCHITECTURE_DIAGRAM_LIST } from '../components/MermaidDiagram';
+import { SCHEMA_CATALOG, SCHEMA_CATALOG_SUMMARY, PRODUCTION_RULES, VALIDATION_PIPELINE, TRUTH_INVARIANTS, EVIDENCE_TIERS } from '../data/schema-catalog';
+import { META_DIAGRAMS, META_MODULES, META_NAV } from '../data/meta';
+import { accent, body, btn, card, chipGold, eyebrow, h1, h2, h3, hero, lead, link, mono, muted, small } from '../components/tokens';
+---
+<section class={hero}>
+  <p class={eyebrow}>Meta · architecture</p>
+  <h1 class={h1}>Routing is <em class={accent}>data</em></h1>
+  <p class={lead}>
+    POLIS is a static Astro app refounded in v0.5.0 on one idea: the route table is
+    EDN-style nested data literals, page bodies are single-file screens, and there is
+    exactly one page component. The registry can be read by the router, the sitemap,
+    the shell nav, and tests alike — because it imports nothing.
+  </p>
+  <nav aria-label="Meta sections" class="flex flex-wrap gap-1.5">
+    {META_NAV.map((n) => <a href={n.href} aria-current={n.href === '/meta/architecture' ? 'page' : undefined} class={`${btn} bevel-btn ${n.href === '/meta/architecture' ? 'border-polis-rose/60 text-polis-rose' : ''}`}>{n.label}</a>)}
+  </nav>
+</section>
+
+<section class="mt-4" aria-label="Module typology">
+  <p class={eyebrow}>Module typology — no nesting of typologies</p>
+  <h2 class={`${h2} mt-1`}>src/<em class={accent}>*</em>, each with one job</h2>
+  <div class="mt-3 flex flex-col gap-2">
+    {META_MODULES.map((m) => (
+      <article class={`${card} bevel-card`}>
+        <p class="flex flex-wrap items-baseline gap-x-2">
+          <span class={`${mono} font-bold text-polis-gold`}>{m.dir}</span>
+          <strong class={h3}>{m.role}</strong>
+        </p>
+        <p class={`${body} ${muted} mt-1`}>{m.rule}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<section class="mt-5" aria-label="Diagrams">
+  <p class={eyebrow}>Diagrams · Lane C component, Lane B sources</p>
+  <h2 class={`${h2} mt-1`}>The shape, <em class={accent}>drawn</em></h2>
+  <div class="mt-3 flex flex-col gap-3">
+    {[...ARCHITECTURE_DIAGRAM_LIST, ...META_DIAGRAMS].map((d) => (
+      <article class={`${card} bevel-card`}>
+        <h3 class={h3}>{d.title}</h3>
+        <div class="mt-2 overflow-x-auto">
+          <MermaidDiagram client:load id={d.id} title={d.title} chart={d.chart} />
+        </div>
+        <details class="mt-2">
+          <summary class={`${small} ${link} cursor-pointer`}>Mermaid source</summary>
+          <pre class={`${mono} ${small} ${muted} mt-1 overflow-x-auto whitespace-pre`}>{d.chart}</pre>
+        </details>
+      </article>
+    ))}
+  </div>
+</section>
+
+<section class="mt-5" aria-label="Schema catalog">
+  <p class={eyebrow}>Schema catalog · {SCHEMA_CATALOG_SUMMARY.typeCount} types · {SCHEMA_CATALOG_SUMMARY.fieldCount} fields · {SCHEMA_CATALOG_SUMMARY.relationCount} relations · as of {SCHEMA_CATALOG_SUMMARY.asOf}</p>
+  <h2 class={`${h2} mt-1`}>Every dataset, <em class={accent}>catalogued</em></h2>
+  <div class="mt-3 overflow-x-auto"><table class="w-full text-left text-[12.5px]"><thead><tr><th class="p-1.5">Type</th><th class="p-1.5">Kind</th><th class="p-1.5">Source</th><th class="p-1.5">Fields</th><th class="p-1.5">Honesty</th></tr></thead><tbody>
+  {SCHEMA_CATALOG.map((e)=>(<tr class="border-t border-polis-border/40"><td class="p-1.5"><strong>{e.id}</strong><span class={`${small} ${muted} block`}>{e.description}</span><details><summary class={`${small} ${link} cursor-pointer`}>fields + invariants</summary><ul class={`${small} ${muted} mt-1 list-disc pl-4`}>{e.fields.map((f)=>(<li><span class={mono}>{f.name}: {f.type}</span>{f.required?' · required':''}{f.constraints?` · ${f.constraints}`:''}</li>))}</ul>{e.invariants?.length>0 && <ul class={`${small} mt-1 list-disc pl-4`}>{e.invariants.map((i)=>(<li>{i}</li>))}</ul>}</details></td><td class="p-1.5">{e.kind}</td><td class={`p-1.5 ${mono} ${small}`}>{e.source}</td><td class="p-1.5">{e.fields.length}</td><td class="p-1.5">{e.honesty}</td></tr>))}
+  </tbody></table></div>
+</section>
+<section class="mt-5" aria-label="Production rules">
+  <p class={eyebrow}>Production rules · transform → validate → assert truth</p>
+  <h2 class={`${h2} mt-1`}>How a claim earns <em class={accent}>placement</em></h2>
+  <div class="mt-3 flex flex-col gap-2">{PRODUCTION_RULES.map((r)=>(<article class={`${card} bevel-card`}><p><span class={chipGold}>{r.stage}</span> <strong class={h3}>{r.title}</strong></p><p class={`${body} ${muted} mt-1`}>{r.rule}</p><p class={`${small} ${muted} mt-1`}>Enforced: {r.enforcedBy} · Failure: {r.failureMode}</p></article>))}</div>
+  <h3 class={`${h3} mt-4`}>Evidence tiers</h3>
+  <ul class={`${body} ${muted} mt-1 list-disc pl-5`}>{EVIDENCE_TIERS.map((t)=>(<li><strong>{t.tier}</strong> — weight {t.weight}: {t.meaning} ({t.scoring})</li>))}</ul>
+  <h3 class={`${h3} mt-4`}>Validation pipeline</h3>
+  <ol class={`${body} ${muted} mt-1 list-decimal pl-5`}>{VALIDATION_PIPELINE.map((v)=>(<li><strong>{v.step}. {v.stage}</strong> — {v.what} · {v.tool} · failure: {v.failure}</li>))}</ol>
+  <h3 class={`${h3} mt-4`}>Truth invariants</h3>
+  <ul class={`${body} ${muted} mt-1 list-disc pl-5`}>{TRUTH_INVARIANTS.map((i)=>(<li>{i}</li>))}</ul>
+</section>

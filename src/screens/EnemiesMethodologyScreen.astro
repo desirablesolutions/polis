@@ -1,0 +1,18 @@
+---
+// Screen (v0.7.0): Enemies methodology — tiers, due process, scoring formula.
+import EnemiesMethodology from '../components/enemies/EnemiesMethodology';
+import { EnemiesNav } from '../components/enemies/shared';
+import { accent, eyebrow, h1, hero, lead } from '../components/tokens';
+---
+  <section class={hero}>
+    <p class={eyebrow}>Enemies of the People · methodology</p>
+    <h1 class={h1}>Due process, <em class={accent}>in the open</em></h1>
+    <p class={lead}>
+      Evidence tiers, inclusion and removal rules, exoneration, reply and correction, and the
+      complete audit/reputation scoring formula — with a calculator so anyone can check the math.
+    </p>
+    <EnemiesNav current="/enemies/methodology" />
+  </section>
+  <div class="mt-3">
+    <EnemiesMethodology client:load />
+  </div>

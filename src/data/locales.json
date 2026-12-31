@@ -1,0 +1,865 @@
+{
+  "sourceNote": "Populations are approximate U.S. Census Bureau 2020 Census / 2024 population-estimates figures, rounded; verify before fiscal use. Seeded = POLIS v0.4.0 has local data coverage; unseeded states are listed for national filtering and future seeding.",
+  "states": [
+    {
+      "code": "AL",
+      "name": "Alabama",
+      "capital": "Montgomery",
+      "population": 5157699,
+      "region": "South",
+      "seeded": false
+    },
+    {
+      "code": "AK",
+      "name": "Alaska",
+      "capital": "Juneau",
+      "population": 740133,
+      "region": "West",
+      "seeded": false
+    },
+    {
+      "code": "AZ",
+      "name": "Arizona",
+      "capital": "Phoenix",
+      "population": 7582384,
+      "region": "West",
+      "seeded": true
+    },
+    {
+      "code": "AR",
+      "name": "Arkansas",
+      "capital": "Little Rock",
+      "population": 3088354,
+      "region": "South",
+      "seeded": false
+    },
+    {
+      "code": "CA",
+      "name": "California",
+      "capital": "Sacramento",
+      "population": 39431263,
+      "region": "West",
+      "seeded": true
+    },
+    {
+      "code": "CO",
+      "name": "Colorado",
+      "capital": "Denver",
+      "population": 5957493,
+      "region": "West",
+      "seeded": true
+    },
+    {
+      "code": "CT",
+      "name": "Connecticut",
+      "capital": "Hartford",
+      "population": 3626205,
+      "region": "Northeast",
+      "seeded": false
+    },
+    {
+      "code": "DE",
+      "name": "Delaware",
+      "capital": "Dover",
+      "population": 1031890,
+      "region": "South",
+      "seeded": false
+    },
+    {
+      "code": "DC",
+      "name": "District of Columbia",
+      "capital": "Washington",
+      "population": 702250,
+      "region": "South",
+      "seeded": true
+    },
+    {
+      "code": "FL",
+      "name": "Florida",
+      "capital": "Tallahassee",
+      "population": 23372215,
+      "region": "South",
+      "seeded": true
+    },
+    {
+      "code": "GA",
+      "name": "Georgia",
+      "capital": "Atlanta",
+      "population": 11180878,
+      "region": "South",
+      "seeded": true
+    },
+    {
+      "code": "HI",
+      "name": "Hawaii",
+      "capital": "Honolulu",
+      "population": 1446146,
+      "region": "West",
+      "seeded": false
+    },
+    {
+      "code": "ID",
+      "name": "Idaho",
+      "capital": "Boise",
+      "population": 2029739,
+      "region": "West",
+      "seeded": false
+    },
+    {
+      "code": "IL",
+      "name": "Illinois",
+      "capital": "Springfield",
+      "population": 12710080,
+      "region": "Midwest",
+      "seeded": true
+    },
+    {
+      "code": "IN",
+      "name": "Indiana",
+      "capital": "Indianapolis",
+      "population": 6924275,
+      "region": "Midwest",
+      "seeded": false
+    },
+    {
+      "code": "IA",
+      "name": "Iowa",
+      "capital": "Des Moines",
+      "population": 3241488,
+      "region": "Midwest",
+      "seeded": false
+    },
+    {
+      "code": "KS",
+      "name": "Kansas",
+      "capital": "Topeka",
+      "population": 2970634,
+      "region": "Midwest",
+      "seeded": false
+    },
+    {
+      "code": "KY",
+      "name": "Kentucky",
+      "capital": "Frankfort",
+      "population": 4588372,
+      "region": "South",
+      "seeded": false
+    },
+    {
+      "code": "LA",
+      "name": "Louisiana",
+      "capital": "Baton Rouge",
+      "population": 4597797,
+      "region": "South",
+      "seeded": false
+    },
+    {
+      "code": "ME",
+      "name": "Maine",
+      "capital": "Augusta",
+      "population": 1405012,
+      "region": "Northeast",
+      "seeded": false
+    },
+    {
+      "code": "MD",
+      "name": "Maryland",
+      "capital": "Annapolis",
+      "population": 6263220,
+      "region": "South",
+      "seeded": false
+    },
+    {
+      "code": "MA",
+      "name": "Massachusetts",
+      "capital": "Boston",
+      "population": 7136171,
+      "region": "Northeast",
+      "seeded": false
+    },
+    {
+      "code": "MI",
+      "name": "Michigan",
+      "capital": "Lansing",
+      "population": 10140459,
+      "region": "Midwest",
+      "seeded": true
+    },
+    {
+      "code": "MN",
+      "name": "Minnesota",
+      "capital": "Saint Paul",
+      "population": 5793151,
+      "region": "Midwest",
+      "seeded": true
+    },
+    {
+      "code": "MS",
+      "name": "Mississippi",
+      "capital": "Jackson",
+      "population": 2943045,
+      "region": "South",
+      "seeded": false
+    },
+    {
+      "code": "MO",
+      "name": "Missouri",
+      "capital": "Jefferson City",
+      "population": 6245466,
+      "region": "Midwest",
+      "seeded": false
+    },
+    {
+      "code": "MT",
+      "name": "Montana",
+      "capital": "Helena",
+      "population": 1137233,
+      "region": "West",
+      "seeded": false
+    },
+    {
+      "code": "NE",
+      "name": "Nebraska",
+      "capital": "Lincoln",
+      "population": 2005465,
+      "region": "Midwest",
+      "seeded": false
+    },
+    {
+      "code": "NV",
+      "name": "Nevada",
+      "capital": "Carson City",
+      "population": 3267461,
+      "region": "West",
+      "seeded": false
+    },
+    {
+      "code": "NH",
+      "name": "New Hampshire",
+      "capital": "Concord",
+      "population": 1409032,
+      "region": "Northeast",
+      "seeded": false
+    },
+    {
+      "code": "NJ",
+      "name": "New Jersey",
+      "capital": "Trenton",
+      "population": 9500851,
+      "region": "Northeast",
+      "seeded": false
+    },
+    {
+      "code": "NM",
+      "name": "New Mexico",
+      "capital": "Santa Fe",
+      "population": 2130256,
+      "region": "West",
+      "seeded": false
+    },
+    {
+      "code": "NY",
+      "name": "New York",
+      "capital": "Albany",
+      "population": 19867248,
+      "region": "Northeast",
+      "seeded": true
+    },
+    {
+      "code": "NC",
+      "name": "North Carolina",
+      "capital": "Raleigh",
+      "population": 11046124,
+      "region": "South",
+      "seeded": true
+    },
+    {
+      "code": "ND",
+      "name": "North Dakota",
+      "capital": "Bismarck",
+      "population": 796568,
+      "region": "Midwest",
+      "seeded": false
+    },
+    {
+      "code": "OH",
+      "name": "Ohio",
+      "capital": "Columbus",
+      "population": 11883304,
+      "region": "Midwest",
+      "seeded": false
+    },
+    {
+      "code": "OK",
+      "name": "Oklahoma",
+      "capital": "Oklahoma City",
+      "population": 4095393,
+      "region": "South",
+      "seeded": false
+    },
+    {
+      "code": "OR",
+      "name": "Oregon",
+      "capital": "Salem",
+      "population": 4363536,
+      "region": "West",
+      "seeded": true
+    },
+    {
+      "code": "PA",
+      "name": "Pennsylvania",
+      "capital": "Harrisburg",
+      "population": 13105921,
+      "region": "Northeast",
+      "seeded": true
+    },
+    {
+      "code": "RI",
+      "name": "Rhode Island",
+      "capital": "Providence",
+      "population": 1112308,
+      "region": "Northeast",
+      "seeded": false
+    },
+    {
+      "code": "SC",
+      "name": "South Carolina",
+      "capital": "Columbia",
+      "population": 5478420,
+      "region": "South",
+      "seeded": false
+    },
+    {
+      "code": "SD",
+      "name": "South Dakota",
+      "capital": "Pierre",
+      "population": 924669,
+      "region": "Midwest",
+      "seeded": false
+    },
+    {
+      "code": "TN",
+      "name": "Tennessee",
+      "capital": "Nashville",
+      "population": 7227750,
+      "region": "South",
+      "seeded": true
+    },
+    {
+      "code": "TX",
+      "name": "Texas",
+      "capital": "Austin",
+      "population": 31290831,
+      "region": "South",
+      "seeded": true
+    },
+    {
+      "code": "UT",
+      "name": "Utah",
+      "capital": "Salt Lake City",
+      "population": 3503613,
+      "region": "West",
+      "seeded": false
+    },
+    {
+      "code": "VT",
+      "name": "Vermont",
+      "capital": "Montpelier",
+      "population": 648493,
+      "region": "Northeast",
+      "seeded": false
+    },
+    {
+      "code": "VA",
+      "name": "Virginia",
+      "capital": "Richmond",
+      "population": 8811195,
+      "region": "South",
+      "seeded": false
+    },
+    {
+      "code": "WA",
+      "name": "Washington",
+      "capital": "Olympia",
+      "population": 7958318,
+      "region": "West",
+      "seeded": true
+    },
+    {
+      "code": "WV",
+      "name": "West Virginia",
+      "capital": "Charleston",
+      "population": 1769979,
+      "region": "South",
+      "seeded": false
+    },
+    {
+      "code": "WI",
+      "name": "Wisconsin",
+      "capital": "Madison",
+      "population": 5960975,
+      "region": "Midwest",
+      "seeded": false
+    },
+    {
+      "code": "WY",
+      "name": "Wyoming",
+      "capital": "Cheyenne",
+      "population": 587618,
+      "region": "West",
+      "seeded": false
+    },
+    {
+      "code": "PR",
+      "name": "Puerto Rico",
+      "capital": "San Juan",
+      "population": 3203295,
+      "region": "Territory",
+      "seeded": false
+    },
+    {
+      "code": "GU",
+      "name": "Guam",
+      "capital": "Hagatna",
+      "population": 166506,
+      "region": "Territory",
+      "seeded": false
+    },
+    {
+      "code": "VI",
+      "name": "U.S. Virgin Islands",
+      "capital": "Charlotte Amalie",
+      "population": 104917,
+      "region": "Territory",
+      "seeded": false
+    },
+    {
+      "code": "AS",
+      "name": "American Samoa",
+      "capital": "Pago Pago",
+      "population": 49710,
+      "region": "Territory",
+      "seeded": false
+    },
+    {
+      "code": "MP",
+      "name": "Northern Mariana Islands",
+      "capital": "Saipan",
+      "population": 49551,
+      "region": "Territory",
+      "seeded": false
+    }
+  ],
+  "counties": [
+    {
+      "slug": "gwinnett-ga",
+      "state": "GA",
+      "name": "Gwinnett County",
+      "population": 983526,
+      "seat": "Lawrenceville",
+      "seeded": true
+    },
+    {
+      "slug": "fulton-ga",
+      "state": "GA",
+      "name": "Fulton County",
+      "population": 1070702,
+      "seat": "Atlanta",
+      "seeded": true
+    },
+    {
+      "slug": "dekalb-ga",
+      "state": "GA",
+      "name": "DeKalb County",
+      "population": 762407,
+      "seat": "Decatur",
+      "seeded": true
+    },
+    {
+      "slug": "cobb-ga",
+      "state": "GA",
+      "name": "Cobb County",
+      "population": 776743,
+      "seat": "Marietta",
+      "seeded": true
+    },
+    {
+      "slug": "chatham-ga",
+      "state": "GA",
+      "name": "Chatham County",
+      "population": 295291,
+      "seat": "Savannah",
+      "seeded": true
+    },
+    {
+      "slug": "clarke-ga",
+      "state": "GA",
+      "name": "Clarke County",
+      "population": 128671,
+      "seat": "Athens",
+      "seeded": true
+    },
+    {
+      "slug": "cook-il",
+      "state": "IL",
+      "name": "Cook County",
+      "population": 5182252,
+      "seat": "Chicago",
+      "seeded": true
+    },
+    {
+      "slug": "harris-tx",
+      "state": "TX",
+      "name": "Harris County",
+      "population": 4838530,
+      "seat": "Houston",
+      "seeded": true
+    },
+    {
+      "slug": "maricopa-az",
+      "state": "AZ",
+      "name": "Maricopa County",
+      "population": 4585415,
+      "seat": "Phoenix",
+      "seeded": true
+    },
+    {
+      "slug": "los-angeles-ca",
+      "state": "CA",
+      "name": "Los Angeles County",
+      "population": 9880610,
+      "seat": "Los Angeles",
+      "seeded": true
+    },
+    {
+      "slug": "king-wa",
+      "state": "WA",
+      "name": "King County",
+      "population": 2271812,
+      "seat": "Seattle",
+      "seeded": true
+    },
+    {
+      "slug": "miami-dade-fl",
+      "state": "FL",
+      "name": "Miami-Dade County",
+      "population": 2716940,
+      "seat": "Miami",
+      "seeded": true
+    },
+    {
+      "slug": "wayne-mi",
+      "state": "MI",
+      "name": "Wayne County",
+      "population": 1753613,
+      "seat": "Detroit",
+      "seeded": true
+    },
+    {
+      "slug": "philadelphia-pa",
+      "state": "PA",
+      "name": "Philadelphia County",
+      "population": 1584064,
+      "seat": "Philadelphia",
+      "seeded": true
+    },
+    {
+      "slug": "travis-tx",
+      "state": "TX",
+      "name": "Travis County",
+      "population": 1290601,
+      "seat": "Austin",
+      "seeded": true
+    },
+    {
+      "slug": "denver-co",
+      "state": "CO",
+      "name": "Denver County",
+      "population": 715522,
+      "seat": "Denver",
+      "seeded": true
+    },
+    {
+      "slug": "hennepin-mn",
+      "state": "MN",
+      "name": "Hennepin County",
+      "population": 1260527,
+      "seat": "Minneapolis",
+      "seeded": true
+    },
+    {
+      "slug": "allegheny-pa",
+      "state": "PA",
+      "name": "Allegheny County",
+      "population": 1225346,
+      "seat": "Pittsburgh",
+      "seeded": true
+    },
+    {
+      "slug": "multnomah-or",
+      "state": "OR",
+      "name": "Multnomah County",
+      "population": 789240,
+      "seat": "Portland",
+      "seeded": true
+    },
+    {
+      "slug": "wake-nc",
+      "state": "NC",
+      "name": "Wake County",
+      "population": 1190995,
+      "seat": "Raleigh",
+      "seeded": true
+    },
+    {
+      "slug": "davidson-tn",
+      "state": "TN",
+      "name": "Davidson County",
+      "population": 715884,
+      "seat": "Nashville",
+      "seeded": true
+    },
+    {
+      "slug": "new-york-ny",
+      "state": "NY",
+      "name": "New York County",
+      "population": 1596273,
+      "seat": "New York",
+      "seeded": true
+    },
+    {
+      "slug": "district-of-columbia-dc",
+      "state": "DC",
+      "name": "District of Columbia",
+      "population": 702250,
+      "seat": "Washington",
+      "seeded": true
+    }
+  ],
+  "cities": [
+    {
+      "slug": "lawrenceville-ga",
+      "state": "GA",
+      "county": "gwinnett-ga",
+      "name": "Lawrenceville",
+      "population": 30431,
+      "seeded": true
+    },
+    {
+      "slug": "duluth-ga",
+      "state": "GA",
+      "county": "gwinnett-ga",
+      "name": "Duluth",
+      "population": 31773,
+      "seeded": true
+    },
+    {
+      "slug": "atlanta-ga",
+      "state": "GA",
+      "county": "fulton-ga",
+      "name": "Atlanta",
+      "population": 510823,
+      "seeded": true
+    },
+    {
+      "slug": "decatur-ga",
+      "state": "GA",
+      "county": "dekalb-ga",
+      "name": "Decatur",
+      "population": 24665,
+      "seeded": true
+    },
+    {
+      "slug": "marietta-ga",
+      "state": "GA",
+      "county": "cobb-ga",
+      "name": "Marietta",
+      "population": 60972,
+      "seeded": true
+    },
+    {
+      "slug": "savannah-ga",
+      "state": "GA",
+      "county": "chatham-ga",
+      "name": "Savannah",
+      "population": 147780,
+      "seeded": true
+    },
+    {
+      "slug": "athens-ga",
+      "state": "GA",
+      "county": "clarke-ga",
+      "name": "Athens",
+      "population": 127315,
+      "seeded": true
+    },
+    {
+      "slug": "chicago-il",
+      "state": "IL",
+      "county": "cook-il",
+      "name": "Chicago",
+      "population": 2664452,
+      "seeded": true
+    },
+    {
+      "slug": "houston-tx",
+      "state": "TX",
+      "county": "harris-tx",
+      "name": "Houston",
+      "population": 2314157,
+      "seeded": true
+    },
+    {
+      "slug": "phoenix-az",
+      "state": "AZ",
+      "county": "maricopa-az",
+      "name": "Phoenix",
+      "population": 1650070,
+      "seeded": true
+    },
+    {
+      "slug": "los-angeles-ca",
+      "state": "CA",
+      "county": "los-angeles-ca",
+      "name": "Los Angeles",
+      "population": 3898747,
+      "seeded": true
+    },
+    {
+      "slug": "seattle-wa",
+      "state": "WA",
+      "county": "king-wa",
+      "name": "Seattle",
+      "population": 737015,
+      "seeded": true
+    },
+    {
+      "slug": "miami-fl",
+      "state": "FL",
+      "county": "miami-dade-fl",
+      "name": "Miami",
+      "population": 442241,
+      "seeded": true
+    },
+    {
+      "slug": "detroit-mi",
+      "state": "MI",
+      "county": "wayne-mi",
+      "name": "Detroit",
+      "population": 633218,
+      "seeded": true
+    },
+    {
+      "slug": "philadelphia-pa",
+      "state": "PA",
+      "county": "philadelphia-pa",
+      "name": "Philadelphia",
+      "population": 1584064,
+      "seeded": true
+    },
+    {
+      "slug": "austin-tx",
+      "state": "TX",
+      "county": "travis-tx",
+      "name": "Austin",
+      "population": 979882,
+      "seeded": true
+    },
+    {
+      "slug": "denver-co",
+      "state": "CO",
+      "county": "denver-co",
+      "name": "Denver",
+      "population": 715522,
+      "seeded": true
+    },
+    {
+      "slug": "minneapolis-mn",
+      "state": "MN",
+      "county": "hennepin-mn",
+      "name": "Minneapolis",
+      "population": 429954,
+      "seeded": true
+    },
+    {
+      "slug": "pittsburgh-pa",
+      "state": "PA",
+      "county": "allegheny-pa",
+      "name": "Pittsburgh",
+      "population": 302971,
+      "seeded": true
+    },
+    {
+      "slug": "portland-or",
+      "state": "OR",
+      "county": "multnomah-or",
+      "name": "Portland",
+      "population": 652503,
+      "seeded": true
+    },
+    {
+      "slug": "raleigh-nc",
+      "state": "NC",
+      "county": "wake-nc",
+      "name": "Raleigh",
+      "population": 482295,
+      "seeded": true
+    },
+    {
+      "slug": "nashville-tn",
+      "state": "TN",
+      "county": "davidson-tn",
+      "name": "Nashville",
+      "population": 715884,
+      "seeded": true
+    },
+    {
+      "slug": "new-york-ny",
+      "state": "NY",
+      "county": "new-york-ny",
+      "name": "New York",
+      "population": 8804190,
+      "seeded": true
+    },
+    {
+      "slug": "washington-dc",
+      "state": "DC",
+      "county": "district-of-columbia-dc",
+      "name": "Washington",
+      "population": 702250,
+      "seeded": true
+    }
+  ],
+  "tags": [
+    "housing",
+    "transit",
+    "public-safety",
+    "education",
+    "healthcare",
+    "voting-rights",
+    "climate",
+    "budget",
+    "zoning",
+    "labor",
+    "immigration",
+    "lgbtq-rights",
+    "disability",
+    "seniors",
+    "youth",
+    "small-business",
+    "infrastructure",
+    "accountability",
+    "mutual-aid",
+    "meetings",
+    "roads",
+    "water",
+    "parks",
+    "libraries",
+    "policing",
+    "taxes",
+    "affordability",
+    "childcare",
+    "food-access",
+    "broadband"
+  ]
+}

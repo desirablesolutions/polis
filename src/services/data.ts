@@ -1,0 +1,15 @@
+import officials from '../data/officials.json';
+import events from '../data/events.json';
+import issues from '../data/issues.json';
+import actions from '../data/actions.json';
+import sources from '../data/sources.json';
+import dossiers from '../data/dossiers.json';
+export { officials, events, issues, actions, sources, dossiers };
+export const people = (dossiers as any).people as any[];
+export const orgs = ((dossiers as any).orgs as any[]).filter(o=>o.slug!=='meetings-proceedings-deep');
+export const issueDossiers = (dossiers as any).issues as any[];
+export const initials=(n:string)=>n.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+export const clean=(t:string)=>t.replace(/^#+\s*/gm,'').replace(/\*\*/g,'').replace(/\*/g,'').trim();
+export const paras=(t:string)=>clean(t).split(/\n{2,}|\n(?=[A-Z][^\n]{0,80}:)/).map(s=>s.trim()).filter(s=>s.length>2);
+export const excerpt=(t:string,n=340)=>{const c=clean(t).replace(/\s+/g,' ');return c.length>n?c.slice(0,n).trim()+'…':c};
+export const sortedEvents=[...(events as any[])].sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'));

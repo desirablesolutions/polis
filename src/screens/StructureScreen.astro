@@ -1,0 +1,95 @@
+---
+// Screen (v0.5.0): single-file page body. Route/title/Layout are owned by
+// src/routes/registry.ts + src/pages/[...path].astro — do not add <Layout> here.
+import { ArrowRight } from 'lucide-react';
+import { BarList, Tracker } from '../ui';
+import { officials, people } from '../services/data';
+import { accent, body, btnPrimary, card, chipGold, eyebrow, faint, h1, h2, hero, lead, muted, small, stack } from '../components/tokens';
+const levels = ['city', 'county', 'state', 'federal'];
+const blurb: any = {
+  city: 'Duluth: mayor + five council posts + city manager. Zoning, local roads, parks, microtransit partnership. Public comment: 5 minutes per person.',
+  county: 'Gwinnett: Chair + four district commissioners, sheriff, DA, school board, planning commission. The $2.65B budget and SPLOST live here.',
+  state: 'Georgia: House flipped Democratic 92–88 in Nov 2026; Senate R 29–27. Governor Keisha Lance Bottoms from Jan 12, 2027. Preemption repeals live here.',
+  federal: 'U.S. House GA-04 (Hank Johnson) + Senators Ossoff & Warnock. Medicaid, immigration law, federal grants.',
+};
+const counts = levels.map((l) => ({ name: l, value: (officials as any[]).filter((o) => o.level === l).length }));
+const allyCells = [...people].sort((a: any, b: any) => b.ally_score_1_5 - a.ally_score_1_5)
+  .map((p: any) => (p.ally_score_1_5 >= 4 ? 'good' : p.ally_score_1_5 <= 2 ? 'bad' : 'warn'));
+---
+  <section class={hero}>
+    <p class={eyebrow}>Structure atlas</p>
+    <h1 class={h1}>Power, <em class={accent}>mapped.</em></h1>
+    <p class={lead}>Georgia flipped in November 2026 — pre-2026 assumptions are stale. Audit at the level that actually decides.</p>
+  </section>
+  <div class="mt-3 flex flex-col gap-3">
+    <section class={card}>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <p class={`${eyebrow} mb-2`}>Officials tracked by level</p>
+          <BarList client:load items={counts} />
+        </div>
+        <div>
+          <p class={`${eyebrow} mb-2`}>Ally map · {people.length} dossiers</p>
+          <Tracker client:load cells={allyCells as any} label="Ally scores across all dossiers, strongest to weakest" />
+          <p class={`${small} ${muted} mt-2`}>Teal ally, gold swing, rose blocker — sorted strongest to weakest. Public routes only.</p>
+        </div>
+      </div>
+    </section>
+    <div class={stack}>
+      {levels.map((l) => (
+        <section class={card}>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class={eyebrow}>{l}</p>
+            <span class={chipGold}>{counts.find((c) => c.name === l)?.value} tracked</span>
+          </div>
+          <h2 class={`${h2} mt-1 capitalize`}>{l} level</h2>
+          <p class={`${body} ${muted} mt-1`}>{blurb[l]}</p>
+          <div class="mt-3 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <table class="w-full min-w-[560px] border-collapse text-[13px]">
+              <thead>
+                <tr class="border-b border-polis-border text-left text-[10.5px] font-bold uppercase tracking-[0.12em] text-polis-muted">
+                  <th class="px-2 py-1.5">Person</th><th class="px-2 py-1.5">Role</th>
+                  <th class="px-2 py-1.5">District</th><th class="px-2 py-1.5">Next election</th>
+                  <th class="px-2 py-1.5">Public route</th>
+                </tr>
+              </thead>
+              <tbody>
+                {(officials as any[]).filter((o) => o.level === l).map((o) => {
+                  const p = people.find((x: any) => x.name === o.name);
+                  return (
+                    <tr class="border-b border-polis-border/60 transition hover:bg-[color:var(--polis-surface-2)] motion-reduce:transition-none">
+                      <td class="px-2 py-2">
+                        {p
+                          ? <a href={'/people/' + p.slug} class="font-semibold underline-offset-4 hover:text-polis-rose hover:underline">{o.name}</a>
+                          : <strong>{o.name}</strong>}
+                      </td>
+                      <td class={`px-2 py-2 ${muted}`}>{o.role}</td>
+                      <td class={`px-2 py-2 ${muted}`}>{o.district}</td>
+                      <td class={`px-2 py-2 ${muted}`}>{o.next_election}</td>
+                      <td class={`px-2 py-2 ${small} ${faint} break-words`}>{o.public_route}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ))}
+    </div>
+    <section class={card}>
+      <h2 class={h2}>How a decision moves</h2>
+      <p class={`${body} ${muted} mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-1`}>
+        {['Agenda published', 'work session', 'public hearing/comment', 'business-session vote', 'staff implementation', 'quarterly audit'].map((s, i, arr) => (
+          <span class="inline-flex items-center gap-1.5">
+            <span class={i === arr.length - 1 ? 'font-semibold text-polis-teal' : ''}>{s}</span>
+            {i < arr.length - 1 && <ArrowRight size={12} strokeWidth={1.75} className={faint} />}
+          </span>
+        ))}
+      </p>
+      <p class={`${body} ${muted} mt-2`}>
+        The node advantage is early: comment at formation, not after adoption.
+        Open meetings and open records are Georgia law — request, log, publish.
+      </p>
+      <a class={`${btnPrimary} mt-3`} href="/playbook">Node playbook</a>
+    </section>
+  </div>

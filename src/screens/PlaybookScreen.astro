@@ -1,0 +1,38 @@
+---
+// Screen (v0.5.0): single-file page body. Route/title/Layout are owned by
+// src/routes/registry.ts + src/pages/[...path].astro — do not add <Layout> here.
+import { Timeline } from '../ui';
+import { AuditTrail, ScriptGenerator } from '../components/Gasp';
+import CommentForm from '../components/CommentForm';
+import { accent, body, btnPrimary, card, eyebrow, h1, h2, hero, lead, muted, stack } from '../components/tokens';
+const steps = [
+  { when: 'Days 1–30', title: 'See', body: 'Agenda monitoring on: BOC, Duluth, GCPS. One virtual meeting. First open-records request + public log. Budget comment already filed — confirmation 90164.' },
+  { when: 'Days 31–60', title: 'Speak', body: 'One two-minute comment with one number and one dated ask. Join one org (DSA branch coordinator window Jan 6–16). Recruit 5 people to one action.' },
+  { when: 'Days 61–90', title: 'Route', body: 'Publish a one-screen audit brief. Apply for a board seat. Route 20 people. Measure: comments filed, replies received, line items moved.' },
+];
+---
+  <section class={hero}>
+    <p class={eyebrow}>Node playbook</p>
+    <h1 class={h1}>Become <em class={accent}>effective,</em> not exhausted.</h1>
+    <p class={lead}>Spoon law: max two meetings a month, one new org a quarter, automate the admin, spend attention on humans.</p>
+  </section>
+  <div class="mt-3 flex flex-col gap-3">
+    <section class={card}>
+      <h2 class={`${h2} mb-3`}>Ninety days, three moves</h2>
+      <Timeline client:load items={steps} />
+    </section>
+    <section class={card}>
+      <h2 class={h2}>Tech &amp; maths toolkit</h2>
+      <p class={`${body} ${muted} mt-2`}>
+        Budget visualization, agenda diffing, transcript mining, issue scoring (leverage × feasibility),
+        network graph of who decides, Bayesian updates after every reply: yes → 0.95, no → 0.02,
+        silence → park and reroute. Needle-in-haystack inversion: most routes are duds; invert the stack to unlost the needle.
+      </p>
+      <a class={`${btnPrimary} mt-3`} href="/">Back to the feed</a>
+    </section>
+    <div class={stack}>
+      <ScriptGenerator client:load />
+      <CommentForm client:load />
+      <AuditTrail client:load />
+    </div>
+  </div>

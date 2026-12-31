@@ -1,0 +1,473 @@
+---
+// Screen (v0.8.0 Hand-Up): gamified dignity-first outreach training.
+// Route (/handup/academy), title, Layout owned by src/routes/registry.ts +
+// src/pages/[...path].astro — no <Layout> here. Data: src/data/handup.ts
+// (another lane); normalized tolerantly with a labeled fallback so the
+// screen never renders empty if the data shape shifts.
+import { HANDUP_TRAINING, HANDUP_QUESTS } from '../data/handup';
+import { accent, btn, btnPrimary, card, chipGold, chipRose, chipTeal, eyebrow, h1, h2, h3, hero, lead, muted, small } from '../components/tokens';
+
+type Choice = { id: string; label: string; feedback: string; points: number };
+type Scenario = { id: string; prompt: string; choices: Choice[] };
+type Module = { id: string; title: string; summary: string; minutes: number; badge: string; scenarios: Scenario[]; lessons?: string[]; audience?: string };
+type Quest = { id: string; title: string; detail: string; points: number; verification: string; cadence?: string };
+
+const arr = (v: any, ...keys: string[]): any[] => {
+  if (Array.isArray(v)) return v;
+  for (const k of keys) if (Array.isArray(v?.[k])) return v[k];
+  return [];
+};
+const str = (...vs: any[]) => { for (const v of vs) if (typeof v === 'string' && v.trim()) return v.trim(); return ''; };
+const slug = (s: string, i: number) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || `item-${i}`;
+
+const FALLBACK_MODULES: Module[] = [
+  { id: 'dignity-language', title: 'Dignity language', badge: 'Wordkeeper', minutes: 6,
+    summary: 'People first, always: a neighbor experiencing homelessness, never a label. Words open doors or close them.',
+    scenarios: [
+      { id: 'dl-1', prompt: 'You are writing a flyer for a supply drive. Which headline do you print?', choices: [
+        { id: 'a', label: '“Help the homeless in our town”', points: 2, feedback: 'Well-meant, but it turns people into a category. Name neighbors, not conditions.' },
+        { id: 'b', label: '“Neighbors helping neighbors: socks, water, and a hand up”', points: 10, feedback: 'Yes. People-first, specific, and it promises partnership — not pity.' },
+        { id: 'c', label: '“Clean up the encampment problem”', points: 0, feedback: 'People are not a problem to clean up. This language licenses harm.' } ] },
+      { id: 'dl-2', prompt: 'A neighbor tells you their name is Marcus and asks not to be photographed. A donor wants a photo for social media. You…', choices: [
+        { id: 'a', label: 'Take the photo anyway — it raises money', points: 0, feedback: 'Never. Consent is not a fundraising obstacle; it is the whole point.' },
+        { id: 'b', label: 'Decline, and offer a photo of the supplies and volunteers instead', points: 10, feedback: 'Right. The story can be told without spending someone’s dignity.' } ] } ] },
+  { id: 'approach-consent', title: 'Approach & consent', badge: 'Gentle Knock', minutes: 7,
+    summary: 'Announce yourself, keep distance, offer — never impose. A “no” is a complete answer, received with thanks.',
+    scenarios: [
+      { id: 'ac-1', prompt: 'You see someone resting under a bridge with supplies to offer. First move?', choices: [
+        { id: 'a', label: 'Walk up close and start explaining your program', points: 0, feedback: 'Too close, too fast. Surprise reads as threat when you sleep outside.' },
+        { id: 'b', label: 'Stop at a respectful distance, say who you are, and ask if it’s okay to come closer', points: 10, feedback: 'Yes — identify, ask, wait. Consent before proximity.' },
+        { id: 'c', label: 'Leave supplies silently and go', points: 4, feedback: 'Safe, but it skips the human connection that makes a hand-up work.' } ] },
+      { id: 'ac-2', prompt: 'She says, “Not today, please leave me alone.” You…', choices: [
+        { id: 'a', label: 'Try once more — she might not know what you’re offering', points: 0, feedback: 'No means no the first time. Persisting teaches her you don’t listen.' },
+        { id: 'b', label: 'Thank her, wish her well, and leave without argument', points: 10, feedback: 'Exactly. A graceful exit keeps the door open for another day.' } ] } ] },
+  { id: 'listening', title: 'Listening', badge: 'Deep Listener', minutes: 6,
+    summary: 'Ask what would help today; believe the answer. The expert on a life is the person living it.',
+    scenarios: [
+      { id: 'li-1', prompt: 'You brought sandwiches. He says what he really needs is a phone charger and a bus pass. You…', choices: [
+        { id: 'a', label: 'Explain the sandwiches are what the program provides', points: 2, feedback: 'Programs serve people, not the reverse. Note the real need.' },
+        { id: 'b', label: 'Offer the sandwich, write down charger + bus pass, and follow up', points: 10, feedback: 'Yes. Listen, record the actual ask, and close the loop.' } ] },
+      { id: 'li-2', prompt: 'Mid-conversation she starts crying about losing her kids’ photos in a sweep. Best response?', choices: [
+        { id: 'a', label: 'Change the subject to services to cheer her up', points: 0, feedback: 'That dismisses a real loss. Grief acknowledged is grief lightened.' },
+        { id: 'b', label: 'Stay, acknowledge the loss, and ask what would help right now', points: 10, feedback: 'Presence first, paperwork second. That is the training.' } ] } ] },
+  { id: 'de-escalation', title: 'De-escalation', badge: 'Calm Water', minutes: 8,
+    summary: 'Slow voice, open hands, exit ramps for everyone. Safety is a shared project, not a contest.',
+    scenarios: [
+      { id: 'de-1', prompt: 'A man is shouting at your outreach partner, pacing and agitated. You…', choices: [
+        { id: 'a', label: 'Step between them and raise your voice to take control', points: 0, feedback: 'Matching volume escalates. Never corner, never crowd.' },
+        { id: 'b', label: 'Give space, lower your voice, name what you see, offer water and a choice', points: 10, feedback: 'Space + calm + a concrete choice. Most storms pass when not fed.' },
+        { id: 'c', label: 'Call the police immediately as the first move', points: 2, feedback: 'Only for imminent danger. A police-first reflex can turn distress into arrest.' } ] },
+      { id: 'de-2', prompt: 'You feel your own heart pounding and temper rising. The trained move is…', choices: [
+        { id: 'a', label: 'Push through — leaving looks weak', points: 0, feedback: 'Your regulation is the equipment. Unregulated helpers escalate scenes.' },
+        { id: 'b', label: 'Tag out to your partner, breathe, and step back', points: 10, feedback: 'Yes. Tagging out is a skill, not a failure.' } ] } ] },
+  { id: 'resources', title: 'Knowing resources', badge: 'Map Bearer', minutes: 7,
+    summary: 'Shelters, clinics, ID help, benefits, legal aid — know the real doors, their hours, and their rules before you promise.',
+    scenarios: [
+      { id: 're-1', prompt: 'A neighbor needs a replacement ID but has no documents at all. You…', choices: [
+        { id: 'a', label: 'Tell her to go to the DMV with whatever she has', points: 2, feedback: 'She’ll be turned away. Sequence matters: birth certificate first, with fee help.' },
+        { id: 'b', label: 'Walk the sequence with her: vital records → Social Security card → state ID, with fee-waiver help', points: 10, feedback: 'Right — the dignity wallet, one document at a time, no dead ends.' } ] },
+      { id: 're-2', prompt: 'The shelter you usually refer to is full tonight. You…', choices: [
+        { id: 'a', label: 'Give the address anyway and hope', points: 0, feedback: 'A false referral costs a night and your credibility.' },
+        { id: 'b', label: 'Call ahead, find the real opening, and arrange the ride', points: 10, feedback: 'Verify before you refer. Warm handoffs, never cold addresses.' } ] } ] },
+  { id: 'follow-through', title: 'Follow-through', badge: 'Promise Keeper', minutes: 5,
+    summary: 'The hand-up is the second visit. Write it down, show up when you said, report back even when the answer is no.',
+    scenarios: [
+      { id: 'ft-1', prompt: 'You promised to return Thursday with a tent. Thursday it rains and you’re tired. You…', choices: [
+        { id: 'a', label: 'Go anyway, or send word through a partner if truly impossible', points: 10, feedback: 'Yes. Reliability is the intervention; everything else is supplies.' },
+        { id: 'b', label: 'Skip it — one day won’t matter', points: 0, feedback: 'To someone who has been promised everything, one day is the whole story.' } ] },
+      { id: 'ft-2', prompt: 'The housing referral you chased came back denied. You tell your neighbor…', choices: [
+        { id: 'a', label: 'Nothing, to avoid disappointing her', points: 0, feedback: 'Silence reads as abandonment. Bad news delivered kindly beats no news.' },
+        { id: 'b', label: 'The truth, promptly, with the next option you’re already working on', points: 10, feedback: 'Honest + next step. That is how trust compounds.' } ] } ] },
+];
+
+const FALLBACK_QUESTS: Quest[] = [
+  { id: 'q-supply', title: 'Stock a supply shelf', detail: 'Deliver socks, water, and hygiene kits to a partner pantry or outreach team.', points: 40, verification: 'Partner sign-off (name or stamp) recorded with the quest.' },
+  { id: 'q-ride', title: 'Give a verified ride', detail: 'Drive a neighbor to a clinic, shelter intake, or ID appointment they asked for.', points: 50, verification: 'Confirmed by the receiving site or the rider’s alias.' },
+  { id: 'q-laundry', title: 'Laundry day host', detail: 'Cover and host a laundry session: machines, detergent, and company.', points: 40, verification: 'Laundromat receipt or partner confirmation.' },
+  { id: 'q-docs', title: 'Document buddy', detail: 'Accompany a neighbor through one dignity-wallet step (vital records, SSA, state ID).', points: 60, verification: 'Step completed; verifier alias noted. Never record document numbers.' },
+  { id: 'q-employer', title: 'Open an employer door', detail: 'Recruit one second-chance employer to the board with a real contact and fair-chance pledge.', points: 70, verification: 'Employer confirms listing and contact route.' },
+  { id: 'q-followup', title: 'Close a loop', detail: 'Return to someone you made a promise to and report back — yes, no, or next step.', points: 30, verification: 'Your dated note of the follow-up, countersigned by a teammate.' },
+];
+
+function normalizeModules(raw: any): Module[] {
+  const mods = arr(raw, 'modules', 'training', 'courses').map((m: any, i: number): Module => {
+    const title = str(m?.title, m?.name, `Module ${i + 1}`);
+    const rawScenarios = Array.isArray(m?.scenarios) ? m.scenarios
+      : m?.scenario ? [m.scenario]
+      : arr(m?.questions ?? m?.exercises);
+    const scenarios = rawScenarios.map((s: any, j: number): Scenario => ({
+      id: str(s?.id, s?.slug) || `${slug(title, i)}-s${j}`,
+      prompt: str(s?.prompt, s?.scenario, s?.question, s?.title, s?.body),
+      choices: arr(s?.choices ?? s?.options ?? s?.answers).map((c: any, k: number): Choice => ({
+        id: str(c?.id) || String(k),
+        label: str(c?.label, c?.text, c?.choice, c?.title),
+        feedback: str(c?.feedback, c?.explanation, c?.why),
+        points: Number.isFinite(Number(c?.points)) ? Number(c.points) : (c?.correct ? 10 : 0),
+      })).filter((c) => c.label),
+    })).filter((s: any) => s.prompt && s.choices.length > 1);
+    return {
+      id: str(m?.id, m?.slug) || slug(title, i),
+      title,
+      summary: str(m?.summary, m?.description, m?.body, m?.detail),
+      minutes: Number(m?.minutes) || 5,
+      badge: str(m?.badge, m?.badgeName) || `${title} badge`,
+      lessons: arr(m?.lessons).filter((l: any) => typeof l === 'string'),
+      audience: str(m?.audience),
+      scenarios,
+    };
+  }).filter((m) => m.scenarios.length);
+  return mods.length ? mods : FALLBACK_MODULES;
+}
+
+function normalizeQuests(raw: any): Quest[] {
+  const quests = arr(raw, 'quests', 'actions', 'missions').map((q: any, i: number): Quest => {
+    const title = str(q?.title, q?.name, `Quest ${i + 1}`);
+    return {
+      id: str(q?.id, q?.slug) || slug(title, i),
+      title,
+      detail: str(q?.detail, q?.description, q?.summary, q?.body),
+      points: Number(q?.points) || 25,
+      verification: str(q?.verification, q?.completion, q?.verifiedBy, q?.proof) || 'Verified by a community partner or teammate.',
+      cadence: str(q?.cadence),
+    };
+  }).filter((q) => q.title);
+  return quests.length ? quests : FALLBACK_QUESTS;
+}
+
+const modules = normalizeModules(HANDUP_TRAINING as any);
+const quests = normalizeQuests(HANDUP_QUESTS as any);
+const totalScenarios = modules.reduce((n, m) => n + m.scenarios.length, 0);
+const maxTrainingPoints = modules.reduce((n, m) => n + m.scenarios.reduce((s, sc) => s + Math.max(...sc.choices.map((c) => c.points)), 0), 0);
+const seedLeaderboard = [
+  { alias: 'Lantern-7', points: 420 }, { alias: 'QuietHarbor', points: 365 },
+  { alias: 'SocksAndGrace', points: 310 }, { alias: 'MapBearer', points: 240 },
+  { alias: 'SecondShift', points: 175 },
+];
+---
+
+<div class="flex min-w-0 flex-col gap-4" data-handup-academy>
+  <section class={hero}>
+    <p class={eyebrow}>Hand-Up · Academy</p>
+    <h1 class={h1}>Train for the <em class={accent}>hand up,</em> not the handout.</h1>
+    <p class={lead}>
+      Short modules — dignity language, approach &amp; consent, listening, de-escalation,
+      resources, follow-through — taught as scenarios, because the street is a scenario.
+      Then quests: real, verified community actions. Progress lives on this device only.
+    </p>
+    <p class="flex flex-wrap items-center gap-2">
+      <span class={chipTeal}>{modules.length} modules · {totalScenarios} scenarios</span>
+      <span class={chipGold}>{quests.length} quests</span>
+      <span class={`${small} ${muted}`}>No account. No tracking. Alias only, and only if you opt in.</span>
+    </p>
+  </section>
+
+  <section class={`${card} border-polis-gold/60`} aria-label="The points rule">
+    <p class={eyebrow}>The rule — read it first</p>
+    <p class="mt-1 text-[14px] font-semibold leading-[1.5]">
+      Points are earned for <span class="text-polis-teal">training</span> and for
+      <span class="text-polis-teal">verified follow-through</span> — never for extracting data,
+      never for approaching counts, never for photos, stories, or headcounts of people in need.
+    </p>
+    <p class={`mt-1 ${small} ${muted}`}>
+      If a metric would reward treating a neighbor as content or as a number, it does not exist here.
+      The leaderboard ranks helpers by what they learned and what they finished — nothing about the
+      people they helped is scored, stored, or shown.
+    </p>
+  </section>
+
+  <section class={card} aria-label="Your progress">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <p class={eyebrow}>Your standing</p>
+        <p class="mt-1 text-[22px] font-semibold leading-none">
+          <span data-stat-points>0</span> <span class="text-[13px] font-semibold text-polis-muted">points</span>
+          <span class="ml-2 text-[13px] font-bold text-polis-gold" data-stat-level>Level 1 · Neighbor</span>
+        </p>
+      </div>
+      <dl class="flex gap-4 text-center">
+        <div><dt class="text-[10px] font-bold uppercase tracking-[0.14em] text-polis-muted">Streak</dt>
+          <dd class="font-mono text-[16px] font-bold tabular-nums"><span data-stat-streak>0</span>d</dd></div>
+        <div><dt class="text-[10px] font-bold uppercase tracking-[0.14em] text-polis-muted">Badges</dt>
+          <dd class="font-mono text-[16px] font-bold tabular-nums" data-stat-badges>0</dd></div>
+        <div><dt class="text-[10px] font-bold uppercase tracking-[0.14em] text-polis-muted">Quests done</dt>
+          <dd class="font-mono text-[16px] font-bold tabular-nums" data-stat-quests>0</dd></div>
+      </dl>
+    </div>
+    <div class="mt-3 h-2 overflow-hidden rounded-full bg-polis-border" role="progressbar"
+      aria-label="Progress to next level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-level-bar-wrap>
+      <div class="h-full rounded-full bg-[linear-gradient(90deg,var(--polis-plum),#c94f83)] transition-all motion-reduce:transition-none" style="width:0%" data-level-bar></div>
+    </div>
+    <p class={`mt-1.5 ${small} ${muted}`} data-level-next aria-live="polite">Answer a scenario to begin. Training max: {maxTrainingPoints} points.</p>
+    <ul class="mt-3 flex flex-wrap gap-1.5" data-badge-row aria-label="Badges"></ul>
+  </section>
+
+  <section aria-label="Training modules">
+    <h2 class={h2}>Training modules</h2>
+    <p class={`mb-3 mt-1 ${small} ${muted}`}>Pick a response; feedback and points land immediately. First answer counts — that’s the point of practice.</p>
+    <div class="grid gap-3 lg:grid-cols-2">
+      {modules.map((m, mi) => (
+        <article class={card} data-module={m.id}>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class={chipRose}>Module {mi + 1}</span>
+            <span class={chipGold}>~{m.minutes} min</span>
+            <span class={`${small} ${muted}`} data-module-status>Not started</span>
+          </div>
+          <h3 class={`${h3} mt-2`}>{m.title}</h3>
+          {m.summary && <p class={`mt-1 ${small} ${muted}`}>{m.summary}</p>}
+          {m.audience && <p class={`mt-1 ${small} ${muted}`}>For: {m.audience}s</p>}
+          {m.lessons && m.lessons.length > 0 && (
+            <ul class={`mt-2 flex flex-col gap-1.5 ${small}`}>
+              {m.lessons.map((l) => <li class="flex gap-2"><span aria-hidden="true" class="text-polis-teal">▸</span><span>{l}</span></li>)}
+            </ul>
+          )}
+          <p class={`mt-2 ${small}`}><span class="font-semibold text-polis-gold">Badge:</span> {m.badge}</p>
+          <div class="mt-3 flex flex-col gap-4">
+            {m.scenarios.map((s, si) => (
+              <fieldset class="rounded-xl border border-polis-border p-3" data-scenario={s.id}>
+                <legend class="px-1 text-[11px] font-bold uppercase tracking-[0.14em] text-polis-muted">Scenario {si + 1}</legend>
+                <p class="text-[13px] font-medium leading-[1.5]">{s.prompt}</p>
+                <div class="mt-2 flex flex-col gap-1.5" role="group" aria-label={`Choices for scenario ${si + 1} of ${m.title}`}>
+                  {s.choices.map((c) => (
+                    <button type="button" class="hu-choice rounded-xl border border-polis-border bg-polis-surface px-3 py-2 text-left text-[12.5px] leading-[1.45] transition hover:border-polis-rose/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-polis-rose motion-reduce:transition-none"
+                      data-choice data-scenario-id={s.id} data-module-id={m.id} data-choice-id={c.id}
+                      data-points={c.points} data-feedback={c.feedback} aria-pressed="false">
+                      {c.label}
+                    </button>
+                  ))}
+                </div>
+                <p class="mt-2 hidden rounded-xl bg-polis-surface px-3 py-2 text-[12.5px] leading-[1.5]" data-feedback-box aria-live="polite"></p>
+              </fieldset>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section aria-label="Verified community quests">
+    <h2 class={h2}>Quests — verified community actions</h2>
+    <p class={`mb-3 mt-1 ${small} ${muted}`}>
+      Quests pay the most because they are the real thing. Each one needs a verifier — a partner,
+      a teammate, a receiving site — named by alias. Self-reported heroics earn nothing; that is by design.
+    </p>
+    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {quests.map((q) => (
+        <article class={card} data-quest={q.id}>
+          <div class="flex items-center justify-between gap-2">
+            <span class="flex gap-1.5"><span class={chipTeal}>{q.points} pts</span>{q.cadence && <span class={chipGold}>{q.cadence}</span>}</span>
+            <span class={`${small} font-semibold`} data-quest-status>Open</span>
+          </div>
+          <h3 class={`${h3} mt-2`}>{q.title}</h3>
+          {q.detail && <p class={`mt-1 ${small} ${muted}`}>{q.detail}</p>}
+          <p class={`mt-1.5 ${small}`}><span class="font-semibold text-polis-gold">Verification:</span> {q.verification}</p>
+          <form class="mt-3 flex flex-col gap-2" data-quest-form data-quest-id={q.id} data-points={q.points}>
+            <label class={small}>
+              <span class="font-semibold">Verifier alias</span>
+              <input name="verifier" required maxlength="40" autocomplete="off" placeholder="e.g. PantryTeam-Jo"
+                class="mt-1 w-full rounded-xl border border-polis-border bg-polis-surface px-3 py-2 text-[13px] focus-visible:outline-2 focus-visible:outline-polis-rose" />
+            </label>
+            <label class={`flex items-start gap-2 ${small}`}>
+              <input type="checkbox" name="attest" required class="mt-0.5 h-4 w-4 shrink-0 accent-[#c94f83]" />
+              <span>This action happened, with the consent of everyone involved, and the verifier can confirm it.</span>
+            </label>
+            <button type="submit" class={`${btnPrimary} justify-center`}>Mark verified complete</button>
+          </form>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="grid gap-3 lg:grid-cols-2" aria-label="Leaderboard and settings">
+    <article class={card}>
+      <p class={eyebrow}>Leaderboard · opt-in, alias only</p>
+      <h2 class={`${h2} mt-1`}>Helpers, ranked by follow-through</h2>
+      <p class={`mt-1 ${small} ${muted}`}>
+        Seeded locally for shape; your alias appears only if you opt in, and only on this device
+        until a community board exists. Real names, photos, and anything about neighbors helped: never.
+      </p>
+      <ol class="mt-3 flex flex-col gap-1.5" data-leaderboard></ol>
+      <form class="mt-4 flex flex-col gap-2" data-alias-form>
+        <label class={small}>
+          <span class="font-semibold">Your alias</span>
+          <input name="alias" maxlength="24" autocomplete="off" placeholder="e.g. Lantern-8"
+            class="mt-1 w-full rounded-xl border border-polis-border bg-polis-surface px-3 py-2 text-[13px] focus-visible:outline-2 focus-visible:outline-polis-rose" />
+        </label>
+        <label class={`flex items-start gap-2 ${small}`}>
+          <input type="checkbox" name="optin" class="mt-0.5 h-4 w-4 shrink-0 accent-[#c94f83]" />
+          <span>Show my alias and points on the leaderboard. I can turn this off any time.</span>
+        </label>
+        <button type="submit" class={`${btn} justify-center`}>Save alias &amp; opt-in</button>
+        <p class={`${small} ${muted}`} data-alias-status aria-live="polite"></p>
+      </form>
+    </article>
+
+    <article class={card}>
+      <p class={eyebrow}>How levels work</p>
+      <h2 class={`${h2} mt-1`}>From neighbor to anchor</h2>
+      <ol class={`mt-2 flex flex-col gap-1.5 ${small}`}>
+        <li><strong>Level 1 · Neighbor</strong> — you showed up.</li>
+        <li><strong>Level 2 · Listener</strong> (60 pts) — training underway.</li>
+        <li><strong>Level 3 · Hand-Up Helper</strong> (150 pts) — modules done, quests begun.</li>
+        <li><strong>Level 4 · Promise Keeper</strong> (300 pts) — verified follow-through, repeatedly.</li>
+        <li><strong>Level 5 · Community Anchor</strong> (500 pts) — the person others call.</li>
+      </ol>
+      <p class={`mt-3 ${small} ${muted}`}>
+        Streaks count days you trained or completed a quest — showing up for the work,
+        never a count of people approached. Progress is stored in this browser under
+        <span class="font-mono text-[11.5px]">polis-handup-academy</span> and nowhere else.
+      </p>
+      <button type="button" class={`${btn} mt-3`} data-reset>Reset my progress</button>
+      <p class={`mt-2 ${small} ${muted}`} data-reset-status aria-live="polite"></p>
+    </article>
+  </section>
+</div>
+
+<style>
+  .hu-choice[data-state='chosen'] { border-color: var(--polis-teal); box-shadow: inset 0 0 0 1px var(--polis-teal); }
+  .hu-choice[data-state='dimmed'] { opacity: 0.55; }
+  .hu-choice:disabled { cursor: default; }
+</style>
+
+<script define:vars={{ modules, quests, seedLeaderboard }}>
+  // @ts-nocheck — vanilla DOM script, runtime-checked
+  const KEY = 'polis-handup-academy';
+  const root = document.querySelector('[data-handup-academy]');
+  if (root) {
+    const LEVELS = [
+      { at: 0, name: 'Level 1 · Neighbor' }, { at: 60, name: 'Level 2 · Listener' },
+      { at: 150, name: 'Level 3 · Hand-Up Helper' }, { at: 300, name: 'Level 4 · Promise Keeper' },
+      { at: 500, name: 'Level 5 · Community Anchor' },
+    ];
+    const blank = () => ({ answers: {}, quests: {}, alias: '', optIn: false, streak: 0, lastDay: '' });
+    let state = blank();
+    try { state = { ...blank(), ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch (e) { /* fresh start */ }
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private mode */ } };
+    const today = () => new Date().toLocaleDateString('en-CA');
+    const touchStreak = () => {
+      const t = today();
+      if (state.lastDay === t) return;
+      const y = new Date(Date.now() - 864e5).toLocaleDateString('en-CA');
+      state.streak = state.lastDay === y ? (state.streak || 0) + 1 : 1;
+      state.lastDay = t;
+    };
+    const points = () =>
+      Object.values(state.answers).reduce((n, a) => n + (a.points || 0), 0) +
+      Object.entries(state.quests).reduce((n, [id]) => n + ((quests.find((q) => q.id === id) || {}).points || 0), 0);
+    const moduleDone = (m) => m.scenarios.every((s) => state.answers[s.id]);
+    const badges = () => {
+      const out = [];
+      modules.forEach((m) => { if (moduleDone(m)) out.push({ name: m.badge, why: m.title + ' complete' }); });
+      const p = points();
+      if (Object.keys(state.answers).length) out.push({ name: 'First Step', why: 'First scenario answered' });
+      if (p >= 100) out.push({ name: 'Century', why: '100 points earned' });
+      if (Object.keys(state.quests).length) out.push({ name: 'Verified Hand', why: 'First quest verified' });
+      if (Object.keys(state.quests).length >= 3) out.push({ name: 'Loop Closer', why: 'Three quests verified' });
+      if ((state.streak || 0) >= 3) out.push({ name: 'Steady Flame', why: '3-day streak' });
+      if (modules.every(moduleDone)) out.push({ name: 'Academy Graduate', why: 'All modules complete' });
+      return out;
+    };
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    function render() {
+      const p = points();
+      let lvl = LEVELS[0], next = null;
+      LEVELS.forEach((l, i) => { if (p >= l.at) { lvl = l; next = LEVELS[i + 1] || null; } });
+      root.querySelector('[data-stat-points]').textContent = String(p);
+      root.querySelector('[data-stat-level]').textContent = lvl.name;
+      root.querySelector('[data-stat-streak]').textContent = String(state.streak || 0);
+      root.querySelector('[data-stat-quests]').textContent = String(Object.keys(state.quests).length);
+      const earned = badges();
+      root.querySelector('[data-stat-badges]').textContent = String(earned.length);
+      const pct = next ? Math.min(100, Math.round(((p - lvl.at) / (next.at - lvl.at)) * 100)) : 100;
+      root.querySelector('[data-level-bar]').style.width = pct + '%';
+      root.querySelector('[data-level-bar-wrap]').setAttribute('aria-valuenow', String(pct));
+      root.querySelector('[data-level-next]').textContent = next
+        ? (next.at - p) + ' points to ' + next.name + '. Points come from training and verified follow-through only.'
+        : 'Top level reached. Keep closing loops.';
+      const allBadges = [
+        ...modules.map((m) => ({ name: m.badge, why: m.title + ' complete' })),
+        { name: 'First Step', why: 'First scenario answered' }, { name: 'Century', why: '100 points earned' },
+        { name: 'Verified Hand', why: 'First quest verified' }, { name: 'Loop Closer', why: 'Three quests verified' },
+        { name: 'Steady Flame', why: '3-day streak' }, { name: 'Academy Graduate', why: 'All modules complete' },
+      ];
+      const earnedNames = new Set(earned.map((b) => b.name));
+      root.querySelector('[data-badge-row]').innerHTML = allBadges.map((b) =>
+        '<li class="rounded-full border px-2 py-0.5 text-[11px] font-semibold ' +
+        (earnedNames.has(b.name) ? 'border-polis-gold text-polis-gold' : 'border-polis-border text-polis-muted opacity-60') +
+        '" title="' + esc(b.why) + '">' + (earnedNames.has(b.name) ? '★ ' : '☆ ') + esc(b.name) + '</li>').join('');
+
+      modules.forEach((m) => {
+        const el = root.querySelector('[data-module="' + CSS.escape(m.id) + '"] [data-module-status]');
+        if (!el) return;
+        const done = m.scenarios.filter((s) => state.answers[s.id]).length;
+        el.textContent = done === 0 ? 'Not started' : done === m.scenarios.length ? 'Complete · badge earned' : done + '/' + m.scenarios.length + ' scenarios';
+      });
+      root.querySelectorAll('[data-scenario]').forEach((box) => {
+        const ans = state.answers[box.getAttribute('data-scenario')];
+        const fb = box.querySelector('[data-feedback-box]');
+        box.querySelectorAll('[data-choice]').forEach((btn) => {
+          const chosen = ans && ans.choiceId === btn.getAttribute('data-choice-id');
+          btn.disabled = Boolean(ans);
+          btn.setAttribute('aria-pressed', chosen ? 'true' : 'false');
+          btn.dataset.state = ans ? (chosen ? 'chosen' : 'dimmed') : '';
+          if (chosen && fb) {
+            fb.classList.remove('hidden');
+            fb.textContent = '+' + ans.points + ' pts — ' + (btn.getAttribute('data-feedback') || 'Recorded.');
+          }
+        });
+      });
+      quests.forEach((q) => {
+        const cardEl = root.querySelector('[data-quest="' + CSS.escape(q.id) + '"]');
+        if (!cardEl) return;
+        const done = state.quests[q.id];
+        cardEl.querySelector('[data-quest-status]').textContent = done ? 'Verified ✓ by ' + done.verifier : 'Open';
+        const form = cardEl.querySelector('[data-quest-form]');
+        if (form) form.classList.toggle('hidden', Boolean(done));
+      });
+      const board = [...seedLeaderboard];
+      if (state.optIn && state.alias) board.push({ alias: state.alias + ' (you)', points: p });
+      board.sort((a, b) => b.points - a.points);
+      root.querySelector('[data-leaderboard]').innerHTML = board.map((e, i) =>
+        '<li class="flex items-center justify-between gap-2 rounded-xl border border-polis-border px-3 py-2 text-[12.5px]">' +
+        '<span><strong class="font-mono tabular-nums">' + (i + 1) + '.</strong> ' + esc(e.alias) + '</span>' +
+        '<strong class="font-mono tabular-nums">' + e.points + ' pts</strong></li>').join('');
+      const aliasInput = root.querySelector('[data-alias-form] [name="alias"]');
+      const optInput = root.querySelector('[data-alias-form] [name="optin"]');
+      if (aliasInput && document.activeElement !== aliasInput) aliasInput.value = state.alias || '';
+      if (optInput) optInput.checked = Boolean(state.optIn);
+    }
+
+    root.querySelectorAll('[data-choice]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const sid = btn.getAttribute('data-scenario-id');
+        if (state.answers[sid]) return;
+        state.answers[sid] = { choiceId: btn.getAttribute('data-choice-id'), points: Number(btn.getAttribute('data-points')) || 0, at: new Date().toISOString() };
+        touchStreak(); save(); render();
+      });
+    });
+    root.querySelectorAll('[data-quest-form]').forEach((form) => {
+      form.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const verifier = form.querySelector('[name="verifier"]').value.trim();
+        if (!verifier || !form.querySelector('[name="attest"]').checked) return;
+        state.quests[form.getAttribute('data-quest-id')] = { verifier, at: new Date().toISOString() };
+        touchStreak(); save(); render();
+      });
+    });
+    root.querySelector('[data-alias-form]').addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const form = ev.currentTarget;
+      state.alias = form.querySelector('[name="alias"]').value.trim().slice(0, 24);
+      state.optIn = form.querySelector('[name="optin"]').checked && Boolean(state.alias);
+      save(); render();
+      root.querySelector('[data-alias-status]').textContent = state.optIn
+        ? 'You are on the board as ' + state.alias + '. Alias and points only.'
+        : 'Opted out. Your progress stays private on this device.';
+    });
+    root.querySelector('[data-reset]').addEventListener('click', () => {
+      state = blank(); save(); render();
+      root.querySelector('[data-reset-status]').textContent = 'Progress cleared from this device.';
+    });
+    render();
+  }
+</script>

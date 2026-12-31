@@ -1,0 +1,12 @@
+---
+import { LedgerDetail } from '../components/LedgerExplorer';
+const props: any = Astro.props ?? {};
+const params: any = props.params ?? props ?? {};
+const slug: string | undefined = params.slug ?? params.id ?? params.source ?? props.slug;
+---
+<section class="flex flex-col gap-2 pb-1 pt-1">
+  <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-polis-gold">Ledger dossier</p>
+  <h1 class="text-[27px] font-semibold leading-[1.06] tracking-[-0.02em]">The record, <em class="font-serif italic font-normal text-polis-rose">sourced.</em></h1>
+  <p class="text-[13.5px] leading-[1.55] text-polis-muted">Timeline with a source URL per claim, removal routes for the office, and a weighted successor-suitability scorer.</p>
+</section>
+<LedgerDetail client:load slug={slug} />

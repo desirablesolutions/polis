@@ -1,0 +1,56 @@
+---
+// Screen (v0.9.0, Lane B): /meta/onboarding — programmer path.
+import { META_MODULES, META_NAV } from '../data/meta';
+import { accent, body, btn, card, eyebrow, h1, h2, h3, hero, lead, mono, muted, small } from '../components/tokens';
+const steps = [
+  { title: '1 · Read the grammar first', body: 'docs/SPEC.md, ARCHITECTURE.md, docs/ROUTING.md, then this /meta section. POLIS is a typology system: most contribution mistakes are putting a thing in the wrong typology, not writing bad code.' },
+  { title: '2 · Run it', body: 'npm install, npm run dev for local refinement, npm run check (0 errors) and npm run build before any PR. There is no server to configure — static is the point.' },
+  { title: '3 · Add a route (the canonical augmentation)', body: 'One literal in src/routes/registry.ts (id / pattern / screen / title / about / group / expansion) + one src/screens/FooScreen.astro. The lazy glob picks the screen up; the sitemap regenerates; boot validation fails the build on duplicate ids/patterns or missing screens. Never add a parameterized page file.' },
+  { title: '4 · Add data like an auditor', body: 'Seed data lives in src/data/* with source, as-of date, and honesty status per figure. Modeled ≠ measured; scaffold ≠ seeded; allegation ≠ charge ≠ finding. If you cannot source it, label it UNVERIFIED or leave the honest empty state.' },
+  { title: '5 · Respect the boundaries', body: 'Dependencies point one way (table below). Client islands never import seed-JSON bundles — screens pass slim serialized props. Screens never render <Layout>. Registry/match stay pure data.' },
+  { title: '6 · Ship through the gates', body: 'Branch feat/<area>-<slug> or fix/<area>-<slug>; PR must pass check + build; squash-merge; releases tag vMAJOR.MINOR.PATCH and update SPEC + changelog. Preserve every existing URL — alias, never rename.' },
+];
+const rules = [
+  'No fake anything: no fake auth, no invented numbers, no placeholder people presented as real. Stubs throw NotConfigured and say so in UI.',
+  'Exact labels for legal status; right of reply is a feature, not a courtesy. Enemies/Ledger changes need methodology citation per claim.',
+  'Consent-first for people-data: alias by default, coarse locale only, nothing sent without the person. Hand-Up data stays on-device until a sync design passes ethics review (docs/HANDUP_ETHICS.md).',
+  'i18n key parity across en/es/zh/tl/vi/ar for chrome; never machine-translate the public record.',
+  'Accessibility is a gate, not a polish pass: keyboard path, focus order, reduced-motion, contrast. Screenshot-backed visual claims only.',
+  'No ads, no engagement ranking, no dark patterns — in code review, this is a correctness issue.',
+];
+---
+<section class={hero}>
+  <p class={eyebrow}>Meta · onboarding</p>
+  <h1 class={h1}>Augment it <em class={accent}>properly</em></h1>
+  <p class={lead}>
+    POLIS is built to be forked by locale and extended by strangers. This is the path:
+    module boundaries, PR gates, and the data-honesty rules that are not negotiable.
+  </p>
+  <nav aria-label="Meta sections" class="flex flex-wrap gap-1.5">
+    {META_NAV.map((n) => <a href={n.href} aria-current={n.href === '/meta/onboarding' ? 'page' : undefined} class={`${btn} bevel-btn ${n.href === '/meta/onboarding' ? 'border-polis-rose/60 text-polis-rose' : ''}`}>{n.label}</a>)}
+  </nav>
+</section>
+<section class="mt-4 flex flex-col gap-3" aria-label="Programmer path">
+  {steps.map((s) => (
+    <article class={`${card} bevel-card`}>
+      <h2 class={h3}>{s.title}</h2>
+      <p class={`${body} ${muted} mt-1`}>{s.body}</p>
+    </article>
+  ))}
+</section>
+<section class={`${card} bevel-card mt-4`} aria-label="Module boundaries">
+  <p class={eyebrow}>Module boundaries</p>
+  <h2 class={`${h2} mt-1`}>One typology, <em class={accent}>one job</em></h2>
+  <div class="mt-2 flex flex-col gap-1.5">
+    {META_MODULES.map((m) => (
+      <p class={small}><span class={`${mono} font-bold text-polis-gold`}>{m.dir}</span> <span class={muted}>— {m.role}. {m.rule}</span></p>
+    ))}
+  </div>
+</section>
+<section class={`${card} bevel-card mt-4 border-polis-rose/50`} aria-label="Data honesty rules">
+  <p class={eyebrow}>Data-honesty rules — the constitution</p>
+  <h2 class={`${h2} mt-1`}>Break these and it is <em class={accent}>not POLIS</em></h2>
+  <ul class={`${body} ${muted} mt-2 list-disc space-y-1.5 pl-5`}>
+    {rules.map((r) => <li>{r}</li>)}
+  </ul>
+</section>

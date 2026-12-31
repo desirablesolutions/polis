@@ -1,0 +1,28 @@
+---
+// Screen (v0.9.0, Lane B): /meta/issues — honest known issues.
+import { META_ISSUES, META_NAV } from '../data/meta';
+import { accent, body, btn, card, chip, eyebrow, h1, hero, lead, muted } from '../components/tokens';
+const sevClass = (s: string) => s === 'high' ? 'text-polis-rose border-polis-rose/60' : s === 'medium' ? 'text-polis-gold border-polis-gold/60' : 'text-polis-teal border-polis-teal/60';
+---
+<section class={hero}>
+  <p class={eyebrow}>Meta · issues</p>
+  <h1 class={h1}>Known issues, <em class={accent}>stated plainly</em></h1>
+  <p class={lead}>
+    A system that audits budgets and names enemies does not get to hide its own defects.
+    Severity-ranked, no euphemisms. If you find one that is not listed, that is itself an issue.
+  </p>
+  <nav aria-label="Meta sections" class="flex flex-wrap gap-1.5">
+    {META_NAV.map((n) => <a href={n.href} aria-current={n.href === '/meta/issues' ? 'page' : undefined} class={`${btn} bevel-btn ${n.href === '/meta/issues' ? 'border-polis-rose/60 text-polis-rose' : ''}`}>{n.label}</a>)}
+  </nav>
+</section>
+<section class="mt-4 flex flex-col gap-3" aria-label="Known issues">
+  {META_ISSUES.map((i) => (
+    <article class={`${card} bevel-card`}>
+      <p class="flex flex-wrap items-center gap-2">
+        <span class={`${chip} ${sevClass(i.severity)}`}>{i.severity}</span>
+        <strong>{i.title}</strong>
+      </p>
+      <p class={`${body} ${muted} mt-1`}>{i.body}</p>
+    </article>
+  ))}
+</section>

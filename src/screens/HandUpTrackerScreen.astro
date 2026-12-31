@@ -1,0 +1,331 @@
+---
+// Screen (v0.8.0): Hand-Up tracker — local-only case pipeline.
+// Route/title/Layout owned by src/routes/registry.ts + [...path].astro.
+// Reads/writes localStorage 'polis-handup-cases' (written by intake).
+// Nothing leaves the device; "sent" always means sent by the person.
+import {
+  accent, btn, btnPrimary, card, eyebrow, h1, h2, hero, lead,
+  link, muted, small,
+} from '../components/tokens';
+
+const nav = [
+  { href: '/handup', label: 'Hand-Up' },
+  { href: '/handup/intake', label: 'Intake' },
+  { href: '/handup/academy', label: 'Academy' },
+  { href: '/handup/phaneron', label: 'Phaneron' },
+  { href: '/handup/tracker', label: 'Tracker' },
+];
+const stages = [
+  ['draft', 'Draft'], ['consented', 'Consented'], ['sent-by-user', 'Sent by you'],
+  ['acknowledged', 'Acknowledged'], ['referred', 'Referred'], ['housed-working', 'Housed / working'],
+];
+---
+  <section class={hero}>
+    <p class={eyebrow}>Hand-Up tracker · this device only</p>
+    <h1 class={h1}>Your cases, <em class={accent}>your pace</em></h1>
+    <p class={lead}>
+      Every case here lives in this browser and nowhere else. Advance the stage when
+      <em>you</em> act — POLIS never sends, submits, or reports anything. In crisis
+      tonight? <a class={link} href="tel:211">2-1-1</a> · <a class={link} href="tel:988">9-8-8</a> ·
+      DV <a class={link} href="tel:+18007997233">1-800-799-7233</a>.
+    </p>
+    <nav aria-label="Hand-Up sections" class="flex flex-wrap gap-1.5">
+      {nav.map((n) => (
+        <a href={n.href} aria-current={n.href === '/handup/tracker' ? 'page' : undefined}
+           class={`${btn} bevel-btn ${n.href === '/handup/tracker' ? 'border-polis-rose/60 text-polis-rose' : ''}`}>{n.label}</a>
+      ))}
+    </nav>
+  </section>
+
+  <section class={`${card} bevel-card mt-3`} aria-label="Pipeline summary">
+    <h2 class={h2}>Pipeline</h2>
+    <ol id="hu-pipeline" class="mt-3 flex flex-wrap items-center gap-1.5" aria-label="Case counts by stage">
+      {stages.map(([key, label], i) => (
+        <>
+          <li class="bevel-chip rounded-full border border-polis-border px-2.5 py-1 text-[12px] font-semibold">
+            {label} <span class="text-polis-gold" data-count={key}>0</span>
+          </li>
+          {i < stages.length - 1 ? <li aria-hidden="true" class={muted}>→</li> : null}
+        </>
+      ))}
+    </ol>
+    <div id="hu-reminders" class="mt-3" role="status" aria-live="polite"></div>
+    <p class="mt-3 flex flex-wrap gap-2">
+      <a class={`${btnPrimary} bevel-btn`} href="/handup/intake">New intake</a>
+      <button type="button" id="hu-export-all" class={`${btn} bevel-btn`}>Export all cases (JSON)</button>
+      <label class={`${btn} bevel-btn cursor-pointer`}>
+        Import cases (JSON)
+        <input id="hu-import" type="file" accept="application/json,.json" class="sr-only" />
+      </label>
+    </p>
+    <p class={`${small} ${muted} mt-2`}>
+      Export before switching devices or clearing browser data — there is no cloud
+      copy to recover from, by design.
+    </p>
+  </section>
+
+  <div id="hu-cases" class="mt-3 flex flex-col gap-3"></div>
+  <p id="hu-live" class={`${small} ${muted} mt-2`} role="status" aria-live="polite"></p>
+
+<script>
+  // @ts-nocheck — vanilla DOM script, runtime-checked
+  const KEY = 'polis-handup-cases';
+  const STAGES = [
+    ['draft', 'Draft'], ['consented', 'Consented'], ['sent-by-user', 'Sent by you'],
+    ['acknowledged', 'Acknowledged'], ['referred', 'Referred'], ['housed-working', 'Housed / working'],
+  ];
+  const stageIdx = (s) => Math.max(0, STAGES.findIndex(([k]) => k === s));
+  const $ = (s, r = document) => r.querySelector(s);
+  const live = $('#hu-live');
+  const say = (m) => { live.textContent = m; };
+  const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(v) ? v : []; } catch { return []; } };
+  const store = (cases) => localStorage.setItem(KEY, JSON.stringify(cases));
+  const today = () => new Date().toISOString().slice(0, 10);
+  const fmtDate = (iso) => {
+    if (!iso) return '';
+    const d = new Date(iso.length === 10 ? iso + 'T12:00:00' : iso);
+    return isNaN(d) ? iso : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  };
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+  const BTN = 'inline-flex items-center gap-1.5 rounded-full border border-polis-border bg-polis-surface px-3 py-1.5 text-[12.5px] font-semibold transition hover:border-polis-rose/60';
+  const INPUT = 'bevel-input rounded-xl border border-polis-border bg-polis-surface px-3 py-2 text-[13px] text-polis-text';
+
+  function update(id, fn, msg) {
+    const cases = load();
+    const c = cases.find((x) => x.id === id);
+    if (!c) return;
+    fn(c);
+    c.updatedAt = new Date().toISOString();
+    store(cases);
+    render();
+    if (msg) say(msg);
+  }
+
+  function reminders(cases) {
+    const wrap = $('#hu-reminders');
+    wrap.textContent = '';
+    const notes = [];
+    cases.forEach((c) => {
+      const done = c.status === 'housed-working';
+      if (!done && c.followUpDate && c.followUpDate < today())
+        notes.push(`⏰ ${c.alias}: follow-up was due ${fmtDate(c.followUpDate)} — a short “checking in on my packet” to ${c.official?.name || 'the office'} keeps it owned.`);
+      else if (!done && c.followUpDate === today())
+        notes.push(`📅 ${c.alias}: follow-up due today.`);
+      if (c.status === 'consented')
+        notes.push(`✉️ ${c.alias}: packet is consented but not marked sent. Sending is your call — export or print from intake when ready.`);
+      if (c.status === 'sent-by-user' && c.responseBy && c.responseBy < today())
+        notes.push(`📌 ${c.alias}: requested response date (${fmtDate(c.responseBy)}) has passed with no acknowledgment logged.`);
+      if (c.needTonight && !done)
+        notes.push(`🌙 ${c.alias}: marked “safe place tonight” — 2-1-1 can route to a bed faster than any packet.`);
+    });
+    if (!notes.length) {
+      wrap.append(el('p', 'text-[12.5px] text-polis-muted',
+        cases.length ? 'No reminders due. Set a follow-up date on a case and it will surface here.' : ''));
+      return;
+    }
+    const h = el('h3', 'text-[13px] font-bold text-polis-gold', 'Reminders');
+    const ul = el('ul', 'mt-1 list-disc space-y-1 pl-5 text-[13px] leading-[1.5]');
+    notes.forEach((n) => ul.append(el('li', '', n)));
+    wrap.append(h, ul);
+  }
+
+  function caseCard(c) {
+    const card = el('article', 'bevel-card rounded-2xl border border-polis-border bg-polis-surface p-4 shadow-[0_10px_30px_rgba(10,2,16,0.16)]');
+    const head = el('div', 'flex flex-wrap items-baseline gap-x-2 gap-y-1');
+    head.append(el('h3', 'text-[15px] font-semibold', c.alias || 'Neighbor'));
+    const stage = STAGES[stageIdx(c.status)] || STAGES[0];
+    head.append(el('span', 'bevel-chip rounded-full border border-polis-border px-2 py-0.5 text-[10.5px] font-semibold text-polis-gold', stage[1]));
+    if (c.needTonight) head.append(el('span', 'rounded-full border border-polis-rose/60 px-2 py-0.5 text-[10.5px] font-semibold text-polis-rose', 'safe place tonight'));
+    card.append(head);
+
+    const meta = [
+      c.official ? `To: ${c.official.name}${c.official.title ? `, ${c.official.title}` : ''}` : 'To: general',
+      c.locale && (c.locale.city || c.locale.county)
+        ? [c.locale.city, c.locale.county && `${c.locale.county} County`, c.locale.state].filter(Boolean).join(', ') : '',
+      c.createdAt ? `started ${fmtDate(c.createdAt)}` : '',
+      c.responseBy ? `response requested by ${fmtDate(c.responseBy)}` : '',
+    ].filter(Boolean).join(' · ');
+    card.append(el('p', 'mt-1 text-[12.5px] text-polis-muted', meta));
+
+    if ((c.needs || []).length) {
+      const needs = el('p', 'mt-2 flex flex-wrap gap-1.5');
+      c.needs.forEach((n) => needs.append(el('span',
+        'bevel-chip rounded-full border border-polis-border px-2 py-0.5 text-[11px] font-semibold',
+        `${n.label || n.sector} · ${n.urgency || 'soon'}`)));
+      card.append(needs);
+    }
+
+    // Stage progress dots
+    const dots = el('ol', 'mt-3 flex flex-wrap gap-1', null);
+    dots.setAttribute('aria-label', `Stage ${stageIdx(c.status) + 1} of ${STAGES.length}: ${stage[1]}`);
+    STAGES.forEach(([k, label], i) => {
+      const li = el('li', `rounded-full px-2 py-0.5 text-[10.5px] font-semibold border ${
+        i < stageIdx(c.status) ? 'border-polis-teal/60 text-polis-teal'
+        : i === stageIdx(c.status) ? 'border-polis-rose/60 text-polis-rose'
+        : 'border-polis-border text-polis-muted'}`, label);
+      dots.append(li);
+    });
+    card.append(dots);
+
+    // Controls: status select + advance + follow-up date
+    const controls = el('div', 'mt-3 flex flex-wrap items-end gap-2');
+    const statusWrap = el('label', 'text-[12px] font-semibold', 'Status');
+    const sel = el('select', `${INPUT} mt-1 block`);
+    sel.setAttribute('aria-label', `Status for ${c.alias}`);
+    STAGES.forEach(([k, label]) => {
+      const o = el('option', '', label); o.value = k; o.selected = k === c.status; sel.append(o);
+    });
+    sel.addEventListener('change', () => update(c.id, (x) => {
+      x.status = sel.value;
+      x.outcomeLog = [...(x.outcomeLog || []), { at: new Date().toISOString(), text: `Stage → ${STAGES[stageIdx(sel.value)][1]}`, status: sel.value }];
+    }, `${c.alias} moved to ${STAGES[stageIdx(sel.value)][1]}.`));
+    statusWrap.append(sel);
+    controls.append(statusWrap);
+
+    if (stageIdx(c.status) < STAGES.length - 1) {
+      const next = STAGES[stageIdx(c.status) + 1];
+      const adv = el('button', `${BTN} bevel-btn`, `Advance → ${next[1]}`);
+      adv.type = 'button';
+      adv.addEventListener('click', () => update(c.id, (x) => {
+        x.status = next[0];
+        x.outcomeLog = [...(x.outcomeLog || []), { at: new Date().toISOString(), text: `Stage → ${next[1]}`, status: next[0] }];
+      }, `${c.alias} advanced to ${next[1]}.`));
+      controls.append(adv);
+    }
+
+    const fuWrap = el('label', 'text-[12px] font-semibold', 'Follow-up date');
+    const fu = el('input', `${INPUT} mt-1 block`);
+    fu.type = 'date'; fu.value = c.followUpDate || '';
+    fu.setAttribute('aria-label', `Follow-up date for ${c.alias}`);
+    fu.addEventListener('change', () => update(c.id, (x) => { x.followUpDate = fu.value; },
+      fu.value ? `Follow-up for ${c.alias} set to ${fmtDate(fu.value)}.` : 'Follow-up cleared.'));
+    fuWrap.append(fu);
+    controls.append(fuWrap);
+    card.append(controls);
+
+    // Outcome log
+    const log = c.outcomeLog || [];
+    if (log.length) {
+      const ul = el('ul', 'mt-3 space-y-1 border-t border-polis-border pt-2 text-[12.5px] leading-[1.5]');
+      [...log].reverse().forEach((entry) => {
+        const li = el('li', '');
+        li.append(el('span', 'font-mono text-polis-muted', `${fmtDate(entry.at)} `),
+                  document.createTextNode(entry.text || ''));
+        ul.append(li);
+      });
+      card.append(ul);
+    }
+    const addRow = el('div', 'mt-2 flex flex-wrap gap-2');
+    const note = el('input', `${INPUT} min-w-[200px] flex-1`);
+    note.placeholder = 'Log an outcome — e.g. “office replied, intake call Thursday”';
+    note.setAttribute('aria-label', `New outcome note for ${c.alias}`);
+    const add = el('button', `${BTN} bevel-btn`, 'Add to log');
+    add.type = 'button';
+    const submit = () => {
+      const text = note.value.trim();
+      if (!text) { say('Write the outcome first.'); note.focus(); return; }
+      update(c.id, (x) => {
+        x.outcomeLog = [...(x.outcomeLog || []), { at: new Date().toISOString(), text, status: x.status }];
+      }, 'Outcome logged.');
+    };
+    add.addEventListener('click', submit);
+    note.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); submit(); } });
+    addRow.append(note, add);
+    card.append(addRow);
+
+    // Case actions
+    const actions = el('div', 'mt-3 flex flex-wrap gap-2 border-t border-polis-border pt-3');
+    const edit = el('a', `${BTN} bevel-btn`, 'Open in intake');
+    edit.href = `/handup/intake?case=${encodeURIComponent(c.id)}`;
+    actions.append(edit);
+    const dl = (label, name, text, type) => {
+      const b = el('button', `${BTN} bevel-btn`, label);
+      b.type = 'button';
+      b.addEventListener('click', () => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([text], { type }));
+        a.download = name; a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      });
+      return b;
+    };
+    const slug = (c.alias || 'case').replace(/[^\w-]+/g, '-');
+    if (c.packetMarkdown) actions.append(dl('Packet (.md)', `handup-${slug}.md`, c.packetMarkdown, 'text/markdown'));
+    actions.append(dl('Case (.json)', `handup-${slug}.json`, JSON.stringify(c, null, 2), 'application/json'));
+    const del = el('button', `${BTN} bevel-btn text-polis-rose`, 'Delete case');
+    del.type = 'button';
+    del.addEventListener('click', () => {
+      if (!confirm(`Delete the case for ${c.alias} from this device? Export first if you may need it.`)) return;
+      store(load().filter((x) => x.id !== c.id));
+      render();
+      say(`Case for ${c.alias} deleted from this device.`);
+    });
+    actions.append(del);
+    card.append(actions);
+    return card;
+  }
+
+  function render() {
+    const cases = load().sort((a, b) =>
+      (a.followUpDate || '9999').localeCompare(b.followUpDate || '9999') ||
+      String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+    STAGES.forEach(([k]) => {
+      const n = document.querySelector(`[data-count="${k}"]`);
+      if (n) n.textContent = String(cases.filter((c) => c.status === k).length);
+    });
+    reminders(cases);
+    const wrap = $('#hu-cases');
+    wrap.textContent = '';
+    if (!cases.length) {
+      const empty = el('section', 'bevel-card rounded-2xl border border-polis-border bg-polis-surface p-4');
+      empty.append(
+        el('h2', 'text-[17px] font-semibold', 'No cases on this device yet'),
+        el('p', 'mt-1 text-[13px] leading-[1.5] text-polis-muted',
+          'Start with intake: consent section by section, alias by default, coarse locale only. The packet is yours to send — or not.'),
+      );
+      const a = el('a', `${BTN} bevel-btn mt-3`, 'Begin intake');
+      a.href = '/handup/intake';
+      empty.append(a);
+      wrap.append(empty);
+      return;
+    }
+    cases.forEach((c) => wrap.append(caseCard(c)));
+  }
+
+  $('#hu-export-all').addEventListener('click', () => {
+    const cases = load();
+    if (!cases.length) { say('No cases to export yet.'); return; }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(cases, null, 2)], { type: 'application/json' }));
+    a.download = 'handup-cases.json'; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    say(`Exported ${cases.length} case${cases.length === 1 ? '' : 's'}. Keep the file somewhere safe — it contains what you consented to include.`);
+  });
+  $('#hu-import').addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      const incoming = Array.isArray(parsed) ? parsed : [parsed];
+      const valid = incoming.filter((c) => c && typeof c === 'object' && c.id && c.alias);
+      if (!valid.length) { say('That file held no Hand-Up cases.'); return; }
+      const cases = load();
+      let added = 0;
+      valid.forEach((c) => {
+        const i = cases.findIndex((x) => x.id === c.id);
+        if (i >= 0) cases[i] = c; else { cases.unshift(c); added++; }
+      });
+      store(cases);
+      render();
+      say(`Imported ${valid.length} case${valid.length === 1 ? '' : 's'} (${added} new) onto this device.`);
+    } catch { say('Import failed — that was not valid Hand-Up JSON.'); }
+    e.target.value = '';
+  });
+
+  render();
+</script>

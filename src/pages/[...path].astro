@@ -1,0 +1,64 @@
+---
+/**
+ * POLIS catch-all router — the ONLY page component (v0.5.0).
+ *
+ * There are no per-route files and no parameterized route files. The route
+ * table is data (src/routes/registry.ts), concrete paths are expanded from
+ * seed data (src/routes/generate.ts), and each concrete path renders its
+ * single-file screen from src/screens/ inside the shared Layout.
+ *
+ * Boot: getStaticPaths() runs main.boot() (registry + screen validation)
+ * and main.secure() (path safety) before generating anything — a malformed
+ * registry fails the build instead of shipping a half-routed site.
+ *
+ * Unknown paths: matchRoute() resolves them to the error route. In the
+ * static build only generated paths exist on the host, so /error and /404
+ * are generated as concrete routes; under `astro dev` (or a future SSR
+ * adapter) an unmatched path renders ErrorScreen through the fallback
+ * below. See docs/ROUTING.md for the host-level 404 note.
+ */
+import Layout from '../layouts/Layout.astro';
+import { boot, secure } from '../main';
+import { expandRoutes, type ConcreteRoute } from '../routes/generate';
+import { matchRoute } from '../routes/match';
+import { ERROR_ROUTE } from '../routes/registry';
+import { loadScreen, screenNames } from '../screens';
+
+export function getStaticPaths() {
+  boot(screenNames);
+  const concrete = expandRoutes();
+  secure(concrete.map((route) => route.url));
+  return concrete.map((route) => ({
+    params: { path: route.pathParam },
+    props: route,
+  }));
+}
+
+const concrete = Astro.props as ConcreteRoute | undefined;
+
+// Fallback for paths with no generated page (dev / future SSR): unknown →
+// error screen, never a blank or a crash.
+const matched = concrete ?? (() => {
+  const match = matchRoute(Astro.url.pathname);
+  const route = match.fallback ? ERROR_ROUTE : match.route;
+  return {
+    id: route.id,
+    pattern: route.pattern,
+    url: Astro.url.pathname,
+    pathParam: undefined,
+    screen: route.screen,
+    title: route.title,
+    description: route.description,
+    group: route.group,
+    about: route.about,
+    label: route.title,
+    params: match.params,
+    props: {},
+  } satisfies ConcreteRoute;
+})();
+
+const Screen = await loadScreen(matched.screen);
+---
+<Layout title={matched.title} description={matched.description}>
+  <Screen {...matched.props} route={matched} params={matched.params} />
+</Layout>

@@ -1,0 +1,229 @@
+---
+// Screen (v0.6.0): single-file page body. Route/title/Layout are owned by
+// src/routes/registry.ts + src/pages/[...path].astro — do not add <Layout> here.
+//
+// City sections (integration-verified, scoped like CountyScreen): stats ·
+// politicians & officials · citizenry · city hall & entities · issues ·
+// meetings & deadlines · posts. City scope is exact: repository rows whose
+// `locale` is this city's slug — state/federal officials live on the county
+// and state pages, not claimed as city hall here.
+import {
+  counties, stateByCode, stateHref, countyHref, cityHref, fmtPop,
+  officialsNational, entities, users, posts, type CityLocale,
+} from '../services/repository';
+import { issues, people, sortedEvents } from '../services/data';
+import { accent, card, chip, chipTeal, eyebrow, grid2, h1, h2, hero, lead, link, muted, small } from '../components/tokens';
+import Breadcrumbs from '../components/Breadcrumbs';
+import PagedList from '../components/PagedList';
+import { breadcrumbTrail } from '../services/breadcrumb-trail';
+import { livingCostForPath, loadLivingCostComponents, LIVING_COST_STATUS_META } from '../routes/generate';
+
+const { c } = Astro.props as { c: CityLocale };
+const st = stateByCode(c.state);
+const county = counties.find((x) => x.state === c.state && x.slug === c.county);
+const inCity = <T extends { state?: string; locale?: string }>(rows: T[]) =>
+  rows.filter((r) => r.state === c.state && r.locale === c.slug);
+const officials = inCity(officialsNational);
+const ents = inCity(entities);
+const cityHalls = ents.filter((e) => /agency|government|city|county/i.test(e.type || ''));
+const citizens = inCity(users);
+const cityPosts = inCity(posts);
+const isDuluth = c.state === 'GA' && (c.slug === 'duluth-ga' || c.slug === 'duluth');
+const isGwinnettCity = county?.slug === 'gwinnett-ga' || county?.slug === 'gwinnett';
+const duluthPeople = isDuluth ? people.filter((p: any) => String(p.district || '').toLowerCase().includes('duluth')) : [];
+const topIssues = isGwinnettCity
+  ? [...(issues as any[])].sort((a, b) => b.score - a.score).slice(0, 4)
+  : [];
+const meetings = isGwinnettCity ? sortedEvents.slice(0, 4) : [];
+
+const stats: Array<[string, string]> = [
+  ['Population', fmtPop(c.population)],
+  ['County', county?.name || c.county || '—'],
+  ['State', st?.name || c.state],
+  ['Politicians & officials', String(officials.length + duluthPeople.length)],
+  ['Citizenry profiles', String(citizens.length)],
+  ['City hall & entities', String(ents.length)],
+  ['Posts & actions', String(cityPosts.length)],
+  ['Seeded', c.seeded ? 'yes' : 'scaffold'],
+];
+const officialItems = officials.map((o) => ({
+  href: o.href, title: o.name,
+  meta: [o.role || 'official', o.level, o.party].filter(Boolean).join(' · '),
+}));
+const citizenItems = citizens.map((u) => ({
+  href: u.href, title: u.name,
+  meta: `@${u.handle}${u.type ? ` · ${u.type}` : ''}`,
+  chips: u.tags.map((t) => `#${t}`),
+}));
+const entityItems = ents.map((e) => ({
+  href: e.href, title: e.name,
+  meta: e.type || 'entity',
+  badge: cityHalls.includes(e) ? 'city hall / agency' : undefined,
+  chips: e.tags.map((t) => `#${t}`),
+}));
+// Living-Cost Observatory (v0.6.0): status chip + gap summary + mini-graph
+// when this locale is seeded in the dataset; honest no-data card otherwise.
+const lcPath = cityHref(c);
+const lc = livingCostForPath(lcPath);
+const { StatusChip, MiniCostGraph } = await loadLivingCostComponents();
+
+---
+  <Breadcrumbs trail={breadcrumbTrail({ state: c.state, county: county?.slug, city: c.slug })} />
+  <section class={`${hero} mt-1`}>
+    <p class={eyebrow}>City · {c.state}{county ? ` · ${county.name}` : ''}</p>
+    <h1 class={h1}>{c.name} <em class={accent}>seeded.</em></h1>
+    <p class={lead}>
+      {c.population ? `Population ${fmtPop(c.population)}. ` : ''}
+      City hall is the closest decider: zoning, streets, libraries, and the two-minute comment that actually lands.
+    </p>
+    <p class="flex flex-wrap gap-1">
+      <span class={chipTeal}>seeded</span>
+      {lc && lc.status !== 'unknown' && (
+        <span class={chip} style={`border-color:${LIVING_COST_STATUS_META[lc.status].color};color:${LIVING_COST_STATUS_META[lc.status].color}`}>● living cost: {lc.status}</span>
+      )}
+      <span class={chip}>{officials.length + duluthPeople.length} officials</span>
+      <span class={chip}>{citizens.length} citizens</span>
+      <span class={chip}>{ents.length} entities</span>
+      <span class={chip}>{cityPosts.length} posts</span>
+    </p>
+  </section>
+
+  <section class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-polis-border bg-polis-border sm:grid-cols-4" aria-label="City stats">
+    {stats.map(([label, value]) => (
+      <div class="bg-polis-surface px-3.5 py-3">
+        <div class={eyebrow}>{label}</div>
+        <div class="text-[17px] font-bold leading-tight tracking-tight">{value}</div>
+      </div>
+    ))}
+  </section>
+
+  <section class={`${card} mt-3`} aria-label="Living cost">
+    <p class={eyebrow}>Living-Cost Observatory</p>
+    <div class="mt-1 flex flex-wrap items-center gap-2">
+      <h2 class={h2}>Living-cost gap</h2>
+      {lc && lc.status !== 'unknown' && (StatusChip
+        ? <StatusChip tone={lc.status} label={lc.statusLabel} size="sm" />
+        : <span class={chip} style={`border-color:${LIVING_COST_STATUS_META[lc.status].color};color:${LIVING_COST_STATUS_META[lc.status].color}`}>● {lc.status} — {lc.statusLabel}</span>)}
+    </div>
+    {lc ? (
+      <>
+        {lc.summary && <p class={`${small} ${muted} mt-1`}>{lc.summary}</p>}
+        {lc.facts.length > 0 && (
+          <dl class="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {lc.facts.map(([k, v]) => (
+              <div class="min-w-0 rounded-xl border border-polis-border px-2 py-1.5">
+                <dt class="text-[9.5px] font-bold uppercase tracking-[0.12em] text-polis-muted">{k}</dt>
+                <dd class="truncate font-mono text-[13px] font-bold tabular-nums">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </>
+    ) : (
+      <p class={`${small} ${muted} mt-1`}>
+        No living-cost data seeded for {c.name} yet — POLIS will not invent a
+        number. The observatory publishes only places it can source.
+      </p>
+    )}
+    <p class="mt-3 flex flex-wrap gap-2">
+      <a class={link} href={lc?.id ? `/living-cost?locale=${encodeURIComponent(lc.id)}` : '/living-cost'}>Open the Living-Cost Observatory</a>
+      <a class={link} href="/living-cost/methodology">Methodology</a>
+      <a class={link} href="/living-cost/compare">Compare locales</a>
+    </p>
+  </section>
+  {lc && MiniCostGraph && (
+    <div class="mt-3"><MiniCostGraph path={lcPath} localeId={lc.id} /></div>
+  )}
+
+  {duluthPeople.length > 0 && (
+    <section class={`${card} mt-3`} aria-label="Duluth dossiers">
+      <h2 class={h2}>Duluth dossiers</h2>
+      <div class={`${grid2} mt-1`}>
+        {duluthPeople.map((p: any) => (
+          <div class="goal"><b><a href={`/people/${p.slug}`}>{p.name}</a></b>
+            <span>{p.role} · ally {p.ally_score_1_5}/5 · next election {p.next_election}</span></div>
+        ))}
+      </div>
+      <p class="mt-3 flex flex-wrap gap-2">
+        <a class={link} href="/people">All dossiers</a><a class={link} href="/meetings">Meetings</a>
+        <a class={link} href="/issues">Issues</a><a class={link} href="/raise">Raise an action</a>
+      </p>
+    </section>
+  )}
+
+  <div class={`${grid2} mt-3`}>
+    <section class={card} aria-label="Politicians and officials">
+      <h2 class={h2}>Politicians &amp; officials <span class={muted}>({officials.length})</span></h2>
+      <PagedList client:load items={officialItems} pageSize={8} itemLabel="officials" ariaLabel={`${c.name} officials`} emptyText="No city officials seeded yet — see the county and state pages." />
+      <p class="mt-2 flex flex-wrap gap-2">
+        {county && <a class={link} href={countyHref(county)}>{county.name} officials</a>}
+        <a class={link} href={stateHref(c.state)}>{st?.name || c.state}</a>
+        <a class={link} href="/directory?type=official">All officials</a>
+      </p>
+    </section>
+    <section class={card} aria-label="Citizenry">
+      <h2 class={h2}>Citizenry <span class={muted}>({citizens.length})</span></h2>
+      <PagedList client:load items={citizenItems} pageSize={8} itemLabel="citizens" ariaLabel={`${c.name} citizenry`} emptyText="No citizen profiles seeded here yet — be the first node." />
+      <p class="mt-2 flex flex-wrap gap-2">
+        <a class={link} href="/welcome">Set up your node</a>
+        <a class={link} href="/directory">Directory</a>
+      </p>
+    </section>
+  </div>
+
+  <section class={`${card} mt-3`} aria-label="City hall and entities">
+    <h2 class={h2}>City hall &amp; entities <span class={muted}>({ents.length})</span></h2>
+    <PagedList client:load items={entityItems} pageSize={8} itemLabel="entities" ariaLabel={`${c.name} entities`} emptyText="None seeded for this city yet." />
+  </section>
+
+  <div class={`${grid2} mt-3`}>
+    <section class={card} aria-label="Issues">
+      <h2 class={h2}>Issues</h2>
+      {topIssues.length ? (
+        <div>
+          {topIssues.map((i: any) => (
+            <div class="goal"><b><a href={`/issues/${i.slug}`}>{i.name}</a></b><span>Leverage {i.score}/25 · {i.decider}</span></div>
+          ))}
+        </div>
+      ) : (
+        <p class={`${small} ${muted} mt-1`}>
+          No scored issues seeded for {c.name} yet — not claimed until sourced.
+        </p>
+      )}
+      <p class="mt-2 flex flex-wrap gap-2">
+        <a class={link} href="/issues">All issues</a>
+        <a class={link} href="/raise">Raise an issue</a>
+      </p>
+    </section>
+    <section class={card} aria-label="Meetings and deadlines">
+      <h2 class={h2}>Meetings &amp; deadlines</h2>
+      {meetings.length ? (
+        <div>
+          {meetings.map((e: any) => (
+            <div class="goal"><b><a href="/events">{e.title}</a></b><span>{e.date || 'TBA'} · {e.time} · {e.location} · {e.status}</span></div>
+          ))}
+        </div>
+      ) : (
+        <p class={`${small} ${muted} mt-1`}>
+          No meeting calendar seeded for {c.name} yet — dates are never invented here.
+        </p>
+      )}
+      <p class="mt-2 flex flex-wrap gap-2">
+        <a class={link} href="/meetings">Meetings &amp; proceedings</a>
+        <a class={link} href="/events">Deadlines</a>
+      </p>
+    </section>
+  </div>
+
+  {cityPosts.length > 0 && (
+    <section class="mt-3" aria-label="Posts">
+      <h2 class={`${h2} mb-2`}>Posts &amp; actions</h2>
+      <div class="feed">{cityPosts.map((p) => (
+        <article class={`${card} post`}>
+          <p class={eyebrow}>{p.kind || 'post'}{p.author ? ` · ${p.author}` : ''}</p>
+          <h3><a href={p.href}>{p.title}</a></h3>
+          {p.summary && <p>{p.summary}</p>}
+        </article>
+      ))}</div>
+    </section>
+  )}

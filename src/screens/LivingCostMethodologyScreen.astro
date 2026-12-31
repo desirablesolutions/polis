@@ -1,0 +1,20 @@
+---
+// Screen (v0.6.0): Living-cost methodology. Route/title/Layout owned by registry.
+import LivingCostNav from '../components/living-cost/LivingCostNav';
+import MethodologyTables from '../components/living-cost/MethodologyTables';
+import { accent, eyebrow, h1, hero, lead } from '../components/tokens';
+---
+  <section class={hero}>
+    <p class={eyebrow}>Living-Cost Observatory · methodology</p>
+    <h1 class={h1}>How the detector <em class={accent}>reads</em></h1>
+    <p class={lead}>
+      Baskets, thresholds, uncertainty, and receipts. Georgia and Gwinnett are sourced
+      from MIT Living Wage Calculator tables; other locales are modeled from that basket
+      with BEA price parities and labeled as modeled, with the band printed next to
+      every number it touches.
+    </p>
+    <LivingCostNav current="/living-cost/methodology" />
+  </section>
+  <div class="mt-3">
+    <MethodologyTables client:load />
+  </div>

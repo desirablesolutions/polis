@@ -1,0 +1,45 @@
+---
+// Screen (v0.5.0): single-file page body. Route/title/Layout are owned by
+// src/routes/registry.ts + src/pages/[...path].astro — do not add <Layout> here.
+import { Timeline } from '../ui';
+import { dossiers } from '../services/data';
+import { accent, body, btnPrimary, card, cardHover, chipRose, eyebrow, h1, h2, h3, hero, lead, muted, small, stack } from '../components/tokens';
+const rows = [
+  ['Gwinnett BOC', 'Work + business sessions, GJAC Lawrenceville', 'Livestream verified; remote speaking not published — written comment is the remote lever'],
+  ['Duluth City Council', 'Matters from citizens', '5 minutes per person; in Duluth'],
+  ['GCPS School Board', 'Work + business sessions', 'DATE CONFLICT Jan 12/13 vs 19/21 — verify Board Services 678-301-6040; speaker sign-up by noon Wednesday'],
+  ['Planning Commission', 'Zoning hearings', 'District 1 terms expired Dec 31, 2026 — appointment season'],
+  ['Georgia General Assembly', 'Session from Jan 11, 2027', 'Committees are where preemption repeals live or die'],
+];
+const script = [
+  { when: '0:00', title: 'Name, district, stake', body: 'Who you are and why this room should care.' },
+  { when: '0:20', title: 'One sourced number', body: 'A single figure with its source attached.' },
+  { when: '0:50', title: 'One specific direction to staff, with a date', body: 'Cost, owner, deadline — not a vibe.' },
+  { when: '1:30', title: 'What you will audit next quarter', body: 'The follow-through promise that makes it count.' },
+  { when: '1:55', title: 'Thank them; sit down early', body: 'Leave them wanting the dashboard.' },
+];
+---
+  <section class={hero}>
+    <p class={eyebrow}>Meetings &amp; proceedings</p>
+    <h1 class={h1}>How to <em class={accent}>speak</em> so it counts.</h1>
+    <p class={lead}>Streams and written comment are verified remote routes. Remote speaking is not published for BOC, Duluth, or GCPS — flagged honestly, never assumed.</p>
+  </section>
+  <div class="mt-3 flex flex-col gap-3">
+    <div class={stack}>
+      {rows.map((r) => (
+        <article class={`${card} ${cardHover}`}>
+          <h3 class={h3}>{r[0]}</h3>
+          <p class={`${body} ${muted} mt-1`}>{r[1]}</p>
+          <p class={`${small} mt-1`}>{r[2].startsWith('DATE CONFLICT')
+            ? <><span class={`${chipRose} mr-1.5`}>date conflict</span>{r[2]}</>
+            : r[2]}</p>
+        </article>
+      ))}
+    </div>
+    <section class={card}>
+      <h2 class={`${h2} mb-3`}>Two-minute script anatomy</h2>
+      <Timeline client:load items={script} />
+      <p class={`${small} ${muted} mt-3`}>{(dossiers as any).gcps_conflict}</p>
+      <a class={`${btnPrimary} mt-3`} href="/events">January calendar</a>
+    </section>
+  </div>

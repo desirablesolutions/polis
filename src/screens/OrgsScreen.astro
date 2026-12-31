@@ -1,0 +1,32 @@
+---
+// Screen (v0.5.0): single-file page body. Route/title/Layout are owned by
+// src/routes/registry.ts + src/pages/[...path].astro — do not add <Layout> here.
+import { Expandable, SpotlightCard } from '../ui';
+import { orgs, excerpt } from '../services/data';
+import { accent, body, eyebrow, faint, grid2, h1, h3, hero, lead, muted, small } from '../components/tokens';
+---
+  <section class={hero}>
+    <p class={eyebrow}>Organizations · {orgs.length} entry paths</p>
+    <h1 class={h1}>Find your <em class={accent}>formation.</em></h1>
+    <p class={lead}>One new org per quarter. Entry path, cost, virtual access, and fit — researched, not vibes.</p>
+  </section>
+  <div class={`${grid2} mt-3`}>
+    {orgs.map((o: any) => (
+      <SpotlightCard client:load className="h-full p-4">
+        <h3 class={h3}>{o.title}</h3>
+        <p class={`${body} ${muted} mt-1.5`}>{excerpt(o.text, 220)}</p>
+        <div class="mt-2.5">
+          <Expandable client:load title="More from the dossier" label="More from the dossier" trigger="More from the dossier">
+            <p class={`${small} ${muted}`}>{excerpt(o.text, 900)}</p>
+          </Expandable>
+        </div>
+      </SpotlightCard>
+    ))}
+  </div>
+  {!orgs.length && (
+    <section class="mt-3 rounded-2xl border border-polis-border bg-polis-surface p-6 text-center">
+      <h3 class={h3}>No orgs yet</h3>
+      <p class={`${small} ${muted} mt-1`}>Entry paths are still being researched.</p>
+    </section>
+  )}
+  <p class={`${small} ${faint} mt-3`}>Full org dossiers in Drive LOGOS/research/gwinnett-politics/dossiers/orgs/.</p>

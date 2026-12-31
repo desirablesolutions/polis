@@ -1,0 +1,115 @@
+---
+// Screen (v0.6.0): single-file page body. Route/title/Layout are owned by
+// src/routes/registry.ts + src/pages/[...path].astro — do not add <Layout> here.
+import { GradientText } from '../ui';
+import Directory from '../components/profile/Directory';
+import { TypologyBadge } from '../components/profile/TypologyBadge';
+import { directoryEntries, entities, officials, users } from '../components/profile/data';
+import { TYPOLOGIES, TYPOLOGY } from '../services/typology';
+import { body, card, eyebrow, grid3, h1, h2, hero, lead, link, muted, small } from '../components/tokens';
+import { livingCostLocales, LIVING_COST_STATUS_META, type LivingCostStatus } from '../routes/generate';
+
+const present = TYPOLOGIES.filter((t) => directoryEntries.some((e) => e.typology === t));
+const states = new Set(directoryEntries.map((e) => e.state).filter(Boolean)).size;
+
+// Living-Cost Observatory (v0.6.0): tag every node with its locale's cost
+// status (city record first, then county, then state; honest cost-no-data
+// when none is seeded) so the directory's existing tag filter — and the
+// status links below, via ?tag=cost-* — can filter green/yellow/red.
+const lcLocales = livingCostLocales();
+const lcByState = new Map<string, LivingCostStatus>();
+const lcByPlace = new Map<string, LivingCostStatus>();
+for (const l of lcLocales) {
+  if (l.level === 'state' && l.stateCode) lcByState.set(l.stateCode, l.status);
+  if ((l.level === 'city' || l.level === 'county') && l.stateCode) {
+    lcByPlace.set(`${l.stateCode}:${l.name.replace(/ County$/, '').toLowerCase()}`, l.status);
+  }
+}
+const lcStatusForEntry = (e: (typeof directoryEntries)[number]): LivingCostStatus => {
+  if (!e.state) return 'unknown';
+  return (
+    (e.city && lcByPlace.get(`${e.state}:${e.city.toLowerCase()}`)) ||
+    (e.county && lcByPlace.get(`${e.state}:${e.county.replace(/ County$/, '').toLowerCase()}`)) ||
+    lcByState.get(e.state) ||
+    'unknown'
+  );
+};
+const lcEntries = directoryEntries.map((e) => ({
+  ...e,
+  tags: [...e.tags, `cost-${lcStatusForEntry(e) === 'unknown' ? 'no-data' : lcStatusForEntry(e)}`],
+}));
+const lcCounts: Record<LivingCostStatus, number> = { green: 0, yellow: 0, red: 0, unknown: 0 };
+for (const e of directoryEntries) lcCounts[lcStatusForEntry(e)] += 1;
+---
+  <section class={hero}>
+    <p class={eyebrow}>Directory · {directoryEntries.length} nodes · {states} {states === 1 ? 'state' : 'states'}</p>
+    <h1 class={h1}>Every node, <GradientText client:load>one directory</GradientText></h1>
+    <p class={lead}>
+      {officials.length} officials, {entities.length} entities, {users.length} citizens —
+      each typed, tagged, and placed. Filter by typology, state, or tag; open a profile
+      for the record behind the badge.
+    </p>
+  </section>
+
+  <section class={`${card} mt-3`} aria-label="Living-cost status filter">
+    <p class={eyebrow}>Living-Cost Observatory</p>
+    <h2 class={`${h2} mt-1`}>Filter nodes by living-cost status</h2>
+    <p class={`${small} ${muted} mt-1`}>
+      Each node carries its locale's status —
+      <span style={`color:${LIVING_COST_STATUS_META.green.color}`}>●</span> green flourishing ·
+      <span style={`color:${LIVING_COST_STATUS_META.yellow.color}`}>●</span> yellow surviving ·
+      <span style={`color:${LIVING_COST_STATUS_META.red.color}`}>●</span> red below minimal cost —
+      city record first, then county, then state. Nodes in unseeded locales are
+      tagged no-data, never a guessed color.
+      <a class={link} href="/living-cost">Open the observatory</a>
+    </p>
+    <div class="tabs mt-3" role="tablist" aria-label="Filter by living-cost status" data-cost-filter>
+      <a class="tab" role="tab" href="/directory" data-cost-value="all" aria-selected="true" style="text-align:center;text-decoration:none">All ({directoryEntries.length})</a>
+      {(['green', 'yellow', 'red', 'unknown'] as const).map((st) => (
+        <a
+          class="tab" role="tab" data-cost-value={st} aria-selected="false"
+          href={`/directory?tag=cost-${st === 'unknown' ? 'no-data' : st}`}
+          style="text-align:center;text-decoration:none"
+        >
+          <span style={`color:${LIVING_COST_STATUS_META[st].color}`}>●</span>
+          {' '}{st === 'unknown' ? 'no data' : st} ({lcCounts[st]})
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <div class="mt-3">
+    <Directory client:load entries={lcEntries} />
+  </div>
+
+  <section class={`${card} mt-4`} aria-label="Typology legend">
+    <p class={eyebrow}>Typology system</p>
+    <h2 class={`${h2} mt-1`}>What the badges mean</h2>
+    <p class={`${body} ${muted} mt-1.5`}>
+      Every node on POLIS carries one type. The badge color and icon follow it
+      everywhere — directory, profile, plane — so you can read the room at a glance.
+    </p>
+    <ul class={`${grid3} mt-3`}>
+      {present.map((t) => (
+        <li class="rounded-2xl border border-polis-border bg-polis-surface p-3">
+          <TypologyBadge typology={t} linked />
+          <p class={`${small} ${muted} mt-1.5`}>{TYPOLOGY[t].blurb}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+<script>
+  // Mark the active living-cost filter from ?tag=cost-* (the Directory
+  // island reads the same param and does the actual filtering).
+  const tag = new URLSearchParams(location.search).get('tag') || '';
+  const active = tag.startsWith('cost-')
+    ? tag === 'cost-no-data' ? 'unknown' : tag.slice(5)
+    : 'all';
+  document.querySelectorAll('[data-cost-filter] [data-cost-value]').forEach((el) => {
+    el.setAttribute(
+      'aria-selected',
+      el.getAttribute('data-cost-value') === active ? 'true' : 'false',
+    );
+  });
+</script>

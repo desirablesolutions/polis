@@ -1,0 +1,19 @@
+---
+// Screen (v0.7.0): Enemies complex plane — power × public benefit.
+import EnemiesGraph from '../components/enemies/EnemiesGraph';
+import { EnemiesNav } from '../components/enemies/shared';
+import { accent, eyebrow, h1, hero, lead } from '../components/tokens';
+---
+  <section class={hero}>
+    <p class={eyebrow}>Enemies of the People · complex plane</p>
+    <h1 class={h1}>Power, benefit, <em class={accent}>and the halo of doubt</em></h1>
+    <p class={lead}>
+      Every case plotted by power and influence against public benefit or harm, with
+      uncertainty drawn honestly around each point and a dramatic role — antagonist,
+      chorus, foil — defined sociologically. A map for scrutiny, never a verdict.
+    </p>
+    <EnemiesNav current="/enemies/graph" />
+  </section>
+  <div class="mt-3">
+    <EnemiesGraph client:load />
+  </div>

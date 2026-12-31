@@ -1,0 +1,173 @@
+---
+// Screen (v0.6.0): single-file page body. Route/title/Layout are owned by
+// src/routes/registry.ts + src/pages/[...path].astro — do not add <Layout> here.
+import { states, seededStates, seededCounties, seededCities, officialsNational, entities, users, posts, stateHref, fmtPop, dataLanePresent } from '../services/repository';
+import { accent, card, chipGold, chipTeal, eyebrow, h1, h2, hero, lead, link, muted, small } from '../components/tokens';
+import { canonicalLivingCostPath, livingCostForPath, livingCostLocales, LIVING_COST_STATUS_META, type LivingCostStatus } from '../routes/generate';
+import Breadcrumbs from '../components/Breadcrumbs';
+import PagedList from '../components/PagedList';
+import { POLIS_VERSION } from '../main/prelude';
+
+const regions = ['Northeast', 'Midwest', 'South', 'West'];
+// Living-Cost Observatory (v0.6.0): per-state status where seeded, honest
+// no-data elsewhere. Status = full-time minimum wage vs minimal/flourishing
+// baskets (green flourishing · yellow surviving · red below minimal).
+const lcByPath = new Map(
+  livingCostLocales().map((l) => [canonicalLivingCostPath(l.path), l]),
+);
+const lcForState = (code: string) => lcByPath.get(`/state/${code.toLowerCase()}`);
+const lcNation = livingCostForPath('/nation');
+const lcCounts: Record<LivingCostStatus, number> = { green: 0, yellow: 0, red: 0, unknown: 0 };
+for (const s of states) lcCounts[lcForState(s.code)?.status ?? 'unknown'] += 1;
+const stateItems = states.map((s) => {
+  const lc = lcForState(s.code);
+  return {
+    href: stateHref(s.code),
+    title: s.name,
+    code: s.code,
+    meta: `${s.capital || '—'} · ${s.region || '—'}`,
+    badge: s.seeded ? 'seeded' : 'scaffold',
+    badgeTone: (s.seeded ? 'teal' : 'gold') as 'teal' | 'gold',
+    chips: [
+      ...(s.population ? [`pop ${fmtPop(s.population)}`] : []),
+      ...(lc && lc.status !== 'unknown' ? [`● living cost: ${lc.status}`] : []),
+    ],
+    group: s.region || '',
+    seeded: s.seeded,
+  };
+});
+const totalPop = states.reduce((n, s) => n + (s.population || 0), 0);
+const stats: Array<[string, string]> = [
+  ['States + DC', String(states.length)],
+  ['Seeded deep', String(seededStates.length)],
+  ['Scaffold', String(states.length - seededStates.length)],
+  ['Seeded counties', String(seededCounties.length)],
+  ['Seeded cities', String(seededCities.length)],
+  ['Officials indexed', String(officialsNational.length)],
+  ['Entities', String(entities.length)],
+  ['Profiles / posts', `${users.length} / ${posts.length}`],
+];
+---
+  <Breadcrumbs trail={[{ label: 'Agora', href: '/' }, { label: 'Nation' }]} />
+  <section class={`${hero} mt-1`}>
+    <p class={eyebrow}>Nation · United States · v{POLIS_VERSION}</p>
+    <h1 class={h1}>One instrument, <em class={accent}>every locale.</em></h1>
+    <p class={lead}>
+      POLIS now routes nation → state → county → city. <strong>Seeded</strong> locales carry deep
+      officials, entities, and posts; <strong>scaffold</strong> locales are honest empty routes —
+      structure ready, data not yet claimed. Pick a state, or set your locale in the rail.
+    </p>
+    {lcNation && lcNation.status !== 'unknown' && (
+      <p class={`${small} ${muted}`}>
+        <span style={`color:${LIVING_COST_STATUS_META[lcNation.status].color}`}>●</span>
+        {' '}United States living cost: <strong>{lcNation.status}</strong> — {lcNation.statusLabel.toLowerCase()}.
+        {lcNation.summary ? ` ${lcNation.summary}` : ''}
+        {' '}<a class={link} href="/living-cost">Living-Cost Observatory</a>
+      </p>
+    )}
+    {!dataLanePresent.locales && (
+      <p class={`${small} ${muted}`}>Note: national seed data has not landed in this build yet; Georgia is seeded from the Gwinnett corpus and the rest are scaffold.</p>
+    )}
+  </section>
+
+  <section class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-polis-border bg-polis-border sm:grid-cols-4" aria-label="National stats">
+    {stats.map(([label, value]) => (
+      <div class="bg-polis-surface px-3.5 py-3">
+        <div class={eyebrow}>{label}</div>
+        <div class="text-[20px] font-bold leading-tight tracking-tight">{value}</div>
+      </div>
+    ))}
+  </section>
+  {totalPop > 0 && <p class={`${small} ${muted} mt-2`}>Population covered by seeded state data: {fmtPop(totalPop)}.</p>}
+
+  <section aria-label="All states" class="mt-4">
+    <h2 class={`${h2} mb-2`}>States <span class={muted}>({states.length})</span></h2>
+    <PagedList
+      client:load
+      items={stateItems}
+      variant="cards"
+      pageSize={12}
+      itemLabel="states"
+      ariaLabel="States"
+      filterGroups={regions}
+      seededOnlyToggle
+      emptyText="No states match this filter."
+    />
+  </section>
+
+  <section class={`${card} mt-4`} aria-label="Living-cost status filter">
+    <p class={eyebrow}>Living-Cost Observatory</p>
+    <h2 class={`${h2} mt-1`}>Filter states by living-cost status</h2>
+    <p class={`${small} ${muted} mt-1`}>
+      <span style={`color:${LIVING_COST_STATUS_META.green.color}`}>●</span> green — flourishing reachable ·
+      <span style={`color:${LIVING_COST_STATUS_META.yellow.color}`}>●</span> yellow — surviving, not flourishing ·
+      <span style={`color:${LIVING_COST_STATUS_META.red.color}`}>●</span> red — below minimal cost.
+      Status is full-time minimum-wage income against the minimal and flourishing
+      baskets; states without a seeded record say so, never a guessed color.
+      <a class={link} href="/living-cost">Open the observatory</a> ·
+      <a class={link} href="/living-cost/compare">Compare locales</a>
+    </p>
+    <div class="tabs mt-3" role="tablist" aria-label="Filter by living-cost status" data-cost-filter>
+      <button type="button" class="tab" role="tab" data-cost-value="all" aria-selected="true">All ({states.length})</button>
+      {(['green', 'yellow', 'red', 'unknown'] as const).map((st) => (
+        <button type="button" class="tab" role="tab" data-cost-value={st} aria-selected="false">
+          <span style={`color:${LIVING_COST_STATUS_META[st].color}`}>●</span>
+          {' '}{st === 'unknown' ? 'no data' : st} ({lcCounts[st]})
+        </button>
+      ))}
+    </div>
+    <p class={`${small} ${muted}`} data-cost-status aria-live="polite">
+      Showing all {states.length} states in the table below.
+    </p>
+  </section>
+
+  <section class={`${card} mt-4 overflow-x-auto noscroll`} aria-label="States table">
+    <h2 class={`${h2} mb-1`}>Tabular view</h2>
+    <table>
+      <thead><tr><th>State</th><th>Code</th><th>Capital</th><th>Region</th><th>Population</th><th>Status</th><th>Living cost</th></tr></thead>
+      <tbody>
+        {states.map((s) => { const lc = lcForState(s.code); return (
+          <tr data-cost-status={lc?.status ?? 'unknown'}>
+            <td><a href={stateHref(s.code)} style="color:var(--polis-rose);font-weight:650">{s.name}</a></td>
+            <td class="mono">{s.code}</td><td>{s.capital || '—'}</td><td>{s.region || '—'}</td>
+            <td class="mono">{fmtPop(s.population)}</td>
+            <td><span class={s.seeded ? chipTeal : chipGold}>{s.seeded ? 'seeded' : 'scaffold'}</span></td>
+            <td>{lc && lc.status !== 'unknown'
+              ? <span style={`color:${LIVING_COST_STATUS_META[lc.status].color};font-weight:700`}>● {lc.status}</span>
+              : <span class={muted}>no data yet</span>}</td>
+          </tr>
+        ); })}
+      </tbody>
+    </table>
+  </section>
+
+<script>
+  // Living-cost status filter for the states table (v0.6.0). Progressive
+  // enhancement: without JS every state row stays visible.
+  const filterBar = document.querySelector('[data-cost-filter]');
+  if (filterBar) {
+    const buttons = Array.from(filterBar.querySelectorAll('[data-cost-value]'));
+    const rows = Array.from(document.querySelectorAll('tr[data-cost-status]'));
+    const status = document.querySelector('[data-cost-status]');
+    const apply = (value: string) => {
+      let shown = 0;
+      rows.forEach((row) => {
+        const match = value === 'all' || row.getAttribute('data-cost-status') === value;
+        row.toggleAttribute('hidden', !match);
+        if (match) shown += 1;
+      });
+      buttons.forEach((b) =>
+        b.setAttribute('aria-selected', b.getAttribute('data-cost-value') === value ? 'true' : 'false'),
+      );
+      if (status) {
+        status.textContent =
+          value === 'all'
+            ? `Showing all ${rows.length} states in the table below.`
+            : `Showing ${shown} ${value === 'unknown' ? 'no-data' : value} state${shown === 1 ? '' : 's'} in the table below.`;
+      }
+    };
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => apply(b.getAttribute('data-cost-value') || 'all')),
+    );
+  }
+</script>

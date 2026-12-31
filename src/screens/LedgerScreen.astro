@@ -1,0 +1,20 @@
+---
+import LedgerExplorer from '../components/LedgerExplorer';
+const props: any = Astro.props ?? {};
+const params: any = props.params ?? props ?? {};
+const slug: string | undefined = params.slug ?? params.id ?? params.source ?? props.slug;
+---
+<section class="flex flex-col gap-2 pb-1 pt-1">
+  <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-polis-gold">Ledger · accountability dossiers</p>
+  <h1 class="text-[27px] font-semibold leading-[1.06] tracking-[-0.02em]">Politicians, crimes, <em class="font-serif italic font-normal text-polis-rose">exact labels.</em></h1>
+  <p class="text-[13.5px] leading-[1.55] text-polis-muted">Epstein-file-style dossiers with timeline, charges, evidence, legal status, removal requirements and suited-successor criteria. Allegation is never printed as guilt.</p>
+</section>
+<a href="/enemies" class="group flex items-center justify-between gap-3 rounded-2xl border border-polis-border bg-polis-surface px-4 py-3 hover:border-polis-rose">
+  <span class="flex flex-col gap-0.5">
+    <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-polis-gold">Enemies of the People · v0.7.0</span>
+    <span class="text-[14px] font-semibold leading-snug">The case files behind the ledger</span>
+    <span class="text-[12.5px] leading-[1.5] text-polis-muted">Ledger entries with a named abuser of public power graduate to an Enemies of the People case file — evidence, influence graph, exact labels, right of reply.</span>
+  </span>
+  <span aria-hidden="true" class="text-polis-rose transition-transform group-hover:translate-x-0.5">→</span>
+</a>
+<LedgerExplorer client:load />

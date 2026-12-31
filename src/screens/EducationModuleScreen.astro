@@ -1,0 +1,35 @@
+---
+// Screen (v0.5.0): single-file page body. Route/title/Layout are owned by
+// src/routes/registry.ts + src/pages/[...path].astro — do not add <Layout> here.
+import { ArrowLeft, BookOpen, Clock } from 'lucide-react';
+import { ModulePlayer } from '../components/EducationProgress';
+import { accent, chipGold, eyebrow, h1, hero, lead, link, muted, small } from '../components/tokens';
+
+const { mod, nextModule } = Astro.props;
+---
+  <p>
+    <a href="/education" class={`${link} ${small} inline-flex items-center gap-1`}>
+      <ArrowLeft size={13} strokeWidth={1.75} /> All modules
+    </a>
+  </p>
+  <section class={`${hero} mt-2`}>
+    <p class={eyebrow}>Education · civics micro-course</p>
+    <h1 class={h1}>{mod.title}</h1>
+    {mod.summary && <p class={lead}>{mod.summary}</p>}
+    <p class="flex flex-wrap items-center gap-2">
+      <span class={chipGold}>
+        <Clock size={11} aria-hidden /> {mod.minutes} min
+      </span>
+      <span class={`${small} ${muted} inline-flex items-center gap-1`}>
+        <BookOpen size={12} strokeWidth={1.75} aria-hidden />
+        {mod.lessons.length} {mod.lessons.length === 1 ? 'lesson' : 'lessons'} · quiz in every lesson · progress on this device
+      </span>
+    </p>
+  </section>
+  <div class="mt-3">
+    <ModulePlayer client:load module={mod} nextModule={nextModule} />
+  </div>
+  <p class={`${small} ${muted} mt-4`}>
+    Done reading? <a href="/raise" class={link}>Raise an action</a> with what you learned,
+    or head <a href="/" class={link}>back to the <em class={accent}>agora</em></a>.
+  </p>

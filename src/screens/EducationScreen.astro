@@ -1,0 +1,30 @@
+---
+// Screen (v0.5.0): single-file page body. Route/title/Layout are owned by
+// src/routes/registry.ts + src/pages/[...path].astro — do not add <Layout> here.
+import { EducationIndex } from '../components/EducationProgress';
+import { normalizeModules } from '../services/local-store';
+import { accent, chipGold, chipTeal, eyebrow, h1, hero, lead, muted, small } from '../components/tokens';
+
+// Lane A education data loaded tolerantly so this page builds before/without it.
+const dataFiles = import.meta.glob('../data/*.json', { eager: true }) as Record<string, any>;
+const modules = normalizeModules(dataFiles['../data/education.json']?.default);
+const totalMinutes = modules.reduce((n, m) => n + m.minutes, 0);
+const totalLessons = modules.reduce((n, m) => n + m.lessons.length, 0);
+---
+  <section class={hero}>
+    <p class={eyebrow}>Education · civics micro-course</p>
+    <h1 class={h1}>Learn the system <em class={accent}>before</em> it learns you.</h1>
+    <p class={lead}>
+      Bite-size modules on how Gwinnett and Georgia actually decide — who holds the
+      money, when the microphone is open, and which words in the agenda packet matter.
+      Quiz yourself, mark lessons complete, search the glossary mid-meeting.
+    </p>
+    <p class="flex flex-wrap items-center gap-2">
+      <span class={chipTeal}>{modules.length} modules</span>
+      <span class={chipGold}>{totalLessons} lessons · ~{totalMinutes} min</span>
+      <span class={`${small} ${muted}`}>Progress saves on this device only.</span>
+    </p>
+  </section>
+  <div class="mt-3">
+    <EducationIndex client:load modules={modules} />
+  </div>

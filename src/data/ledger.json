@@ -1,0 +1,1380 @@
+{
+ "version": "0.5.0",
+ "updated": "2026-12-30",
+ "policy": {
+  "title": "Ledger policy — exact legal-status labels",
+  "vocabulary": [
+   {
+    "term": "allegation",
+    "meaning": "A claim by a person/outlet. Not a charge. Never stated as fact."
+   },
+   {
+    "term": "charge",
+    "meaning": "Formal accusation filed by prosecutors. Presumption of innocence applies."
+   },
+   {
+    "term": "indictment",
+    "meaning": "Grand-jury accusation. Still an allegation in law."
+   },
+   {
+    "term": "pleaded-guilty",
+    "meaning": "Defendant admitted the offense in court. A conviction."
+   },
+   {
+    "term": "conviction",
+    "meaning": "Guilty verdict or plea entered. Appeal may still be pending — noted when so."
+   },
+   {
+    "term": "pardoned",
+    "meaning": "Executive forgiveness; pre-trial pardon = no verdict on guilt/innocence."
+   },
+   {
+    "term": "commuted",
+    "meaning": "Sentence reduced/ended; conviction itself stands."
+   },
+   {
+    "term": "dismissed",
+    "meaning": "Case ended without verdict; 'with prejudice' = cannot be refiled."
+   },
+   {
+    "term": "expelled / impeached",
+    "meaning": "Legislative removal processes; impeachment alone does not remove."
+   }
+  ],
+  "rules": [
+   "Only well-documented cases: court records, DOJ/court releases, or multiple reputable reports.",
+   "Every timeline claim carries a source URL.",
+   "No speculation about living persons; appearing in Epstein-related files is not evidence of a crime.",
+   "Pardons, commutations and dismissals are labeled as themselves — never as innocence or guilt.",
+   "Party is recorded for every officeholder so the ledger can be audited for balance."
+  ],
+  "correctionPolicy": "Errors are corrected in place with a dated note in the dossier and in docs/LEDGER_POLICY.md changelog; status changes (appeal, pardon, expungement) update the label within one review cycle. Subjects or representatives may submit court documents for correction.",
+  "georgiaNote": "Georgia removal routes (recall grounds, indictment suspension, felony-conviction suspension) summarized from Georgia Municipal Association / O.C.G.A. §§21-4-3, 45-5-6.",
+  "georgiaSource": "https://www.gacities.com/resources/suspension-and-removal-of-elected-officials"
+ },
+ "cases": [
+  {
+   "slug": "bob-menendez",
+   "name": "Bob Menendez",
+   "office": "U.S. Senator (NJ), former Foreign Relations chair",
+   "party": "Democratic",
+   "jurisdiction": "Federal (S.D.N.Y.)",
+   "legalStatus": "conviction",
+   "statusLabel": "CONVICTED — serving 11-year sentence",
+   "summary": "Jury convicted on all 16 counts including bribery, extortion and conspiring to act as a foreign agent of Egypt; sentenced to 11 years in January 2025.",
+   "charges": [
+    "Bribery",
+    "Honest-services fraud conspiracy",
+    "Extortion",
+    "Conspiracy to act as foreign agent (Egypt)",
+    "Obstruction"
+   ],
+   "evidence": [
+    "Gold bars, cash and a luxury vehicle accepted from NJ businessmen, per trial evidence",
+    "Sensitive U.S. government information provided to aid Egypt, per verdict",
+    "First sitting U.S. senator convicted of acting as a foreign agent"
+   ],
+   "timeline": [
+    {
+     "date": "2023-09",
+     "label": "Indicted",
+     "detail": "Federal bribery indictment with spouse Nadine Menendez.",
+     "legalStatus": "indictment",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Corruption_in_the_United_States"
+    },
+    {
+     "date": "2024-07-16",
+     "label": "Convicted",
+     "detail": "Jury guilty on all 16 counts.",
+     "legalStatus": "conviction",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Corruption_in_the_United_States"
+    },
+    {
+     "date": "2024-08",
+     "label": "Resigned Senate seat",
+     "detail": "Vacancy filled by gubernatorial appointment, then election.",
+     "legalStatus": "charge",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Corruption_in_the_United_States"
+    },
+    {
+     "date": "2025-01-29",
+     "label": "Sentenced",
+     "detail": "11 years federal prison.",
+     "legalStatus": "conviction",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Corruption_in_the_United_States"
+    }
+   ],
+   "removal": {
+    "officeType": "U.S. Senator",
+    "mechanisms": [
+     {
+      "name": "Expulsion",
+      "requirement": "Two-thirds vote of the Senate (art. I, §5).",
+      "applies": "While in office."
+     },
+     {
+      "name": "Election",
+      "requirement": "Six-year terms; no federal recall.",
+      "applies": "At term end."
+     },
+     {
+      "name": "Resignation + appointment",
+      "requirement": "Governor appoints interim senator under state law until election.",
+      "applies": "On vacancy."
+     }
+    ],
+    "successor": "Gubernatorial appointee then election; suited successor = no undisclosed gifts/foreign ties, FARA-clean, committee-competent, transparent finances."
+   },
+   "successorCriteria": [
+    {
+     "criterion": "Clean legal/ethics record",
+     "why": "The vacancy was caused by a breach of trust; the successor must not carry the same exposure.",
+     "weight": 5
+    },
+    {
+     "criterion": "Financial transparency",
+     "why": "Published assets, donors, gifts and conflicts before taking office.",
+     "weight": 4
+    },
+    {
+     "criterion": "No foreign-agent / pay-to-play ties",
+     "why": "No undisclosed Egyptian or other foreign-government benefactors.",
+     "weight": 5
+    },
+    {
+     "criterion": "Competence for the office's core duties",
+     "why": "Constituents still need casework, budgets and votes handled from day one.",
+     "weight": 4
+    },
+    {
+     "criterion": "Independent oversight pledge",
+     "why": "Supports inspector-general/ethics enforcement even against own party.",
+     "weight": 3
+    },
+    {
+     "criterion": "Victim/public restitution stance",
+     "why": "Names what repair is owed and how it will be paid.",
+     "weight": 3
+    }
+   ],
+   "sources": [
+    {
+     "label": "Primary/secondary record cited for this dossier",
+     "url": "https://en.wikipedia.org/wiki/Corruption_in_the_United_States"
+    }
+   ],
+   "lastReviewed": "2026-12-30",
+   "correctionNote": "Status labels follow docs/LEDGER_POLICY.md; a pardon/commutation/dismissal is never rewritten as a conviction, and an indictment is never rewritten as guilt."
+  },
+  {
+   "slug": "george-santos",
+   "name": "George Santos",
+   "office": "U.S. Representative (NY-03)",
+   "party": "Republican",
+   "jurisdiction": "Federal (E.D.N.Y.) + House",
+   "legalStatus": "pleaded-guilty",
+   "statusLabel": "PLEADED GUILTY — expelled; sentence later commuted, conviction stands",
+   "summary": "Expelled from the House in 2023 (sixth member ever), pleaded guilty to wire fraud and aggravated identity theft in 2024, sentenced to 87 months in 2025; sentence commuted Oct 2025 after under three months served — commutation is not a pardon and the conviction stands.",
+   "charges": [
+    "Wire fraud",
+    "Aggravated identity theft",
+    "Fraudulent FEC filings",
+    "Unemployment-benefits fraud"
+   ],
+   "evidence": [
+    "Donor credit cards charged without authorization, per plea",
+    "Fabricated biography documented by House Ethics report",
+    "~$374,000 restitution ordered at sentencing"
+   ],
+   "timeline": [
+    {
+     "date": "2023-05",
+     "label": "Indicted",
+     "detail": "Federal fraud charges unsealed.",
+     "legalStatus": "indictment",
+     "sourceUrl": "https://www.rallyfee.online/record"
+    },
+    {
+     "date": "2023-12-01",
+     "label": "Expelled",
+     "detail": "House expulsion vote (two-thirds) — removal before any conviction.",
+     "legalStatus": "expelled",
+     "sourceUrl": "https://www.rallyfee.online/record"
+    },
+    {
+     "date": "2024-08",
+     "label": "Pleaded guilty",
+     "detail": "Wire fraud + aggravated identity theft.",
+     "legalStatus": "pleaded-guilty",
+     "sourceUrl": "https://www.rallyfee.online/record"
+    },
+    {
+     "date": "2025-04-25",
+     "label": "Sentenced",
+     "detail": "87 months federal prison.",
+     "legalStatus": "conviction",
+     "sourceUrl": "https://www.rallyfee.online/record"
+    },
+    {
+     "date": "2025-10-17",
+     "label": "Sentence commuted",
+     "detail": "Released; conviction not erased.",
+     "legalStatus": "commuted",
+     "sourceUrl": "https://www.rallyfee.online/record"
+    }
+   ],
+   "removal": {
+    "officeType": "U.S. Representative",
+    "mechanisms": [
+     {
+      "name": "Expulsion",
+      "requirement": "Two-thirds vote of the House (U.S. Const. art. I, §5). No criminal conviction required.",
+      "applies": "While in office."
+     },
+     {
+      "name": "Election / primary defeat",
+      "requirement": "Voters remove at the next election; no recall of federal officials exists.",
+      "applies": "Every 2 years."
+     },
+     {
+      "name": "Resignation under pressure",
+      "requirement": "Voluntary; vacancy filled by special election called by the state.",
+      "applies": "Any time."
+     },
+     {
+      "name": "Criminal process",
+      "requirement": "Indictment/conviction does not itself vacate the seat, though House rules restrict voting/leadership for indicted/convicted members in defined circumstances.",
+      "applies": "Parallel track."
+     }
+    ],
+    "successor": "Special election; suited successor = district resident with clean campaign-finance record, published ethics pledge, no foreign-agent/bribery exposure, constituent-service continuity plan."
+   },
+   "successorCriteria": [
+    {
+     "criterion": "Clean legal/ethics record",
+     "why": "The vacancy was caused by a breach of trust; the successor must not carry the same exposure.",
+     "weight": 5
+    },
+    {
+     "criterion": "Financial transparency",
+     "why": "Published assets, donors, gifts and conflicts before taking office.",
+     "weight": 4
+    },
+    {
+     "criterion": "No foreign-agent / pay-to-play ties",
+     "why": "No donor-fraud or identity-theft exposure; verified biography and finances.",
+     "weight": 5
+    },
+    {
+     "criterion": "Competence for the office's core duties",
+     "why": "Constituents still need casework, budgets and votes handled from day one.",
+     "weight": 4
+    },
+    {
+     "criterion": "Independent oversight pledge",
+     "why": "Supports inspector-general/ethics enforcement even against own party.",
+     "weight": 3
+    },
+    {
+     "criterion": "Victim/public restitution stance",
+     "why": "Names what repair is owed and how it will be paid.",
+     "weight": 3
+    }
+   ],
+   "sources": [
+    {
+     "label": "Primary/secondary record cited for this dossier",
+     "url": "https://www.rallyfee.online/record"
+    }
+   ],
+   "lastReviewed": "2026-12-30",
+   "correctionNote": "Status labels follow docs/LEDGER_POLICY.md; a pardon/commutation/dismissal is never rewritten as a conviction, and an indictment is never rewritten as guilt."
+  },
+  {
+   "slug": "eric-adams",
+   "name": "Eric Adams",
+   "office": "Mayor of New York City (2022–2025)",
+   "party": "Democratic",
+   "jurisdiction": "Federal (S.D.N.Y.)",
+   "legalStatus": "dismissed",
+   "statusLabel": "INDICTED, then DISMISSED WITH PREJUDICE — never tried, not convicted",
+   "summary": "First sitting NYC mayor indicted federally (bribery, wire fraud, illegal foreign contributions alleged). Pleaded not guilty. DOJ moved to dismiss; Judge Ho dismissed with prejudice Apr 2, 2025, writing the rationale 'smacks of a bargain' — a dismissal is neither a conviction nor a judicial finding of innocence.",
+   "charges": [
+    "Bribery (alleged)",
+    "Wire fraud (alleged)",
+    "Soliciting illegal foreign campaign contributions (alleged)"
+   ],
+   "evidence": [
+    "Prosecution alleged >$100,000 in luxury travel/gifts from Turkish nationals and pressure on fire officials over a consular building — allegations, never tested at trial",
+    "Defense denied wrongdoing; several prosecutors resigned rather than seek dismissal"
+   ],
+   "timeline": [
+    {
+     "date": "2024-09",
+     "label": "Indicted",
+     "detail": "Five federal counts; pleaded not guilty.",
+     "legalStatus": "indictment",
+     "sourceUrl": "https://www.rallyfee.online/record"
+    },
+    {
+     "date": "2025-02",
+     "label": "DOJ moves to dismiss",
+     "detail": "Acting U.S. Attorney resigned rather than file the motion.",
+     "legalStatus": "charge",
+     "sourceUrl": "https://www.rallyfee.online/record"
+    },
+    {
+     "date": "2025-04-02",
+     "label": "Dismissed with prejudice",
+     "detail": "Cannot be refiled.",
+     "legalStatus": "dismissed",
+     "sourceUrl": "https://www.rallyfee.online/record"
+    }
+   ],
+   "removal": {
+    "officeType": "Mayor (municipal)",
+    "mechanisms": [
+     {
+      "name": "Recall (where allowed)",
+      "requirement": "Georgia Recall Act grounds: malfeasance, oath violation, misconduct, failure of duty, misuse of public funds — plus signature threshold; NYC has no mayoral recall.",
+      "applies": "Jurisdiction-dependent."
+     },
+     {
+      "name": "Election",
+      "requirement": "Defeat at next municipal election.",
+      "applies": "Term end."
+     },
+     {
+      "name": "State removal/suspension",
+      "requirement": "NY: governor may remove a NYC mayor on charges after hearing (NY City Charter §9 / Public Officers Law). Georgia: indictment can trigger governor suspension on commission recommendation; felony conviction suspends.",
+      "applies": "Jurisdiction-dependent."
+     },
+     {
+      "name": "Council censure / budget control",
+      "requirement": "Political, not removal.",
+      "applies": "Any time."
+     }
+    ],
+    "successor": "Charter line of succession (e.g. public advocate / council president) then election; suited successor = no foreign-gift/campaign-finance exposure, published gift log, independent ethics officer."
+   },
+   "successorCriteria": [
+    {
+     "criterion": "Clean legal/ethics record",
+     "why": "The vacancy was caused by a breach of trust; the successor must not carry the same exposure.",
+     "weight": 5
+    },
+    {
+     "criterion": "Financial transparency",
+     "why": "Published assets, donors, gifts and conflicts before taking office.",
+     "weight": 4
+    },
+    {
+     "criterion": "No foreign-agent / pay-to-play ties",
+     "why": "No foreign-gift or straw-donor exposure; published travel/gift log.",
+     "weight": 5
+    },
+    {
+     "criterion": "Competence for the office's core duties",
+     "why": "Constituents still need casework, budgets and votes handled from day one.",
+     "weight": 4
+    },
+    {
+     "criterion": "Independent oversight pledge",
+     "why": "Supports inspector-general/ethics enforcement even against own party.",
+     "weight": 3
+    },
+    {
+     "criterion": "Victim/public restitution stance",
+     "why": "Names what repair is owed and how it will be paid.",
+     "weight": 3
+    }
+   ],
+   "sources": [
+    {
+     "label": "Primary/secondary record cited for this dossier",
+     "url": "https://www.rallyfee.online/record"
+    }
+   ],
+   "lastReviewed": "2026-12-30",
+   "correctionNote": "Status labels follow docs/LEDGER_POLICY.md; a pardon/commutation/dismissal is never rewritten as a conviction, and an indictment is never rewritten as guilt."
+  },
+  {
+   "slug": "henry-cuellar",
+   "name": "Henry Cuellar",
+   "office": "U.S. Representative (TX-28)",
+   "party": "Democratic",
+   "jurisdiction": "Federal (S.D. Tex.)",
+   "legalStatus": "pardoned",
+   "statusLabel": "INDICTED, then PARDONED BEFORE TRIAL — no verdict",
+   "summary": "Indicted May 2024 over ~$600,000 allegedly accepted from an Azerbaijani state oil company and a Mexican bank; pleaded not guilty; pardoned Dec 3, 2025 before trial. A pre-trial pardon ends the case with no finding of guilt or innocence; House Ethics scrutiny was reported as separate.",
+   "charges": [
+    "Bribery (alleged)",
+    "Money laundering (alleged)",
+    "Conspiracy / foreign-agent charges (alleged)"
+   ],
+   "evidence": [
+    "Alleged payments routed through front companies — allegations in indictment, never tried",
+    "Pleaded not guilty throughout"
+   ],
+   "timeline": [
+    {
+     "date": "2024-05",
+     "label": "Indicted",
+     "detail": "Bribery/money-laundering indictment with spouse.",
+     "legalStatus": "indictment",
+     "sourceUrl": "https://www.scandalous.info/left"
+    },
+    {
+     "date": "2025-12-03",
+     "label": "Pardoned",
+     "detail": "Full pardon before trial; case ended without verdict.",
+     "legalStatus": "pardoned",
+     "sourceUrl": "https://www.scandalous.info/left"
+    }
+   ],
+   "removal": {
+    "officeType": "U.S. Representative",
+    "mechanisms": [
+     {
+      "name": "Expulsion",
+      "requirement": "Two-thirds vote of the House (U.S. Const. art. I, §5). No criminal conviction required.",
+      "applies": "While in office."
+     },
+     {
+      "name": "Election / primary defeat",
+      "requirement": "Voters remove at the next election; no recall of federal officials exists.",
+      "applies": "Every 2 years."
+     },
+     {
+      "name": "Resignation under pressure",
+      "requirement": "Voluntary; vacancy filled by special election called by the state.",
+      "applies": "Any time."
+     },
+     {
+      "name": "Criminal process",
+      "requirement": "Indictment/conviction does not itself vacate the seat, though House rules restrict voting/leadership for indicted/convicted members in defined circumstances.",
+      "applies": "Parallel track."
+     }
+    ],
+    "successor": "Special election; suited successor = district resident with clean campaign-finance record, published ethics pledge, no foreign-agent/bribery exposure, constituent-service continuity plan."
+   },
+   "successorCriteria": [
+    {
+     "criterion": "Clean legal/ethics record",
+     "why": "The vacancy was caused by a breach of trust; the successor must not carry the same exposure.",
+     "weight": 5
+    },
+    {
+     "criterion": "Financial transparency",
+     "why": "Published assets, donors, gifts and conflicts before taking office.",
+     "weight": 4
+    },
+    {
+     "criterion": "No foreign-agent / pay-to-play ties",
+     "why": "No foreign-state or foreign-bank benefactors; FARA-clean consulting income.",
+     "weight": 5
+    },
+    {
+     "criterion": "Competence for the office's core duties",
+     "why": "Constituents still need casework, budgets and votes handled from day one.",
+     "weight": 4
+    },
+    {
+     "criterion": "Independent oversight pledge",
+     "why": "Supports inspector-general/ethics enforcement even against own party.",
+     "weight": 3
+    },
+    {
+     "criterion": "Victim/public restitution stance",
+     "why": "Names what repair is owed and how it will be paid.",
+     "weight": 3
+    }
+   ],
+   "sources": [
+    {
+     "label": "Primary/secondary record cited for this dossier",
+     "url": "https://www.scandalous.info/left"
+    }
+   ],
+   "lastReviewed": "2026-12-30",
+   "correctionNote": "Status labels follow docs/LEDGER_POLICY.md; a pardon/commutation/dismissal is never rewritten as a conviction, and an indictment is never rewritten as guilt."
+  },
+  {
+   "slug": "ghislaine-maxwell",
+   "name": "Ghislaine Maxwell",
+   "office": "No public office — Epstein network figure",
+   "party": "—",
+   "jurisdiction": "Federal (S.D.N.Y.)",
+   "legalStatus": "conviction",
+   "statusLabel": "CONVICTED — 20-year sentence",
+   "summary": "Jury convicted Dec 29, 2021 of conspiring with Jeffrey Epstein to sexually abuse minors; sentenced to 240 months (20 years) plus supervised release and fine. Documented network figure; POLIS lists no uncharged associates as offenders.",
+   "charges": [
+    "Conspiracy to entice minors",
+    "Conspiracy to transport minors",
+    "Transporting a minor",
+    "Sex-trafficking conspiracy",
+    "Sex trafficking of a minor"
+   ],
+   "evidence": [
+    "Victim testimony at one-month jury trial",
+    "DOJ: assisted, facilitated and participated in Epstein's abuse of minor girls over a decade"
+   ],
+   "timeline": [
+    {
+     "date": "2020-07",
+     "label": "Charged",
+     "detail": "Arrested and charged in Manhattan federal court.",
+     "legalStatus": "charge",
+     "sourceUrl": "https://www.justice.gov/usao-sdny/pr/ghislaine-maxwell-sentenced-20-years-prison-conspiring-jeffrey-epstein-sexually-abuse"
+    },
+    {
+     "date": "2021-12-29",
+     "label": "Convicted",
+     "detail": "Guilty on five counts.",
+     "legalStatus": "conviction",
+     "sourceUrl": "https://www.justice.gov/usao-sdny/pr/ghislaine-maxwell-sentenced-20-years-prison-conspiring-jeffrey-epstein-sexually-abuse"
+    },
+    {
+     "date": "2022-06-28",
+     "label": "Sentenced",
+     "detail": "20 years federal prison.",
+     "legalStatus": "conviction",
+     "sourceUrl": "https://www.justice.gov/usao-sdny/pr/ghislaine-maxwell-sentenced-20-years-prison-conspiring-jeffrey-epstein-sexually-abuse"
+    }
+   ],
+   "removal": {
+    "officeType": "No public office (network figure)",
+    "mechanisms": [
+     {
+      "name": "Criminal process",
+      "requirement": "Indictment → trial → conviction/acquittal; sentence, appeal, clemency.",
+      "applies": "Always."
+     },
+     {
+      "name": "Civil suits / asset forfeiture",
+      "requirement": "Victim suits, estate claims, forfeiture of proceeds.",
+      "applies": "Parallel track."
+     },
+     {
+      "name": "Institutional exclusion",
+      "requirement": "Boards, charities, universities and parties can sever ties, return donations, bar access — POLIS tracks who did/didn't.",
+      "applies": "Reputational."
+     }
+    ],
+    "successor": "N/A — successor question becomes: who inherits the network's assets/access, and are victims compensated first? Suited steward = court-supervised, victim-first, fully audited."
+   },
+   "successorCriteria": [
+    {
+     "criterion": "Clean legal/ethics record",
+     "why": "The vacancy was caused by a breach of trust; the successor must not carry the same exposure.",
+     "weight": 5
+    },
+    {
+     "criterion": "Financial transparency",
+     "why": "Published assets, donors, gifts and conflicts before taking office.",
+     "weight": 4
+    },
+    {
+     "criterion": "No foreign-agent / pay-to-play ties",
+     "why": "Stewardship of any remaining network assets must be victim-first and court-audited.",
+     "weight": 5
+    },
+    {
+     "criterion": "Competence for the office's core duties",
+     "why": "Constituents still need casework, budgets and votes handled from day one.",
+     "weight": 4
+    },
+    {
+     "criterion": "Independent oversight pledge",
+     "why": "Supports inspector-general/ethics enforcement even against own party.",
+     "weight": 3
+    },
+    {
+     "criterion": "Victim/public restitution stance",
+     "why": "Names what repair is owed and how it will be paid.",
+     "weight": 3
+    }
+   ],
+   "sources": [
+    {
+     "label": "Primary/secondary record cited for this dossier",
+     "url": "https://www.justice.gov/usao-sdny/pr/ghislaine-maxwell-sentenced-20-years-prison-conspiring-jeffrey-epstein-sexually-abuse"
+    }
+   ],
+   "lastReviewed": "2026-12-30",
+   "correctionNote": "Status labels follow docs/LEDGER_POLICY.md; a pardon/commutation/dismissal is never rewritten as a conviction, and an indictment is never rewritten as guilt."
+  },
+  {
+   "slug": "jeffrey-epstein",
+   "name": "Jeffrey Epstein",
+   "office": "No public office — financier / network hub",
+   "party": "—",
+   "jurisdiction": "Florida state + Federal (S.D.N.Y.)",
+   "legalStatus": "pleaded-guilty",
+   "statusLabel": "PLEADED GUILTY (FL 2008); INDICTED federally 2019, died before trial",
+   "summary": "Only conviction: 2008 Florida guilty plea to solicitation of prostitution and procuring a minor for prostitution under a widely criticized non-prosecution agreement; served ~13 months with work release. 2019 federal sex-trafficking indictment never reached trial — he died in custody Aug 10, 2019 (medical examiner: suicide) and charges were dismissed. POLIS does not speculate about uncharged living persons named in files; presence in a file is an allegation-tier fact at most.",
+   "charges": [
+    "Solicitation of prostitution (pleaded guilty, 2008)",
+    "Procuring a minor for prostitution (pleaded guilty, 2008)",
+    "Sex trafficking of minors (indicted 2019, never tried)"
+   ],
+   "evidence": [
+    "2008 plea + federal non-prosecution agreement shielding unnamed associates",
+    "2019 indictment alleged trafficking 2002–2005",
+    "Maxwell's 2021 conviction established the conspiracy's existence in court"
+   ],
+   "timeline": [
+    {
+     "date": "2008-06-30",
+     "label": "Pleaded guilty (FL)",
+     "detail": "Two state felonies; 18-month county sentence.",
+     "legalStatus": "pleaded-guilty",
+     "sourceUrl": "https://legalclarity.org/epstein-conviction-from-plea-deal-to-federal-sex-charges/"
+    },
+    {
+     "date": "2019-07-06",
+     "label": "Arrested / indicted (federal)",
+     "detail": "Sex-trafficking charges unsealed.",
+     "legalStatus": "indictment",
+     "sourceUrl": "https://legalclarity.org/epstein-conviction-from-plea-deal-to-federal-sex-charges/"
+    },
+    {
+     "date": "2019-08-10",
+     "label": "Died in custody",
+     "detail": "Federal charges later dismissed; no verdict.",
+     "legalStatus": "dismissed",
+     "sourceUrl": "https://legalclarity.org/epstein-conviction-from-plea-deal-to-federal-sex-charges/"
+    }
+   ],
+   "removal": {
+    "officeType": "No public office (network figure)",
+    "mechanisms": [
+     {
+      "name": "Criminal process",
+      "requirement": "Indictment → trial → conviction/acquittal; sentence, appeal, clemency.",
+      "applies": "Always."
+     },
+     {
+      "name": "Civil suits / asset forfeiture",
+      "requirement": "Victim suits, estate claims, forfeiture of proceeds.",
+      "applies": "Parallel track."
+     },
+     {
+      "name": "Institutional exclusion",
+      "requirement": "Boards, charities, universities and parties can sever ties, return donations, bar access — POLIS tracks who did/didn't.",
+      "applies": "Reputational."
+     }
+    ],
+    "successor": "N/A — successor question becomes: who inherits the network's assets/access, and are victims compensated first? Suited steward = court-supervised, victim-first, fully audited."
+   },
+   "successorCriteria": [
+    {
+     "criterion": "Clean legal/ethics record",
+     "why": "The vacancy was caused by a breach of trust; the successor must not carry the same exposure.",
+     "weight": 5
+    },
+    {
+     "criterion": "Financial transparency",
+     "why": "Published assets, donors, gifts and conflicts before taking office.",
+     "weight": 4
+    },
+    {
+     "criterion": "No foreign-agent / pay-to-play ties",
+     "why": "Estate/assets: victim compensation first, full public accounting.",
+     "weight": 5
+    },
+    {
+     "criterion": "Competence for the office's core duties",
+     "why": "Constituents still need casework, budgets and votes handled from day one.",
+     "weight": 4
+    },
+    {
+     "criterion": "Independent oversight pledge",
+     "why": "Supports inspector-general/ethics enforcement even against own party.",
+     "weight": 3
+    },
+    {
+     "criterion": "Victim/public restitution stance",
+     "why": "Names what repair is owed and how it will be paid.",
+     "weight": 3
+    }
+   ],
+   "sources": [
+    {
+     "label": "Primary/secondary record cited for this dossier",
+     "url": "https://legalclarity.org/epstein-conviction-from-plea-deal-to-federal-sex-charges/"
+    }
+   ],
+   "lastReviewed": "2026-12-30",
+   "correctionNote": "Status labels follow docs/LEDGER_POLICY.md; a pardon/commutation/dismissal is never rewritten as a conviction, and an indictment is never rewritten as guilt."
+  },
+  {
+   "slug": "rod-blagojevich",
+   "name": "Rod Blagojevich",
+   "office": "Governor of Illinois (2003–2009)",
+   "party": "Democratic",
+   "jurisdiction": "Federal (N.D. Ill.) + Illinois impeachment",
+   "legalStatus": "commuted",
+   "statusLabel": "CONVICTED + IMPEACHED/REMOVED; sentence commuted 2020",
+   "summary": "Impeached and removed by the Illinois legislature in 2009, then convicted federally of wire fraud, extortion and bribery solicitation including trying to sell a U.S. Senate seat; 14-year sentence commuted Feb 18, 2020 (DOJ pardon-attorney record).",
+   "charges": [
+    "Wire fraud under color of official right (8 counts)",
+    "Conspiracy/attempted extortion",
+    "Solicitation of a bribe",
+    "False statements"
+   ],
+   "evidence": [
+    "FBI wiretaps of Senate-seat bargaining",
+    "Extortion of a children's hospital, per DOJ trial summary"
+   ],
+   "timeline": [
+    {
+     "date": "2008-12-09",
+     "label": "Arrested / charged",
+     "detail": "Criminal complaint unsealed.",
+     "legalStatus": "charge",
+     "sourceUrl": "https://www.justice.gov/pardon/commutations-granted-president-donald-j-trump-2017-2021"
+    },
+    {
+     "date": "2009-01-29",
+     "label": "Impeached & removed",
+     "detail": "Illinois Senate removal vote.",
+     "legalStatus": "expelled",
+     "sourceUrl": "https://www.justice.gov/pardon/commutations-granted-president-donald-j-trump-2017-2021"
+    },
+    {
+     "date": "2011-12-07",
+     "label": "Sentenced",
+     "detail": "168 months after convictions at second trial.",
+     "legalStatus": "conviction",
+     "sourceUrl": "https://www.justice.gov/pardon/commutations-granted-president-donald-j-trump-2017-2021"
+    },
+    {
+     "date": "2020-02-18",
+     "label": "Sentence commuted",
+     "detail": "Presidential commutation (DOJ record).",
+     "legalStatus": "commuted",
+     "sourceUrl": "https://www.justice.gov/pardon/commutations-granted-president-donald-j-trump-2017-2021"
+    }
+   ],
+   "removal": {
+    "officeType": "Governor (state)",
+    "mechanisms": [
+     {
+      "name": "Impeachment (state)",
+      "requirement": "State constitutional process; Illinois: House impeaches, Senate tries (used for Blagojevich, removed 2009).",
+      "applies": "While in office."
+     },
+     {
+      "name": "Recall (where state law allows)",
+      "requirement": "Varies by state; Georgia: Recall Act O.C.G.A. §21-4-1 et seq. requires statutory grounds + signatures (30% rule for petition stage).",
+      "applies": "State/local elective office."
+     },
+     {
+      "name": "Election",
+      "requirement": "Defeat at next election.",
+      "applies": "Term end."
+     },
+     {
+      "name": "Felony conviction suspension (GA example)",
+      "requirement": "Georgia: initial felony conviction suspends a public official and a replacement fills the vacancy (O.C.G.A. §§45-5-6, 45-5-6.1, via GMA summary).",
+      "applies": "Georgia officials."
+     }
+    ],
+    "successor": "Lieutenant governor / constitutional line of succession; suited successor = clean contracting record, no pay-to-play donors, published procurement firewall."
+   },
+   "successorCriteria": [
+    {
+     "criterion": "Clean legal/ethics record",
+     "why": "The vacancy was caused by a breach of trust; the successor must not carry the same exposure.",
+     "weight": 5
+    },
+    {
+     "criterion": "Financial transparency",
+     "why": "Published assets, donors, gifts and conflicts before taking office.",
+     "weight": 4
+    },
+    {
+     "criterion": "No foreign-agent / pay-to-play ties",
+     "why": "No pay-to-play contracting; appointments by published criteria only.",
+     "weight": 5
+    },
+    {
+     "criterion": "Competence for the office's core duties",
+     "why": "Constituents still need casework, budgets and votes handled from day one.",
+     "weight": 4
+    },
+    {
+     "criterion": "Independent oversight pledge",
+     "why": "Supports inspector-general/ethics enforcement even against own party.",
+     "weight": 3
+    },
+    {
+     "criterion": "Victim/public restitution stance",
+     "why": "Names what repair is owed and how it will be paid.",
+     "weight": 3
+    }
+   ],
+   "sources": [
+    {
+     "label": "Primary/secondary record cited for this dossier",
+     "url": "https://www.justice.gov/pardon/commutations-granted-president-donald-j-trump-2017-2021"
+    }
+   ],
+   "lastReviewed": "2026-12-30",
+   "correctionNote": "Status labels follow docs/LEDGER_POLICY.md; a pardon/commutation/dismissal is never rewritten as a conviction, and an indictment is never rewritten as guilt."
+  },
+  {
+   "slug": "william-jefferson",
+   "name": "William J. Jefferson",
+   "office": "U.S. Representative (LA)",
+   "party": "Democratic",
+   "jurisdiction": "Federal (E.D. Va.)",
+   "legalStatus": "conviction",
+   "statusLabel": "CONVICTED — bribery/racketeering",
+   "summary": "Convicted Aug 5, 2009 on 11 counts including bribery and racketeering; $90,000 in marked cash found in his freezer; sentenced to 13 years (later reduced).",
+   "charges": [
+    "Bribery",
+    "Racketeering",
+    "Honest-services wire fraud",
+    "Money laundering"
+   ],
+   "evidence": [
+    "$400,000+ in bribes documented at trial",
+    "FBI-recorded meetings and freezer cash"
+   ],
+   "timeline": [
+    {
+     "date": "2007",
+     "label": "Indicted",
+     "detail": "16-count federal indictment.",
+     "legalStatus": "indictment",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Corruption_in_the_United_States"
+    },
+    {
+     "date": "2009-08-05",
+     "label": "Convicted",
+     "detail": "Guilty on 11 counts.",
+     "legalStatus": "conviction",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Corruption_in_the_United_States"
+    },
+    {
+     "date": "2009-11",
+     "label": "Sentenced",
+     "detail": "13 years federal prison.",
+     "legalStatus": "conviction",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Corruption_in_the_United_States"
+    }
+   ],
+   "removal": {
+    "officeType": "U.S. Representative",
+    "mechanisms": [
+     {
+      "name": "Expulsion",
+      "requirement": "Two-thirds vote of the House (U.S. Const. art. I, §5). No criminal conviction required.",
+      "applies": "While in office."
+     },
+     {
+      "name": "Election / primary defeat",
+      "requirement": "Voters remove at the next election; no recall of federal officials exists.",
+      "applies": "Every 2 years."
+     },
+     {
+      "name": "Resignation under pressure",
+      "requirement": "Voluntary; vacancy filled by special election called by the state.",
+      "applies": "Any time."
+     },
+     {
+      "name": "Criminal process",
+      "requirement": "Indictment/conviction does not itself vacate the seat, though House rules restrict voting/leadership for indicted/convicted members in defined circumstances.",
+      "applies": "Parallel track."
+     }
+    ],
+    "successor": "Special election; suited successor = district resident with clean campaign-finance record, published ethics pledge, no foreign-agent/bribery exposure, constituent-service continuity plan."
+   },
+   "successorCriteria": [
+    {
+     "criterion": "Clean legal/ethics record",
+     "why": "The vacancy was caused by a breach of trust; the successor must not carry the same exposure.",
+     "weight": 5
+    },
+    {
+     "criterion": "Financial transparency",
+     "why": "Published assets, donors, gifts and conflicts before taking office.",
+     "weight": 4
+    },
+    {
+     "criterion": "No foreign-agent / pay-to-play ties",
+     "why": "No family-front-company contracting with foreign governments.",
+     "weight": 5
+    },
+    {
+     "criterion": "Competence for the office's core duties",
+     "why": "Constituents still need casework, budgets and votes handled from day one.",
+     "weight": 4
+    },
+    {
+     "criterion": "Independent oversight pledge",
+     "why": "Supports inspector-general/ethics enforcement even against own party.",
+     "weight": 3
+    },
+    {
+     "criterion": "Victim/public restitution stance",
+     "why": "Names what repair is owed and how it will be paid.",
+     "weight": 3
+    }
+   ],
+   "sources": [
+    {
+     "label": "Primary/secondary record cited for this dossier",
+     "url": "https://en.wikipedia.org/wiki/Corruption_in_the_United_States"
+    }
+   ],
+   "lastReviewed": "2026-12-30",
+   "correctionNote": "Status labels follow docs/LEDGER_POLICY.md; a pardon/commutation/dismissal is never rewritten as a conviction, and an indictment is never rewritten as guilt."
+  },
+  {
+   "slug": "jesse-jackson-jr",
+   "name": "Jesse Jackson Jr.",
+   "office": "U.S. Representative (IL-02)",
+   "party": "Democratic",
+   "jurisdiction": "Federal (D.D.C.)",
+   "legalStatus": "pleaded-guilty",
+   "statusLabel": "PLEADED GUILTY — campaign-fund fraud",
+   "summary": "Pleaded guilty Feb 20, 2013 to conspiracy to commit wire/mail fraud and false statements, defrauding his campaigns of ~$750,000 for personal items; sentenced to 30 months. Resigned from Congress in 2012 before the plea.",
+   "charges": [
+    "Conspiracy to commit wire fraud, mail fraud and false statements"
+   ],
+   "evidence": [
+    "Campaign funds spent on jewelry, furs, electronics, memorabilia, home renovation (DOJ plea record)",
+    "Misleading campaign reports concealing seven years of spending"
+   ],
+   "timeline": [
+    {
+     "date": "2012-11",
+     "label": "Resigned",
+     "detail": "Left Congress citing health.",
+     "legalStatus": "charge",
+     "sourceUrl": "https://www.justice.gov/usao-dc/pr/former-congressman-jesse-l-jackson-jr-pleads-guilty-conspiring-defraud-campaign-more"
+    },
+    {
+     "date": "2013-02-20",
+     "label": "Pleaded guilty",
+     "detail": "One conspiracy count.",
+     "legalStatus": "pleaded-guilty",
+     "sourceUrl": "https://www.justice.gov/usao-dc/pr/former-congressman-jesse-l-jackson-jr-pleads-guilty-conspiring-defraud-campaign-more"
+    },
+    {
+     "date": "2013-08-14",
+     "label": "Sentenced",
+     "detail": "30 months federal prison.",
+     "legalStatus": "conviction",
+     "sourceUrl": "https://www.justice.gov/usao-dc/pr/former-congressman-jesse-l-jackson-jr-pleads-guilty-conspiring-defraud-campaign-more"
+    }
+   ],
+   "removal": {
+    "officeType": "U.S. Representative",
+    "mechanisms": [
+     {
+      "name": "Expulsion",
+      "requirement": "Two-thirds vote of the House (U.S. Const. art. I, §5). No criminal conviction required.",
+      "applies": "While in office."
+     },
+     {
+      "name": "Election / primary defeat",
+      "requirement": "Voters remove at the next election; no recall of federal officials exists.",
+      "applies": "Every 2 years."
+     },
+     {
+      "name": "Resignation under pressure",
+      "requirement": "Voluntary; vacancy filled by special election called by the state.",
+      "applies": "Any time."
+     },
+     {
+      "name": "Criminal process",
+      "requirement": "Indictment/conviction does not itself vacate the seat, though House rules restrict voting/leadership for indicted/convicted members in defined circumstances.",
+      "applies": "Parallel track."
+     }
+    ],
+    "successor": "Special election; suited successor = district resident with clean campaign-finance record, published ethics pledge, no foreign-agent/bribery exposure, constituent-service continuity plan."
+   },
+   "successorCriteria": [
+    {
+     "criterion": "Clean legal/ethics record",
+     "why": "The vacancy was caused by a breach of trust; the successor must not carry the same exposure.",
+     "weight": 5
+    },
+    {
+     "criterion": "Financial transparency",
+     "why": "Published assets, donors, gifts and conflicts before taking office.",
+     "weight": 4
+    },
+    {
+     "criterion": "No foreign-agent / pay-to-play ties",
+     "why": "Campaign treasury under independent treasurer with real-time public ledger.",
+     "weight": 5
+    },
+    {
+     "criterion": "Competence for the office's core duties",
+     "why": "Constituents still need casework, budgets and votes handled from day one.",
+     "weight": 4
+    },
+    {
+     "criterion": "Independent oversight pledge",
+     "why": "Supports inspector-general/ethics enforcement even against own party.",
+     "weight": 3
+    },
+    {
+     "criterion": "Victim/public restitution stance",
+     "why": "Names what repair is owed and how it will be paid.",
+     "weight": 3
+    }
+   ],
+   "sources": [
+    {
+     "label": "Primary/secondary record cited for this dossier",
+     "url": "https://www.justice.gov/usao-dc/pr/former-congressman-jesse-l-jackson-jr-pleads-guilty-conspiring-defraud-campaign-more"
+    }
+   ],
+   "lastReviewed": "2026-12-30",
+   "correctionNote": "Status labels follow docs/LEDGER_POLICY.md; a pardon/commutation/dismissal is never rewritten as a conviction, and an indictment is never rewritten as guilt."
+  },
+  {
+   "slug": "kwame-kilpatrick",
+   "name": "Kwame Kilpatrick",
+   "office": "Mayor of Detroit (2002–2008)",
+   "party": "Democratic",
+   "jurisdiction": "Federal (E.D. Mich.)",
+   "legalStatus": "commuted",
+   "statusLabel": "CONVICTED — 28 years, commuted to time served 2021",
+   "summary": "Federal jury convicted Mar 11, 2013 on 24 felony counts including racketeering conspiracy, extortion, bribery and fraud; sentenced to 28 years; sentence commuted Jan 2021.",
+   "charges": [
+    "Racketeering conspiracy",
+    "Extortion",
+    "Bribery",
+    "Mail/wire fraud"
+   ],
+   "evidence": [
+    "Jury found city government pervasively corrupted",
+    "Unexplained expenditures far beyond mayoral salary documented at trial"
+   ],
+   "timeline": [
+    {
+     "date": "2008",
+     "label": "Resigned as mayor",
+     "detail": "State plea and resignation.",
+     "legalStatus": "charge",
+     "sourceUrl": "https://www.powerledger.fyi/"
+    },
+    {
+     "date": "2013-03-11",
+     "label": "Convicted",
+     "detail": "24 federal felony counts.",
+     "legalStatus": "conviction",
+     "sourceUrl": "https://www.powerledger.fyi/"
+    },
+    {
+     "date": "2013-10",
+     "label": "Sentenced",
+     "detail": "28 years.",
+     "legalStatus": "conviction",
+     "sourceUrl": "https://www.powerledger.fyi/"
+    },
+    {
+     "date": "2021-01",
+     "label": "Sentence commuted",
+     "detail": "Released after ~7 years.",
+     "legalStatus": "commuted",
+     "sourceUrl": "https://www.powerledger.fyi/"
+    }
+   ],
+   "removal": {
+    "officeType": "Mayor (municipal)",
+    "mechanisms": [
+     {
+      "name": "Recall (where allowed)",
+      "requirement": "Georgia Recall Act grounds: malfeasance, oath violation, misconduct, failure of duty, misuse of public funds — plus signature threshold; NYC has no mayoral recall.",
+      "applies": "Jurisdiction-dependent."
+     },
+     {
+      "name": "Election",
+      "requirement": "Defeat at next municipal election.",
+      "applies": "Term end."
+     },
+     {
+      "name": "State removal/suspension",
+      "requirement": "NY: governor may remove a NYC mayor on charges after hearing (NY City Charter §9 / Public Officers Law). Georgia: indictment can trigger governor suspension on commission recommendation; felony conviction suspends.",
+      "applies": "Jurisdiction-dependent."
+     },
+     {
+      "name": "Council censure / budget control",
+      "requirement": "Political, not removal.",
+      "applies": "Any time."
+     }
+    ],
+    "successor": "Charter line of succession (e.g. public advocate / council president) then election; suited successor = no foreign-gift/campaign-finance exposure, published gift log, independent ethics officer."
+   },
+   "successorCriteria": [
+    {
+     "criterion": "Clean legal/ethics record",
+     "why": "The vacancy was caused by a breach of trust; the successor must not carry the same exposure.",
+     "weight": 5
+    },
+    {
+     "criterion": "Financial transparency",
+     "why": "Published assets, donors, gifts and conflicts before taking office.",
+     "weight": 4
+    },
+    {
+     "criterion": "No foreign-agent / pay-to-play ties",
+     "why": "No contractor kickback network; open contracting data by default.",
+     "weight": 5
+    },
+    {
+     "criterion": "Competence for the office's core duties",
+     "why": "Constituents still need casework, budgets and votes handled from day one.",
+     "weight": 4
+    },
+    {
+     "criterion": "Independent oversight pledge",
+     "why": "Supports inspector-general/ethics enforcement even against own party.",
+     "weight": 3
+    },
+    {
+     "criterion": "Victim/public restitution stance",
+     "why": "Names what repair is owed and how it will be paid.",
+     "weight": 3
+    }
+   ],
+   "sources": [
+    {
+     "label": "Primary/secondary record cited for this dossier",
+     "url": "https://www.powerledger.fyi/"
+    }
+   ],
+   "lastReviewed": "2026-12-30",
+   "correctionNote": "Status labels follow docs/LEDGER_POLICY.md; a pardon/commutation/dismissal is never rewritten as a conviction, and an indictment is never rewritten as guilt."
+  },
+  {
+   "slug": "dennis-hastert",
+   "name": "Dennis Hastert",
+   "office": "Speaker of the U.S. House (1999–2007)",
+   "party": "Republican",
+   "jurisdiction": "Federal (N.D. Ill.)",
+   "legalStatus": "pleaded-guilty",
+   "statusLabel": "PLEADED GUILTY — structuring to conceal payoffs",
+   "summary": "Pleaded guilty Oct 2015 to structuring bank withdrawals to evade reporting requirements — $3.5M in payments to conceal decades-old sexual misconduct as a high-school coach, admitted at sentencing; 15 months federal prison. The underlying abuse was admitted in court but never separately charged (limitations).",
+   "charges": [
+    "Structuring financial transactions (pleaded guilty)",
+    "False statements (dropped in plea)"
+   ],
+   "evidence": [
+    "Structured withdrawals just under $10,000 reporting threshold",
+    "Admission at sentencing hearing"
+   ],
+   "timeline": [
+    {
+     "date": "2015-05",
+     "label": "Indicted",
+     "detail": "Structuring + false statements.",
+     "legalStatus": "indictment",
+     "sourceUrl": "https://www.powerledger.fyi/"
+    },
+    {
+     "date": "2015-10",
+     "label": "Pleaded guilty",
+     "detail": "Structuring count.",
+     "legalStatus": "pleaded-guilty",
+     "sourceUrl": "https://www.powerledger.fyi/"
+    },
+    {
+     "date": "2016-04-27",
+     "label": "Sentenced",
+     "detail": "15 months federal prison.",
+     "legalStatus": "conviction",
+     "sourceUrl": "https://www.powerledger.fyi/"
+    }
+   ],
+   "removal": {
+    "officeType": "U.S. Representative",
+    "mechanisms": [
+     {
+      "name": "Expulsion",
+      "requirement": "Two-thirds vote of the House (U.S. Const. art. I, §5). No criminal conviction required.",
+      "applies": "While in office."
+     },
+     {
+      "name": "Election / primary defeat",
+      "requirement": "Voters remove at the next election; no recall of federal officials exists.",
+      "applies": "Every 2 years."
+     },
+     {
+      "name": "Resignation under pressure",
+      "requirement": "Voluntary; vacancy filled by special election called by the state.",
+      "applies": "Any time."
+     },
+     {
+      "name": "Criminal process",
+      "requirement": "Indictment/conviction does not itself vacate the seat, though House rules restrict voting/leadership for indicted/convicted members in defined circumstances.",
+      "applies": "Parallel track."
+     }
+    ],
+    "successor": "Special election; suited successor = district resident with clean campaign-finance record, published ethics pledge, no foreign-agent/bribery exposure, constituent-service continuity plan."
+   },
+   "successorCriteria": [
+    {
+     "criterion": "Clean legal/ethics record",
+     "why": "The vacancy was caused by a breach of trust; the successor must not carry the same exposure.",
+     "weight": 5
+    },
+    {
+     "criterion": "Financial transparency",
+     "why": "Published assets, donors, gifts and conflicts before taking office.",
+     "weight": 4
+    },
+    {
+     "criterion": "No foreign-agent / pay-to-play ties",
+     "why": "No concealment payments; safeguarding record independently vetted.",
+     "weight": 5
+    },
+    {
+     "criterion": "Competence for the office's core duties",
+     "why": "Constituents still need casework, budgets and votes handled from day one.",
+     "weight": 4
+    },
+    {
+     "criterion": "Independent oversight pledge",
+     "why": "Supports inspector-general/ethics enforcement even against own party.",
+     "weight": 3
+    },
+    {
+     "criterion": "Victim/public restitution stance",
+     "why": "Names what repair is owed and how it will be paid.",
+     "weight": 3
+    }
+   ],
+   "sources": [
+    {
+     "label": "Primary/secondary record cited for this dossier",
+     "url": "https://www.powerledger.fyi/"
+    }
+   ],
+   "lastReviewed": "2026-12-30",
+   "correctionNote": "Status labels follow docs/LEDGER_POLICY.md; a pardon/commutation/dismissal is never rewritten as a conviction, and an indictment is never rewritten as guilt."
+  },
+  {
+   "slug": "donald-trump-ny",
+   "name": "Donald J. Trump",
+   "office": "President of the United States (45th & 47th)",
+   "party": "Republican",
+   "jurisdiction": "New York state (Manhattan)",
+   "legalStatus": "conviction",
+   "statusLabel": "CONVICTED (NY, 34 counts) — unconditional discharge; appeal pending at last review",
+   "summary": "Manhattan jury convicted May 30, 2024 on all 34 felony counts of falsifying business records tied to concealing a $130,000 hush-money payment; sentenced Jan 10, 2025 to unconditional discharge (conviction stands, no prison/fine/probation). A president cannot pardon a state conviction. Separately impeached twice in his first term and acquitted by the Senate both times — impeached ≠ removed. Other federal/Georgia cases were dismissed after reelection and are not convictions.",
+   "charges": [
+    "Falsifying business records in the first degree ×34 (convicted)",
+    "Federal election/documents cases (indicted, later dismissed — not convictions)"
+   ],
+   "evidence": [
+    "11 invoices, 12 vouchers, 11 checks at trial",
+    "22 witnesses over six-week trial"
+   ],
+   "timeline": [
+    {
+     "date": "2023-03",
+     "label": "Indicted (NY)",
+     "detail": "34-count indictment.",
+     "legalStatus": "indictment",
+     "sourceUrl": "https://legalclarity.org/is-donald-trump-going-to-jail-conviction-and-sentence/"
+    },
+    {
+     "date": "2024-05-30",
+     "label": "Convicted",
+     "detail": "Guilty on all 34 counts.",
+     "legalStatus": "conviction",
+     "sourceUrl": "https://legalclarity.org/is-donald-trump-going-to-jail-conviction-and-sentence/"
+    },
+    {
+     "date": "2025-01-10",
+     "label": "Sentenced",
+     "detail": "Unconditional discharge.",
+     "legalStatus": "conviction",
+     "sourceUrl": "https://legalclarity.org/is-donald-trump-going-to-jail-conviction-and-sentence/"
+    },
+    {
+     "date": "2019/2021",
+     "label": "Impeached twice, acquitted",
+     "detail": "Senate did not reach two-thirds removal either time.",
+     "legalStatus": "charge",
+     "sourceUrl": "https://legalclarity.org/is-donald-trump-going-to-jail-conviction-and-sentence/"
+    }
+   ],
+   "removal": {
+    "officeType": "President of the United States",
+    "mechanisms": [
+     {
+      "name": "Impeachment + removal",
+      "requirement": "House impeaches by majority; Senate convicts/removes by two-thirds (art. I §§2–3, art. II §4).",
+      "applies": "While in office."
+     },
+     {
+      "name": "25th Amendment",
+      "requirement": "VP + majority of principal officers declare inability; Congress resolves disputes by two-thirds of both houses.",
+      "applies": "Inability, not misconduct per se."
+     },
+     {
+      "name": "Election / term limit",
+      "requirement": "Four-year term, two-term limit (22nd Amdt.). No recall.",
+      "applies": "At election."
+     },
+     {
+      "name": "Criminal process",
+      "requirement": "State/federal conviction does not itself remove a president.",
+      "applies": "Parallel track."
+     }
+    ],
+    "successor": "Vice President succeeds immediately; suited successor criteria = constitutional fidelity, peaceful-transfer commitment, no personal financial entanglement with matters before the government, cabinet of confirmable competence."
+   },
+   "successorCriteria": [
+    {
+     "criterion": "Clean legal/ethics record",
+     "why": "The vacancy was caused by a breach of trust; the successor must not carry the same exposure.",
+     "weight": 5
+    },
+    {
+     "criterion": "Financial transparency",
+     "why": "Published assets, donors, gifts and conflicts before taking office.",
+     "weight": 4
+    },
+    {
+     "criterion": "No foreign-agent / pay-to-play ties",
+     "why": "Peaceful-transfer and records-integrity commitments; no personal business before the government.",
+     "weight": 5
+    },
+    {
+     "criterion": "Competence for the office's core duties",
+     "why": "Constituents still need casework, budgets and votes handled from day one.",
+     "weight": 4
+    },
+    {
+     "criterion": "Independent oversight pledge",
+     "why": "Supports inspector-general/ethics enforcement even against own party.",
+     "weight": 3
+    },
+    {
+     "criterion": "Victim/public restitution stance",
+     "why": "Names what repair is owed and how it will be paid.",
+     "weight": 3
+    }
+   ],
+   "sources": [
+    {
+     "label": "Primary/secondary record cited for this dossier",
+     "url": "https://legalclarity.org/is-donald-trump-going-to-jail-conviction-and-sentence/"
+    }
+   ],
+   "lastReviewed": "2026-12-30",
+   "correctionNote": "Status labels follow docs/LEDGER_POLICY.md; a pardon/commutation/dismissal is never rewritten as a conviction, and an indictment is never rewritten as guilt."
+  }
+ ]
+}

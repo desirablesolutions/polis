@@ -1,0 +1,2334 @@
+{
+ "version": "0.5.0",
+ "updated": "2026-12-30",
+ "schema": {
+  "description": "Any municipality can instantiate this tree: for each sector node fill entities[], budgetLine, publicContact, metrics[], lastVerified. Node = {id,label,icon,description,children[],entities[]}; recursion is unbounded — add sub-nodes until you reach a named office a resident can call.",
+  "nodeFields": [
+   "id",
+   "label",
+   "icon (lucide name)",
+   "description",
+   "children[]",
+   "entities[]"
+  ],
+  "municipalityFields": [
+   "name",
+   "state",
+   "population",
+   "sectors[] (same 15 slugs)",
+   "lastVerified",
+   "sources[]"
+  ]
+ },
+ "municipalities": [
+  {
+   "slug": "gwinnett-county-ga",
+   "name": "Gwinnett County, GA",
+   "type": "county",
+   "note": "Default POLIS municipality; entities mapped per sector."
+  },
+  {
+   "slug": "duluth-ga",
+   "name": "Duluth, GA",
+   "type": "city",
+   "note": "City layer inside Gwinnett: own police + council; water/fire/schools largely county."
+  },
+  {
+   "slug": "template",
+   "name": "Your municipality (template)",
+   "type": "template",
+   "note": "Copy the 15-sector tree, replace entities with your offices, verify each contact, date it."
+  }
+ ],
+ "sectors": [
+  {
+   "slug": "agriculture",
+   "label": "Agriculture",
+   "icon": "Sprout",
+   "blurb": "Food grown, land kept, farmers paid.",
+   "tree": {
+    "id": "agriculture",
+    "label": "Agriculture",
+    "icon": "Sprout",
+    "description": "Food grown, land kept, farmers paid.",
+    "children": [
+     {
+      "id": "agriculture-production",
+      "label": "Production",
+      "icon": "Sprout",
+      "description": "Production within agriculture.",
+      "children": [
+       {
+        "id": "agriculture-crop-farms",
+        "label": "Crop farms",
+        "icon": "Sprout",
+        "description": "Crop farms — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "agriculture-livestock",
+        "label": "Livestock",
+        "icon": "Sprout",
+        "description": "Livestock — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "agriculture-greenhouses",
+        "label": "Greenhouses",
+        "icon": "Sprout",
+        "description": "Greenhouses — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "agriculture-community-gardens",
+        "label": "Community gardens",
+        "icon": "Sprout",
+        "description": "Community gardens — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     },
+     {
+      "id": "agriculture-inputs",
+      "label": "Inputs",
+      "icon": "Sprout",
+      "description": "Inputs within agriculture.",
+      "children": [
+       {
+        "id": "agriculture-seed",
+        "label": "Seed",
+        "icon": "Sprout",
+        "description": "Seed — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "agriculture-soil-&-compost",
+        "label": "Soil & compost",
+        "icon": "Sprout",
+        "description": "Soil & compost — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "agriculture-irrigation",
+        "label": "Irrigation",
+        "icon": "Sprout",
+        "description": "Irrigation — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "agriculture-equipment",
+        "label": "Equipment",
+        "icon": "Sprout",
+        "description": "Equipment — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     },
+     {
+      "id": "agriculture-markets",
+      "label": "Markets",
+      "icon": "Sprout",
+      "description": "Markets within agriculture.",
+      "children": [
+       {
+        "id": "agriculture-farmers-markets",
+        "label": "Farmers markets",
+        "icon": "Sprout",
+        "description": "Farmers markets — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "agriculture-wholesale",
+        "label": "Wholesale",
+        "icon": "Sprout",
+        "description": "Wholesale — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "agriculture-farm-to-school",
+        "label": "Farm-to-school",
+        "icon": "Sprout",
+        "description": "Farm-to-school — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     }
+    ],
+    "entities": [
+     "Gwinnett County Extension (UGA Extension)",
+     "McDaniel Farm Park (Duluth)",
+     "Local farmers markets"
+    ]
+   },
+   "gwinnettEntities": [
+    "Gwinnett County Extension (UGA Extension)",
+    "McDaniel Farm Park (Duluth)",
+    "Local farmers markets"
+   ],
+   "duluthNote": "Duluth: McDaniel Farm Park + community gardens; most food imported from outside county.",
+   "metrics": [
+    "Acres in agriculture",
+    "Farmers-market vendors",
+    "Food-desert tracts"
+   ],
+   "risks": [
+    "Farmland loss to development",
+    "Heat/drought"
+   ],
+   "citizenActions": [
+    "Shop a farmers market",
+    "Join a community garden",
+    "Support farm-to-school procurement"
+   ],
+   "sources": [
+    {
+     "label": "Gwinnett County budget / departments (2024 Budget in Brief)",
+     "url": "https://www.gwinnettcounty.com/documents/d/gwinnett-county/gwinnett-county-2024-budget-in-brief-pdf-3"
+    },
+    {
+     "label": "Gwinnett services overview",
+     "url": "https://gwinnett.fyi/guides/moving-to-gwinnett-county-checklist/"
+    }
+   ]
+  },
+  {
+   "slug": "energy",
+   "label": "Energy",
+   "icon": "Zap",
+   "blurb": "Power generated, delivered, priced fairly.",
+   "tree": {
+    "id": "energy",
+    "label": "Energy",
+    "icon": "Zap",
+    "description": "Power generated, delivered, priced fairly.",
+    "children": [
+     {
+      "id": "energy-generation",
+      "label": "Generation",
+      "icon": "Zap",
+      "description": "Generation within energy.",
+      "children": [
+       {
+        "id": "energy-grid-mix",
+        "label": "Grid mix",
+        "icon": "Zap",
+        "description": "Grid mix — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "energy-rooftop-solar",
+        "label": "Rooftop solar",
+        "icon": "Zap",
+        "description": "Rooftop solar — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "energy-storage",
+        "label": "Storage",
+        "icon": "Zap",
+        "description": "Storage — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     },
+     {
+      "id": "energy-delivery",
+      "label": "Delivery",
+      "icon": "Zap",
+      "description": "Delivery within energy.",
+      "children": [
+       {
+        "id": "energy-transmission",
+        "label": "Transmission",
+        "icon": "Zap",
+        "description": "Transmission — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "energy-distribution",
+        "label": "Distribution",
+        "icon": "Zap",
+        "description": "Distribution — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "energy-outage-response",
+        "label": "Outage response",
+        "icon": "Zap",
+        "description": "Outage response — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     },
+     {
+      "id": "energy-access",
+      "label": "Access",
+      "icon": "Zap",
+      "description": "Access within energy.",
+      "children": [
+       {
+        "id": "energy-rates-&-bills",
+        "label": "Rates & bills",
+        "icon": "Zap",
+        "description": "Rates & bills — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "energy-energy-assistance",
+        "label": "Energy assistance",
+        "icon": "Zap",
+        "description": "Energy assistance — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "energy-weatherization",
+        "label": "Weatherization",
+        "icon": "Zap",
+        "description": "Weatherization — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     }
+    ],
+    "entities": [
+     "Georgia Power",
+     "Jackson EMC",
+     "Walton EMC",
+     "Sawnee EMC"
+    ]
+   },
+   "gwinnettEntities": [
+    "Georgia Power",
+    "Jackson EMC",
+    "Walton EMC",
+    "Sawnee EMC"
+   ],
+   "duluthNote": "Duluth served by Georgia Power + Jackson EMC (territory by address).",
+   "metrics": [
+    "Outage minutes",
+    "Energy burden % income",
+    "Solar permits"
+   ],
+   "risks": [
+    "Rate hikes",
+    "Storm outages",
+    "Heat"
+   ],
+   "citizenActions": [
+    "Check energy-assistance eligibility",
+    "Weatherize",
+    "Track PSC rate cases"
+   ],
+   "sources": [
+    {
+     "label": "Gwinnett County budget / departments (2024 Budget in Brief)",
+     "url": "https://www.gwinnettcounty.com/documents/d/gwinnett-county/gwinnett-county-2024-budget-in-brief-pdf-3"
+    },
+    {
+     "label": "Gwinnett services overview",
+     "url": "https://gwinnett.fyi/guides/moving-to-gwinnett-county-checklist/"
+    }
+   ]
+  },
+  {
+   "slug": "food",
+   "label": "Food system",
+   "icon": "Utensils",
+   "blurb": "From farm gate to a full plate for everyone.",
+   "tree": {
+    "id": "food",
+    "label": "Food system",
+    "icon": "Utensils",
+    "description": "From farm gate to a full plate for everyone.",
+    "children": [
+     {
+      "id": "food-retail",
+      "label": "Retail",
+      "icon": "Utensils",
+      "description": "Retail within food system.",
+      "children": [
+       {
+        "id": "food-grocery-stores",
+        "label": "Grocery stores",
+        "icon": "Utensils",
+        "description": "Grocery stores — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "food-corner-stores",
+        "label": "Corner stores",
+        "icon": "Utensils",
+        "description": "Corner stores — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "food-food-co-ops",
+        "label": "Food co-ops",
+        "icon": "Utensils",
+        "description": "Food co-ops — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     },
+     {
+      "id": "food-access",
+      "label": "Access",
+      "icon": "Utensils",
+      "description": "Access within food system.",
+      "children": [
+       {
+        "id": "food-snap-ebt",
+        "label": "SNAP/EBT",
+        "icon": "Utensils",
+        "description": "SNAP/EBT — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "food-food-pantries",
+        "label": "Food pantries",
+        "icon": "Utensils",
+        "description": "Food pantries — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "food-school-meals",
+        "label": "School meals",
+        "icon": "Utensils",
+        "description": "School meals — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     },
+     {
+      "id": "food-waste",
+      "label": "Waste",
+      "icon": "Utensils",
+      "description": "Waste within food system.",
+      "children": [
+       {
+        "id": "food-composting",
+        "label": "Composting",
+        "icon": "Utensils",
+        "description": "Composting — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "food-donation",
+        "label": "Donation",
+        "icon": "Utensils",
+        "description": "Donation — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "food-landfill-diversion",
+        "label": "Landfill diversion",
+        "icon": "Utensils",
+        "description": "Landfill diversion — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     }
+    ],
+    "entities": [
+     "Gwinnett County Public Schools nutrition",
+     "Local food pantries / co-ops",
+     "SNAP retailers"
+    ]
+   },
+   "gwinnettEntities": [
+    "Gwinnett County Public Schools nutrition",
+    "Local food pantries / co-ops",
+    "SNAP retailers"
+   ],
+   "duluthNote": "Duluth: diverse international grocery corridor on Buford Hwy is a food-access asset.",
+   "metrics": [
+    "Grocery distance",
+    "SNAP participation",
+    "School-meal uptake"
+   ],
+   "risks": [
+    "Food deserts",
+    "Price inflation"
+   ],
+   "citizenActions": [
+    "Map your nearest full grocery",
+    "Volunteer/donate to pantry",
+    "Enroll in school meals"
+   ],
+   "sources": [
+    {
+     "label": "Gwinnett County budget / departments (2024 Budget in Brief)",
+     "url": "https://www.gwinnettcounty.com/documents/d/gwinnett-county/gwinnett-county-2024-budget-in-brief-pdf-3"
+    },
+    {
+     "label": "Gwinnett services overview",
+     "url": "https://gwinnett.fyi/guides/moving-to-gwinnett-county-checklist/"
+    }
+   ]
+  },
+  {
+   "slug": "education",
+   "label": "Education",
+   "icon": "GraduationCap",
+   "blurb": "Learning from pre-K to lifelong.",
+   "tree": {
+    "id": "education",
+    "label": "Education",
+    "icon": "GraduationCap",
+    "description": "Learning from pre-K to lifelong.",
+    "children": [
+     {
+      "id": "education-k-12",
+      "label": "K-12",
+      "icon": "GraduationCap",
+      "description": "K-12 within education.",
+      "children": [
+       {
+        "id": "education-elementary",
+        "label": "Elementary",
+        "icon": "GraduationCap",
+        "description": "Elementary — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "education-middle",
+        "label": "Middle",
+        "icon": "GraduationCap",
+        "description": "Middle — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "education-high",
+        "label": "High",
+        "icon": "GraduationCap",
+        "description": "High — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "education-special-education",
+        "label": "Special education",
+        "icon": "GraduationCap",
+        "description": "Special education — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     },
+     {
+      "id": "education-higher-ed",
+      "label": "Higher ed",
+      "icon": "GraduationCap",
+      "description": "Higher ed within education.",
+      "children": [
+       {
+        "id": "education-georgia-gwinnett-college",
+        "label": "Georgia Gwinnett College",
+        "icon": "GraduationCap",
+        "description": "Georgia Gwinnett College — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "education-gwinnett-tech",
+        "label": "Gwinnett Tech",
+        "icon": "GraduationCap",
+        "description": "Gwinnett Tech — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "education-libraries",
+        "label": "Libraries",
+        "icon": "GraduationCap",
+        "description": "Libraries — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     },
+     {
+      "id": "education-access",
+      "label": "Access",
+      "icon": "GraduationCap",
+      "description": "Access within education.",
+      "children": [
+       {
+        "id": "education-transport-to-school",
+        "label": "Transport to school",
+        "icon": "GraduationCap",
+        "description": "Transport to school — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "education-meals",
+        "label": "Meals",
+        "icon": "GraduationCap",
+        "description": "Meals — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "education-language-access",
+        "label": "Language access",
+        "icon": "GraduationCap",
+        "description": "Language access — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "education-adult-literacy",
+        "label": "Adult literacy",
+        "icon": "GraduationCap",
+        "description": "Adult literacy — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     }
+    ],
+    "entities": [
+     "Gwinnett County Public Schools (GCPS)",
+     "Buford City Schools",
+     "Georgia Gwinnett College",
+     "Gwinnett County Public Library"
+    ]
+   },
+   "gwinnettEntities": [
+    "Gwinnett County Public Schools (GCPS)",
+    "Buford City Schools",
+    "Georgia Gwinnett College",
+    "Gwinnett County Public Library"
+   ],
+   "duluthNote": "Duluth students mostly GCPS; check zoning by address.",
+   "metrics": [
+    "Graduation rate",
+    "Per-pupil spending",
+    "Library visits"
+   ],
+   "risks": [
+    "Underfunding",
+    "Teacher turnover"
+   ],
+   "citizenActions": [
+    "Attend a school-board meeting",
+    "Get a library card",
+    "Mentor/tutor"
+   ],
+   "sources": [
+    {
+     "label": "Gwinnett County budget / departments (2024 Budget in Brief)",
+     "url": "https://www.gwinnettcounty.com/documents/d/gwinnett-county/gwinnett-county-2024-budget-in-brief-pdf-3"
+    },
+    {
+     "label": "Gwinnett services overview",
+     "url": "https://gwinnett.fyi/guides/moving-to-gwinnett-county-checklist/"
+    }
+   ]
+  },
+  {
+   "slug": "water",
+   "label": "Water",
+   "icon": "Droplets",
+   "blurb": "Clean water in, wastewater safely out.",
+   "tree": {
+    "id": "water",
+    "label": "Water",
+    "icon": "Droplets",
+    "description": "Clean water in, wastewater safely out.",
+    "children": [
+     {
+      "id": "water-drinking-water",
+      "label": "Drinking water",
+      "icon": "Droplets",
+      "description": "Drinking water within water.",
+      "children": [
+       {
+        "id": "water-source-(lake-lanier-chattahoochee)",
+        "label": "Source (Lake Lanier/Chattahoochee)",
+        "icon": "Droplets",
+        "description": "Source (Lake Lanier/Chattahoochee) — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "water-treatment",
+        "label": "Treatment",
+        "icon": "Droplets",
+        "description": "Treatment — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "water-distribution",
+        "label": "Distribution",
+        "icon": "Droplets",
+        "description": "Distribution — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     },
+     {
+      "id": "water-wastewater",
+      "label": "Wastewater",
+      "icon": "Droplets",
+      "description": "Wastewater within water.",
+      "children": [
+       {
+        "id": "water-sewer",
+        "label": "Sewer",
+        "icon": "Droplets",
+        "description": "Sewer — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "water-septic",
+        "label": "Septic",
+        "icon": "Droplets",
+        "description": "Septic — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "water-reclamation",
+        "label": "Reclamation",
+        "icon": "Droplets",
+        "description": "Reclamation — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     },
+     {
+      "id": "water-stormwater",
+      "label": "Stormwater",
+      "icon": "Droplets",
+      "description": "Stormwater within water.",
+      "children": [
+       {
+        "id": "water-drains",
+        "label": "Drains",
+        "icon": "Droplets",
+        "description": "Drains — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "water-flood-control",
+        "label": "Flood control",
+        "icon": "Droplets",
+        "description": "Flood control — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "water-erosion",
+        "label": "Erosion",
+        "icon": "Droplets",
+        "description": "Erosion — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     }
+    ],
+    "entities": [
+     "Gwinnett County Dept. of Water Resources",
+     "GNR Public Health (septic/environmental health)"
+    ]
+   },
+   "gwinnettEntities": [
+    "Gwinnett County Dept. of Water Resources",
+    "GNR Public Health (septic/environmental health)"
+   ],
+   "duluthNote": "Duluth water via Gwinnett DWR (678.376.6800 per county FAQ summary).",
+   "metrics": [
+    "Water-quality violations",
+    "Main breaks",
+    "Bill affordability"
+   ],
+   "risks": [
+    "Drought / lake levels",
+    "Aging pipes",
+    "Flooding"
+   ],
+   "citizenActions": [
+    "Report leaks",
+    "Know your shutoff/billing help",
+    "Attend DWR rate hearings"
+   ],
+   "sources": [
+    {
+     "label": "Gwinnett County budget / departments (2024 Budget in Brief)",
+     "url": "https://www.gwinnettcounty.com/documents/d/gwinnett-county/gwinnett-county-2024-budget-in-brief-pdf-3"
+    },
+    {
+     "label": "Gwinnett services overview",
+     "url": "https://gwinnett.fyi/guides/moving-to-gwinnett-county-checklist/"
+    }
+   ]
+  },
+  {
+   "slug": "transport",
+   "label": "Transport",
+   "icon": "Bus",
+   "blurb": "Moving people, not just cars.",
+   "tree": {
+    "id": "transport",
+    "label": "Transport",
+    "icon": "Bus",
+    "description": "Moving people, not just cars.",
+    "children": [
+     {
+      "id": "transport-transit",
+      "label": "Transit",
+      "icon": "Bus",
+      "description": "Transit within transport.",
+      "children": [
+       {
+        "id": "transport-ride-gwinnett-buses",
+        "label": "Ride Gwinnett buses",
+        "icon": "Bus",
+        "description": "Ride Gwinnett buses — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "transport-microtransit",
+        "label": "Microtransit",
+        "icon": "Bus",
+        "description": "Microtransit — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "transport-paratransit",
+        "label": "Paratransit",
+        "icon": "Bus",
+        "description": "Paratransit — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     },
+     {
+      "id": "transport-roads",
+      "label": "Roads",
+      "icon": "Bus",
+      "description": "Roads within transport.",
+      "children": [
+       {
+        "id": "transport-county-roads",
+        "label": "County roads",
+        "icon": "Bus",
+        "description": "County roads — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "transport-state-routes-(buford-hwy,-i-85)",
+        "label": "State routes (Buford Hwy, I-85)",
+        "icon": "Bus",
+        "description": "State routes (Buford Hwy, I-85) — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "transport-bridges",
+        "label": "Bridges",
+        "icon": "Bus",
+        "description": "Bridges — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     },
+     {
+      "id": "transport-active",
+      "label": "Active",
+      "icon": "Bus",
+      "description": "Active within transport.",
+      "children": [
+       {
+        "id": "transport-sidewalks",
+        "label": "Sidewalks",
+        "icon": "Bus",
+        "description": "Sidewalks — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "transport-bike-lanes",
+        "label": "Bike lanes",
+        "icon": "Bus",
+        "description": "Bike lanes — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "transport-trails",
+        "label": "Trails",
+        "icon": "Bus",
+        "description": "Trails — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     }
+    ],
+    "entities": [
+     "Ride Gwinnett",
+     "Gwinnett County Dept. of Transportation",
+     "GDOT"
+    ]
+   },
+   "gwinnettEntities": [
+    "Ride Gwinnett",
+    "Gwinnett County Dept. of Transportation",
+    "GDOT"
+   ],
+   "duluthNote": "Duluth: Ride Gwinnett routes + Buford Hwy corridor; car dependence is the access gap.",
+   "metrics": [
+    "Bus frequency/coverage",
+    "Crash injuries",
+    "Sidewalk miles"
+   ],
+   "risks": [
+    "No-car exclusion",
+    "Traffic deaths"
+   ],
+   "citizenActions": [
+    "Ride one route and report the experience",
+    "Comment on transit plans",
+    "Report sidewalk gaps"
+   ],
+   "sources": [
+    {
+     "label": "Gwinnett County budget / departments (2024 Budget in Brief)",
+     "url": "https://www.gwinnettcounty.com/documents/d/gwinnett-county/gwinnett-county-2024-budget-in-brief-pdf-3"
+    },
+    {
+     "label": "Gwinnett services overview",
+     "url": "https://gwinnett.fyi/guides/moving-to-gwinnett-county-checklist/"
+    }
+   ]
+  },
+  {
+   "slug": "housing",
+   "label": "Housing",
+   "icon": "Home",
+   "blurb": "A stable, affordable home for every household.",
+   "tree": {
+    "id": "housing",
+    "label": "Housing",
+    "icon": "Home",
+    "description": "A stable, affordable home for every household.",
+    "children": [
+     {
+      "id": "housing-supply",
+      "label": "Supply",
+      "icon": "Home",
+      "description": "Supply within housing.",
+      "children": [
+       {
+        "id": "housing-single-family",
+        "label": "Single-family",
+        "icon": "Home",
+        "description": "Single-family — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "housing-apartments",
+        "label": "Apartments",
+        "icon": "Home",
+        "description": "Apartments — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "housing-adus",
+        "label": "ADUs",
+        "icon": "Home",
+        "description": "ADUs — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "housing-public-subsidized",
+        "label": "Public/subsidized",
+        "icon": "Home",
+        "description": "Public/subsidized — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     },
+     {
+      "id": "housing-affordability",
+      "label": "Affordability",
+      "icon": "Home",
+      "description": "Affordability within housing.",
+      "children": [
+       {
+        "id": "housing-rent-burden",
+        "label": "Rent burden",
+        "icon": "Home",
+        "description": "Rent burden — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "housing-vouchers",
+        "label": "Vouchers",
+        "icon": "Home",
+        "description": "Vouchers — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "housing-homeless-services",
+        "label": "Homeless services",
+        "icon": "Home",
+        "description": "Homeless services — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     },
+     {
+      "id": "housing-quality",
+      "label": "Quality",
+      "icon": "Home",
+      "description": "Quality within housing.",
+      "children": [
+       {
+        "id": "housing-code-enforcement",
+        "label": "Code enforcement",
+        "icon": "Home",
+        "description": "Code enforcement — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "housing-repairs",
+        "label": "Repairs",
+        "icon": "Home",
+        "description": "Repairs — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "housing-eviction-prevention",
+        "label": "Eviction prevention",
+        "icon": "Home",
+        "description": "Eviction prevention — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     }
+    ],
+    "entities": [
+     "Gwinnett County Planning & Development",
+     "Housing authorities / nonprofits",
+     "Code enforcement"
+    ]
+   },
+   "gwinnettEntities": [
+    "Gwinnett County Planning & Development",
+    "Housing authorities / nonprofits",
+    "Code enforcement"
+   ],
+   "duluthNote": "Duluth median rent pressure mirrors county (~$1,810 median rent in POLIS sources).",
+   "metrics": [
+    "Rent burden >30%",
+    "Eviction filings",
+    "Homeless count"
+   ],
+   "risks": [
+    "Displacement",
+    "Evictions"
+   ],
+   "citizenActions": [
+    "Know tenant rights",
+    "Attend zoning hearings",
+    "Support eviction-diversion funds"
+   ],
+   "sources": [
+    {
+     "label": "Gwinnett County budget / departments (2024 Budget in Brief)",
+     "url": "https://www.gwinnettcounty.com/documents/d/gwinnett-county/gwinnett-county-2024-budget-in-brief-pdf-3"
+    },
+    {
+     "label": "Gwinnett services overview",
+     "url": "https://gwinnett.fyi/guides/moving-to-gwinnett-county-checklist/"
+    }
+   ]
+  },
+  {
+   "slug": "health",
+   "label": "Health",
+   "icon": "HeartPulse",
+   "blurb": "Care you can actually reach and afford.",
+   "tree": {
+    "id": "health",
+    "label": "Health",
+    "icon": "HeartPulse",
+    "description": "Care you can actually reach and afford.",
+    "children": [
+     {
+      "id": "health-care",
+      "label": "Care",
+      "icon": "HeartPulse",
+      "description": "Care within health.",
+      "children": [
+       {
+        "id": "health-hospitals",
+        "label": "Hospitals",
+        "icon": "HeartPulse",
+        "description": "Hospitals — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "health-clinics---fqhcs",
+        "label": "Clinics / FQHCs",
+        "icon": "HeartPulse",
+        "description": "Clinics / FQHCs — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "health-mental-health",
+        "label": "Mental health",
+        "icon": "HeartPulse",
+        "description": "Mental health — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "health-dental",
+        "label": "Dental",
+        "icon": "HeartPulse",
+        "description": "Dental — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     },
+     {
+      "id": "health-public-health",
+      "label": "Public health",
+      "icon": "HeartPulse",
+      "description": "Public health within health.",
+      "children": [
+       {
+        "id": "health-gnr-public-health",
+        "label": "GNR Public Health",
+        "icon": "HeartPulse",
+        "description": "GNR Public Health — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "health-vaccination",
+        "label": "Vaccination",
+        "icon": "HeartPulse",
+        "description": "Vaccination — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "health-disease-tracking",
+        "label": "Disease tracking",
+        "icon": "HeartPulse",
+        "description": "Disease tracking — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     },
+     {
+      "id": "health-access",
+      "label": "Access",
+      "icon": "HeartPulse",
+      "description": "Access within health.",
+      "children": [
+       {
+        "id": "health-insurance---medicaid",
+        "label": "Insurance / Medicaid",
+        "icon": "HeartPulse",
+        "description": "Insurance / Medicaid — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "health-transport-to-care",
+        "label": "Transport to care",
+        "icon": "HeartPulse",
+        "description": "Transport to care — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "health-language-access",
+        "label": "Language access",
+        "icon": "HeartPulse",
+        "description": "Language access — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     }
+    ],
+    "entities": [
+     "Northside Hospital Gwinnett / Duluth",
+     "GNR Public Health",
+     "Community clinics"
+    ]
+   },
+   "gwinnettEntities": [
+    "Northside Hospital Gwinnett / Duluth",
+    "GNR Public Health",
+    "Community clinics"
+   ],
+   "duluthNote": "Duluth: Northside Hospital Duluth (24-hr emergency care).",
+   "metrics": [
+    "Uninsured rate",
+    "ER wait",
+    "Clinic capacity"
+   ],
+   "risks": [
+    "Uninsurance",
+    "Provider shortages"
+   ],
+   "citizenActions": [
+    "Find sliding-scale care",
+    "Track Medicaid/Pathways deadlines",
+    "Get vaccinated"
+   ],
+   "sources": [
+    {
+     "label": "Gwinnett County budget / departments (2024 Budget in Brief)",
+     "url": "https://www.gwinnettcounty.com/documents/d/gwinnett-county/gwinnett-county-2024-budget-in-brief-pdf-3"
+    },
+    {
+     "label": "Gwinnett services overview",
+     "url": "https://gwinnett.fyi/guides/moving-to-gwinnett-county-checklist/"
+    }
+   ]
+  },
+  {
+   "slug": "public-safety",
+   "label": "Public safety",
+   "icon": "Shield",
+   "blurb": "Safety without harm: response, prevention, accountability.",
+   "tree": {
+    "id": "public-safety",
+    "label": "Public safety",
+    "icon": "Shield",
+    "description": "Safety without harm: response, prevention, accountability.",
+    "children": [
+     {
+      "id": "public-safety-response",
+      "label": "Response",
+      "icon": "Shield",
+      "description": "Response within public safety.",
+      "children": [
+       {
+        "id": "public-safety-police",
+        "label": "Police",
+        "icon": "Shield",
+        "description": "Police — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "public-safety-fire-&-ems",
+        "label": "Fire & EMS",
+        "icon": "Shield",
+        "description": "Fire & EMS — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "public-safety-911---e911",
+        "label": "911 / E911",
+        "icon": "Shield",
+        "description": "911 / E911 — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     },
+     {
+      "id": "public-safety-prevention",
+      "label": "Prevention",
+      "icon": "Shield",
+      "description": "Prevention within public safety.",
+      "children": [
+       {
+        "id": "public-safety-lighting",
+        "label": "Lighting",
+        "icon": "Shield",
+        "description": "Lighting — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "public-safety-safe-streets",
+        "label": "Safe streets",
+        "icon": "Shield",
+        "description": "Safe streets — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "public-safety-youth-programs",
+        "label": "Youth programs",
+        "icon": "Shield",
+        "description": "Youth programs — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     },
+     {
+      "id": "public-safety-accountability",
+      "label": "Accountability",
+      "icon": "Shield",
+      "description": "Accountability within public safety.",
+      "children": [
+       {
+        "id": "public-safety-complaint-process",
+        "label": "Complaint process",
+        "icon": "Shield",
+        "description": "Complaint process — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "public-safety-use-of-force-data",
+        "label": "Use-of-force data",
+        "icon": "Shield",
+        "description": "Use-of-force data — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "public-safety-civilian-review",
+        "label": "Civilian review",
+        "icon": "Shield",
+        "description": "Civilian review — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     }
+    ],
+    "entities": [
+     "Gwinnett County Police",
+     "Duluth Police Department",
+     "Gwinnett Fire & Emergency Services",
+     "Sheriff's Office"
+    ]
+   },
+   "gwinnettEntities": [
+    "Gwinnett County Police",
+    "Duluth Police Department",
+    "Gwinnett Fire & Emergency Services",
+    "Sheriff's Office"
+   ],
+   "duluthNote": "Duluth has its own police dept.; county police cover unincorporated + specialized services; fire/EMS county-wide.",
+   "metrics": [
+    "Response times",
+    "Use-of-force incidents",
+    "Fire/EMS call mix"
+   ],
+   "risks": [
+    "Over-policing",
+    "Slow EMS"
+   ],
+   "citizenActions": [
+    "Save non-emergency numbers",
+    "Know complaint routes",
+    "Request public data"
+   ],
+   "sources": [
+    {
+     "label": "Gwinnett County budget / departments (2024 Budget in Brief)",
+     "url": "https://www.gwinnettcounty.com/documents/d/gwinnett-county/gwinnett-county-2024-budget-in-brief-pdf-3"
+    },
+    {
+     "label": "Gwinnett services overview",
+     "url": "https://gwinnett.fyi/guides/moving-to-gwinnett-county-checklist/"
+    }
+   ]
+  },
+  {
+   "slug": "waste",
+   "label": "Waste & recycling",
+   "icon": "Recycle",
+   "blurb": "What we throw away, and where it goes.",
+   "tree": {
+    "id": "waste",
+    "label": "Waste & recycling",
+    "icon": "Recycle",
+    "description": "What we throw away, and where it goes.",
+    "children": [
+     {
+      "id": "waste-collection",
+      "label": "Collection",
+      "icon": "Recycle",
+      "description": "Collection within waste & recycling.",
+      "children": [
+       {
+        "id": "waste-trash-haulers",
+        "label": "Trash haulers",
+        "icon": "Recycle",
+        "description": "Trash haulers — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "waste-recycling",
+        "label": "Recycling",
+        "icon": "Recycle",
+        "description": "Recycling — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "waste-yard-waste",
+        "label": "Yard waste",
+        "icon": "Recycle",
+        "description": "Yard waste — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     },
+     {
+      "id": "waste-processing",
+      "label": "Processing",
+      "icon": "Recycle",
+      "description": "Processing within waste & recycling.",
+      "children": [
+       {
+        "id": "waste-transfer-stations",
+        "label": "Transfer stations",
+        "icon": "Recycle",
+        "description": "Transfer stations — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "waste-landfills",
+        "label": "Landfills",
+        "icon": "Recycle",
+        "description": "Landfills — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "waste-composting",
+        "label": "Composting",
+        "icon": "Recycle",
+        "description": "Composting — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     },
+     {
+      "id": "waste-hazards",
+      "label": "Hazards",
+      "icon": "Recycle",
+      "description": "Hazards within waste & recycling.",
+      "children": [
+       {
+        "id": "waste-illegal-dumping",
+        "label": "Illegal dumping",
+        "icon": "Recycle",
+        "description": "Illegal dumping — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "waste-household-hazardous-waste",
+        "label": "Household hazardous waste",
+        "icon": "Recycle",
+        "description": "Household hazardous waste — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     }
+    ],
+    "entities": [
+     "Gwinnett County Solid Waste (franchise haulers)",
+     "Republic Services (Duluth, per city FAQ)"
+    ]
+   },
+   "gwinnettEntities": [
+    "Gwinnett County Solid Waste (franchise haulers)",
+    "Republic Services (Duluth, per city FAQ)"
+   ],
+   "duluthNote": "Unincorporated Gwinnett: county-contracted haulers; Duluth: city arrangements.",
+   "metrics": [
+    "Recycling rate",
+    "Dumping reports"
+   ],
+   "risks": [
+    "Contamination",
+    "Dumping"
+   ],
+   "citizenActions": [
+    "Sort recycling correctly",
+    "Report dumping",
+    "Use HHW events"
+   ],
+   "sources": [
+    {
+     "label": "Gwinnett County budget / departments (2024 Budget in Brief)",
+     "url": "https://www.gwinnettcounty.com/documents/d/gwinnett-county/gwinnett-county-2024-budget-in-brief-pdf-3"
+    },
+    {
+     "label": "Gwinnett services overview",
+     "url": "https://gwinnett.fyi/guides/moving-to-gwinnett-county-checklist/"
+    }
+   ]
+  },
+  {
+   "slug": "communications",
+   "label": "Communications",
+   "icon": "RadioTower",
+   "blurb": "Internet, phone, and public information for all.",
+   "tree": {
+    "id": "communications",
+    "label": "Communications",
+    "icon": "RadioTower",
+    "description": "Internet, phone, and public information for all.",
+    "children": [
+     {
+      "id": "communications-broadband",
+      "label": "Broadband",
+      "icon": "RadioTower",
+      "description": "Broadband within communications.",
+      "children": [
+       {
+        "id": "communications-fiber",
+        "label": "Fiber",
+        "icon": "RadioTower",
+        "description": "Fiber — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "communications-cable",
+        "label": "Cable",
+        "icon": "RadioTower",
+        "description": "Cable — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "communications-fixed-wireless",
+        "label": "Fixed wireless",
+        "icon": "RadioTower",
+        "description": "Fixed wireless — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "communications-affordability-programs",
+        "label": "Affordability programs",
+        "icon": "RadioTower",
+        "description": "Affordability programs — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     },
+     {
+      "id": "communications-public-info",
+      "label": "Public info",
+      "icon": "RadioTower",
+      "description": "Public info within communications.",
+      "children": [
+       {
+        "id": "communications-county-alerts",
+        "label": "County alerts",
+        "icon": "RadioTower",
+        "description": "County alerts — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "communications-tvgwinnett",
+        "label": "TVGwinnett",
+        "icon": "RadioTower",
+        "description": "TVGwinnett — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "communications-open-data",
+        "label": "Open data",
+        "icon": "RadioTower",
+        "description": "Open data — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "communications-language-access",
+        "label": "Language access",
+        "icon": "RadioTower",
+        "description": "Language access — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     },
+     {
+      "id": "communications-media",
+      "label": "Media",
+      "icon": "RadioTower",
+      "description": "Media within communications.",
+      "children": [
+       {
+        "id": "communications-local-news",
+        "label": "Local news",
+        "icon": "RadioTower",
+        "description": "Local news — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "communications-library-internet",
+        "label": "Library internet",
+        "icon": "RadioTower",
+        "description": "Library internet — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "communications-digital-literacy",
+        "label": "Digital literacy",
+        "icon": "RadioTower",
+        "description": "Digital literacy — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     }
+    ],
+    "entities": [
+     "AT&T Fiber / Xfinity (by address)",
+     "Gwinnett County communications / TVGwinnett",
+     "Public library branches"
+    ]
+   },
+   "gwinnettEntities": [
+    "AT&T Fiber / Xfinity (by address)",
+    "Gwinnett County communications / TVGwinnett",
+    "Public library branches"
+   ],
+   "duluthNote": "Duluth broadband by address; library = free access point.",
+   "metrics": [
+    "Broadband adoption",
+    "Alert signups",
+    "Open-data sets"
+   ],
+   "risks": [
+    "Digital divide",
+    "Misinformation"
+   ],
+   "citizenActions": [
+    "Sign up for county alerts",
+    "Use library internet",
+    "Check low-cost broadband"
+   ],
+   "sources": [
+    {
+     "label": "Gwinnett County budget / departments (2024 Budget in Brief)",
+     "url": "https://www.gwinnettcounty.com/documents/d/gwinnett-county/gwinnett-county-2024-budget-in-brief-pdf-3"
+    },
+    {
+     "label": "Gwinnett services overview",
+     "url": "https://gwinnett.fyi/guides/moving-to-gwinnett-county-checklist/"
+    }
+   ]
+  },
+  {
+   "slug": "governance",
+   "label": "Governance",
+   "icon": "Landmark",
+   "blurb": "Who decides, how, and how you can be heard.",
+   "tree": {
+    "id": "governance",
+    "label": "Governance",
+    "icon": "Landmark",
+    "description": "Who decides, how, and how you can be heard.",
+    "children": [
+     {
+      "id": "governance-county",
+      "label": "County",
+      "icon": "Landmark",
+      "description": "County within governance.",
+      "children": [
+       {
+        "id": "governance-board-of-commissioners",
+        "label": "Board of Commissioners",
+        "icon": "Landmark",
+        "description": "Board of Commissioners — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "governance-county-departments",
+        "label": "County departments",
+        "icon": "Landmark",
+        "description": "County departments — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "governance-budget",
+        "label": "Budget",
+        "icon": "Landmark",
+        "description": "Budget — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     },
+     {
+      "id": "governance-cities",
+      "label": "Cities",
+      "icon": "Landmark",
+      "description": "Cities within governance.",
+      "children": [
+       {
+        "id": "governance-duluth-mayor-council",
+        "label": "Duluth mayor/council",
+        "icon": "Landmark",
+        "description": "Duluth mayor/council — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "governance-other-municipalities",
+        "label": "Other municipalities",
+        "icon": "Landmark",
+        "description": "Other municipalities — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     },
+     {
+      "id": "governance-participation",
+      "label": "Participation",
+      "icon": "Landmark",
+      "description": "Participation within governance.",
+      "children": [
+       {
+        "id": "governance-public-comment",
+        "label": "Public comment",
+        "icon": "Landmark",
+        "description": "Public comment — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "governance-boards-&-authorities",
+        "label": "Boards & authorities",
+        "icon": "Landmark",
+        "description": "Boards & authorities — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "governance-open-records",
+        "label": "Open records",
+        "icon": "Landmark",
+        "description": "Open records — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "governance-elections",
+        "label": "Elections",
+        "icon": "Landmark",
+        "description": "Elections — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     }
+    ],
+    "entities": [
+     "Gwinnett Board of Commissioners",
+     "City of Duluth",
+     "Gwinnett Elections"
+    ]
+   },
+   "gwinnettEntities": [
+    "Gwinnett Board of Commissioners",
+    "City of Duluth",
+    "Gwinnett Elections"
+   ],
+   "duluthNote": "Duluth residents answer to city + county + school board + state — map yours.",
+   "metrics": [
+    "Meeting attendance",
+    "Comment submissions",
+    "Records response time"
+   ],
+   "risks": [
+    "Closed-door drift",
+    "Low turnout"
+   ],
+   "citizenActions": [
+    "Comment on the budget",
+    "File an open-records request",
+    "Vote in every election"
+   ],
+   "sources": [
+    {
+     "label": "Gwinnett County budget / departments (2024 Budget in Brief)",
+     "url": "https://www.gwinnettcounty.com/documents/d/gwinnett-county/gwinnett-county-2024-budget-in-brief-pdf-3"
+    },
+    {
+     "label": "Gwinnett services overview",
+     "url": "https://gwinnett.fyi/guides/moving-to-gwinnett-county-checklist/"
+    }
+   ]
+  },
+  {
+   "slug": "justice",
+   "label": "Justice & courts",
+   "icon": "Scale",
+   "blurb": "Courts, defense, and repair.",
+   "tree": {
+    "id": "justice",
+    "label": "Justice & courts",
+    "icon": "Scale",
+    "description": "Courts, defense, and repair.",
+    "children": [
+     {
+      "id": "justice-courts",
+      "label": "Courts",
+      "icon": "Scale",
+      "description": "Courts within justice & courts.",
+      "children": [
+       {
+        "id": "justice-superior-state-court",
+        "label": "Superior/State court",
+        "icon": "Scale",
+        "description": "Superior/State court — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "justice-magistrate",
+        "label": "Magistrate",
+        "icon": "Scale",
+        "description": "Magistrate — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "justice-probate",
+        "label": "Probate",
+        "icon": "Scale",
+        "description": "Probate — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "justice-juvenile",
+        "label": "Juvenile",
+        "icon": "Scale",
+        "description": "Juvenile — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     },
+     {
+      "id": "justice-defense-and-aid",
+      "label": "Defense & aid",
+      "icon": "Scale",
+      "description": "Defense & aid within justice & courts.",
+      "children": [
+       {
+        "id": "justice-public-defender",
+        "label": "Public defender",
+        "icon": "Scale",
+        "description": "Public defender — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "justice-legal-aid",
+        "label": "Legal aid",
+        "icon": "Scale",
+        "description": "Legal aid — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "justice-expungement",
+        "label": "Expungement",
+        "icon": "Scale",
+        "description": "Expungement — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     },
+     {
+      "id": "justice-custody",
+      "label": "Custody",
+      "icon": "Scale",
+      "description": "Custody within justice & courts.",
+      "children": [
+       {
+        "id": "justice-sheriff---detention",
+        "label": "Sheriff / detention",
+        "icon": "Scale",
+        "description": "Sheriff / detention — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "justice-corrections",
+        "label": "Corrections",
+        "icon": "Scale",
+        "description": "Corrections — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "justice-reentry",
+        "label": "Reentry",
+        "icon": "Scale",
+        "description": "Reentry — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     }
+    ],
+    "entities": [
+     "Gwinnett Justice & Administration Center",
+     "Gwinnett Sheriff's Office",
+     "Legal aid organizations"
+    ]
+   },
+   "gwinnettEntities": [
+    "Gwinnett Justice & Administration Center",
+    "Gwinnett Sheriff's Office",
+    "Legal aid organizations"
+   ],
+   "duluthNote": "County seat Lawrenceville hosts courts; Duluth municipal court for city ordinances.",
+   "metrics": [
+    "Case backlog",
+    "Pretrial detention days",
+    "Expungements"
+   ],
+   "risks": [
+    "Cash-bail harm",
+    "Backlogs"
+   ],
+   "citizenActions": [
+    "Know court dates/rights",
+    "Support legal aid",
+    "Attend court-watch"
+   ],
+   "sources": [
+    {
+     "label": "Gwinnett County budget / departments (2024 Budget in Brief)",
+     "url": "https://www.gwinnettcounty.com/documents/d/gwinnett-county/gwinnett-county-2024-budget-in-brief-pdf-3"
+    },
+    {
+     "label": "Gwinnett services overview",
+     "url": "https://gwinnett.fyi/guides/moving-to-gwinnett-county-checklist/"
+    }
+   ]
+  },
+  {
+   "slug": "environment",
+   "label": "Environment",
+   "icon": "Leaf",
+   "blurb": "Air, trees, rivers, climate resilience.",
+   "tree": {
+    "id": "environment",
+    "label": "Environment",
+    "icon": "Leaf",
+    "description": "Air, trees, rivers, climate resilience.",
+    "children": [
+     {
+      "id": "environment-green-space",
+      "label": "Green space",
+      "icon": "Leaf",
+      "description": "Green space within environment.",
+      "children": [
+       {
+        "id": "environment-parks",
+        "label": "Parks",
+        "icon": "Leaf",
+        "description": "Parks — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "environment-trails-greenways",
+        "label": "Trails/greenways",
+        "icon": "Leaf",
+        "description": "Trails/greenways — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "environment-tree-canopy",
+        "label": "Tree canopy",
+        "icon": "Leaf",
+        "description": "Tree canopy — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     },
+     {
+      "id": "environment-pollution",
+      "label": "Pollution",
+      "icon": "Leaf",
+      "description": "Pollution within environment.",
+      "children": [
+       {
+        "id": "environment-air-quality",
+        "label": "Air quality",
+        "icon": "Leaf",
+        "description": "Air quality — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "environment-water-quality",
+        "label": "Water quality",
+        "icon": "Leaf",
+        "description": "Water quality — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "environment-brownfields",
+        "label": "Brownfields",
+        "icon": "Leaf",
+        "description": "Brownfields — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     },
+     {
+      "id": "environment-climate",
+      "label": "Climate",
+      "icon": "Leaf",
+      "description": "Climate within environment.",
+      "children": [
+       {
+        "id": "environment-heat-islands",
+        "label": "Heat islands",
+        "icon": "Leaf",
+        "description": "Heat islands — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "environment-flooding",
+        "label": "Flooding",
+        "icon": "Leaf",
+        "description": "Flooding — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "environment-resilience-plans",
+        "label": "Resilience plans",
+        "icon": "Leaf",
+        "description": "Resilience plans — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     }
+    ],
+    "entities": [
+     "Gwinnett Parks & Recreation",
+     "Chattahoochee Riverkeeper (regional)",
+     "County stormwater program"
+    ]
+   },
+   "gwinnettEntities": [
+    "Gwinnett Parks & Recreation",
+    "Chattahoochee Riverkeeper (regional)",
+    "County stormwater program"
+   ],
+   "duluthNote": "Duluth: Shorty Howell + McDaniel Farm parks; heat-island mapping needed.",
+   "metrics": [
+    "Canopy %",
+    "Park acres per 1k",
+    "Flood claims"
+   ],
+   "risks": [
+    "Extreme heat",
+    "Flooding"
+   ],
+   "citizenActions": [
+    "Plant/protect trees",
+    "Join a cleanup",
+    "Comment on resilience plans"
+   ],
+   "sources": [
+    {
+     "label": "Gwinnett County budget / departments (2024 Budget in Brief)",
+     "url": "https://www.gwinnettcounty.com/documents/d/gwinnett-county/gwinnett-county-2024-budget-in-brief-pdf-3"
+    },
+    {
+     "label": "Gwinnett services overview",
+     "url": "https://gwinnett.fyi/guides/moving-to-gwinnett-county-checklist/"
+    }
+   ]
+  },
+  {
+   "slug": "economy",
+   "label": "Economy & work",
+   "icon": "TrendingUp",
+   "blurb": "Jobs, wages, small business, and a fair tax base.",
+   "tree": {
+    "id": "economy",
+    "label": "Economy & work",
+    "icon": "TrendingUp",
+    "description": "Jobs, wages, small business, and a fair tax base.",
+    "children": [
+     {
+      "id": "economy-jobs",
+      "label": "Jobs",
+      "icon": "TrendingUp",
+      "description": "Jobs within economy & work.",
+      "children": [
+       {
+        "id": "economy-major-employers",
+        "label": "Major employers",
+        "icon": "TrendingUp",
+        "description": "Major employers — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "economy-small-business",
+        "label": "Small business",
+        "icon": "TrendingUp",
+        "description": "Small business — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "economy-workforce-training",
+        "label": "Workforce training",
+        "icon": "TrendingUp",
+        "description": "Workforce training — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     },
+     {
+      "id": "economy-money",
+      "label": "Money",
+      "icon": "TrendingUp",
+      "description": "Money within economy & work.",
+      "children": [
+       {
+        "id": "economy-county-budget",
+        "label": "County budget",
+        "icon": "TrendingUp",
+        "description": "County budget — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "economy-splost",
+        "label": "SPLOST",
+        "icon": "TrendingUp",
+        "description": "SPLOST — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "economy-taxes-&-fees",
+        "label": "Taxes & fees",
+        "icon": "TrendingUp",
+        "description": "Taxes & fees — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     },
+     {
+      "id": "economy-equity",
+      "label": "Equity",
+      "icon": "TrendingUp",
+      "description": "Equity within economy & work.",
+      "children": [
+       {
+        "id": "economy-wage-floor",
+        "label": "Wage floor",
+        "icon": "TrendingUp",
+        "description": "Wage floor — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "economy-language-access",
+        "label": "Language access",
+        "icon": "TrendingUp",
+        "description": "Language access — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       },
+       {
+        "id": "economy-anti-displacement",
+        "label": "Anti-displacement",
+        "icon": "TrendingUp",
+        "description": "Anti-displacement — map the responsible entity, budget line and public contact for your municipality.",
+        "children": [],
+        "entities": []
+       }
+      ],
+      "entities": []
+     }
+    ],
+    "entities": [
+     "GCPS (largest employer)",
+     "Northside Hospital Gwinnett",
+     "Gwinnett County Government",
+     "Partnership Gwinnett"
+    ]
+   },
+   "gwinnettEntities": [
+    "GCPS (largest employer)",
+    "Northside Hospital Gwinnett",
+    "Gwinnett County Government",
+    "Partnership Gwinnett"
+   ],
+   "duluthNote": "Duluth: retail/health/education jobs; remote-work access = broadband + library.",
+   "metrics": [
+    "Unemployment",
+    "Median wage",
+    "Small-business starts"
+   ],
+   "risks": [
+    "Low-wage trap",
+    "Tax burden shift"
+   ],
+   "citizenActions": [
+    "Track SPLOST projects",
+    "Support local business",
+    "Comment on budget priorities"
+   ],
+   "sources": [
+    {
+     "label": "Gwinnett County budget / departments (2024 Budget in Brief)",
+     "url": "https://www.gwinnettcounty.com/documents/d/gwinnett-county/gwinnett-county-2024-budget-in-brief-pdf-3"
+    },
+    {
+     "label": "Gwinnett services overview",
+     "url": "https://gwinnett.fyi/guides/moving-to-gwinnett-county-checklist/"
+    }
+   ]
+  }
+ ]
+}

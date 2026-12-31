@@ -1,0 +1,120 @@
+---
+// Screen (v0.9.0, Lane B): /meta/costs — transparent ops ledger.
+// Actual ~$0 today (free tier, labeled). Scenarios modeled from list
+// pricing checked 2026-12-30; assumptions printed next to the numbers.
+import { META_COST_ASSUMPTIONS, META_COST_LINES, META_COST_SCENARIOS, META_FUNDING, META_NAV, META_PRICING_AS_OF } from '../data/meta';
+import { accent, body, btn, card, chipGold, chipTeal, eyebrow, grid2, h1, h2, h3, hero, lead, mono, muted, small } from '../components/tokens';
+// Log-scale bar geometry for the SVG graph (totals span $46 → $4,721).
+const maxLog = Math.log10(Math.max(...META_COST_SCENARIOS.map((s) => s.total)));
+const bars = META_COST_SCENARIOS.map((s, i) => ({
+  ...s,
+  x: 70 + i * 130,
+  h: Math.max(8, (Math.log10(s.total) / maxLog) * 150),
+  perUser: s.total / s.users,
+  per1k: (s.total / s.users) * 1000,
+}));
+const money = (n: number) => `$${n.toLocaleString('en-US')}`;
+---
+<section class={hero}>
+  <p class={eyebrow}>Meta · costs ledger · pricing as of {META_PRICING_AS_OF}</p>
+  <h1 class={h1}>What the agora <em class={accent}>costs</em></h1>
+  <p class={lead}>
+    Current actual: <strong class={`${mono} text-polis-gold`}>~$0/month</strong> — Vercel free tier,
+    a <span class={mono}>vercel.app</span> subdomain, no live database, no email sending, no tile vendor.
+    That is a fact, not a business model. The honest production floor is
+    <strong class={mono}> $46/month</strong>; a million monthly users model to
+    <strong class={mono}> $4,721/month</strong> — under half a cent per user — with no ads, ever.
+  </p>
+  <nav aria-label="Meta sections" class="flex flex-wrap gap-1.5">
+    {META_NAV.map((n) => <a href={n.href} aria-current={n.href === '/meta/costs' ? 'page' : undefined} class={`${btn} bevel-btn ${n.href === '/meta/costs' ? 'border-polis-rose/60 text-polis-rose' : ''}`}>{n.label}</a>)}
+  </nav>
+</section>
+
+<section class={`${card} bevel-card mt-3`} aria-label="Scenario graph">
+  <p class={eyebrow}>Scenarios · recommended production (Vercel Pro + Supabase Pro)</p>
+  <h2 class={`${h2} mt-1`}>Total monthly infra, <em class={accent}>log scale</em></h2>
+  <svg viewBox="0 0 560 210" role="img" aria-label="Bar chart: monthly infra cost $46 at 1k users, $93 at 10k, $381 at 100k, $4,721 at 1M" class="mt-2 w-full">
+    <line x1="40" y1="175" x2="540" y2="175" stroke="var(--polis-border)" stroke-width="1" />
+    {bars.map((b) => (
+      <g>
+        <rect x={b.x} y={175 - b.h} width="72" height={b.h} rx="6" fill="var(--polis-plum)" opacity="0.85" />
+        <text x={b.x + 36} y={165 - b.h} text-anchor="middle" font-size="13" font-weight="700" fill="var(--polis-gold)" font-family="monospace">{money(b.total)}</text>
+        <text x={b.x + 36} y="193" text-anchor="middle" font-size="12" fill="var(--polis-muted)">{b.label}</text>
+      </g>
+    ))}
+  </svg>
+  <p class={`${small} ${muted}`}>Log scale because the interesting story is the unit cost collapsing, then the per-MAU auth tax bending it back up at 1M.</p>
+</section>
+
+<section class="mt-4 overflow-x-auto" aria-label="Scenario table">
+  <table class={`${small} w-full border-collapse`}>
+    <thead>
+      <tr class="text-left">
+        {['Scenario', 'Vercel', 'Supabase', 'Email', 'Maps+storage', 'Domain', 'Misc', 'Total/mo', 'Per user', 'Per 1k users'].map((h) => (
+          <th class="border-b border-polis-border px-2 py-1.5 font-semibold">{h}</th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {bars.map((b) => (
+        <tr>
+          <td class="border-b border-polis-border px-2 py-1.5 font-semibold">{b.label}</td>
+          <td class={`${mono} border-b border-polis-border px-2 py-1.5`}>{money(b.vercel)}</td>
+          <td class={`${mono} border-b border-polis-border px-2 py-1.5`}>{money(b.supabase)}</td>
+          <td class={`${mono} border-b border-polis-border px-2 py-1.5`}>{money(b.email)}</td>
+          <td class={`${mono} border-b border-polis-border px-2 py-1.5`}>{money(b.mapsStorage)}</td>
+          <td class={`${mono} border-b border-polis-border px-2 py-1.5`}>{money(b.domain)}</td>
+          <td class={`${mono} border-b border-polis-border px-2 py-1.5`}>{money(b.misc)}</td>
+          <td class={`${mono} border-b border-polis-border px-2 py-1.5 font-bold text-polis-gold`}>{money(b.total)}</td>
+          <td class={`${mono} border-b border-polis-border px-2 py-1.5`}>${b.perUser.toFixed(4)}</td>
+          <td class={`${mono} border-b border-polis-border px-2 py-1.5`}>${b.per1k.toFixed(2)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <div class="mt-3 flex flex-col gap-2">
+    {META_COST_SCENARIOS.map((s) => (
+      <p class={`${small} ${muted}`}><span class={chipTeal}>{s.label}</span> {s.note}</p>
+    ))}
+  </div>
+</section>
+
+<section class={`${card} bevel-card mt-4`} aria-label="Assumptions">
+  <p class={eyebrow}>Assumptions — argue with these, not the arithmetic</p>
+  <ul class={`${body} ${muted} mt-2 list-disc space-y-1.5 pl-5`}>
+    {META_COST_ASSUMPTIONS.map((a) => <li>{a}</li>)}
+  </ul>
+  <p class={`${small} ${muted} mt-2`}>
+    <span class={chipGold}>human costs excluded</span> Moderation, verification, legal review, and support
+    will cost 10–50× infra at scale. Any budget that only funds servers is a plan to burn out volunteers.
+  </p>
+</section>
+
+<section class="mt-5" aria-label="Line items and pricing sources">
+  <p class={eyebrow}>Line items · actual vs list · sources + dates</p>
+  <h2 class={`${h2} mt-1`}>Every dollar, <em class={accent}>sourced</em></h2>
+  <div class="mt-3 flex flex-col gap-3">
+    {META_COST_LINES.map((l) => (
+      <article class={`${card} bevel-card`}>
+        <h3 class={h3}>{l.item}</h3>
+        <p class={`${body} mt-1`}><span class={chipTeal}>actual</span> {l.current}</p>
+        <p class={`${body} ${muted} mt-1`}>{l.list}</p>
+        <p class={`${small} ${muted} mt-1`}>Source: {l.source}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<section class="mt-5" aria-label="Funding model">
+  <p class={eyebrow}>Funding · no ads</p>
+  <h2 class={`${h2} mt-1`}>Paid for without <em class={accent}>selling you</em></h2>
+  <div class={`${grid2} mt-3`}>
+    {META_FUNDING.map((f) => (
+      <article class={`${card} bevel-card`}>
+        <h3 class={h3}>{f.title}</h3>
+        <p class={`${body} ${muted} mt-1`}>{f.body}</p>
+      </article>
+    ))}
+  </div>
+  <p class={`${small} ${muted} mt-3`}>Long-form ledger with lean-vs-recommended columns: <span class={mono}>docs/META_COSTS.md</span> in the repo.</p>
+</section>

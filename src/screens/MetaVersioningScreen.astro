@@ -1,0 +1,41 @@
+---
+// Screen (v0.9.0, Lane B): /meta/versioning — history from git tags/log v0.3.0–v0.8.0, v0.9.0 in progress.
+import { META_CHANGELOG, META_NAV } from '../data/meta';
+import { accent, body, btn, card, chipTeal, eyebrow, h1, h2, hero, lead, mono, muted, small } from '../components/tokens';
+---
+<section class={hero}>
+  <p class={eyebrow}>Meta · versioning</p>
+  <h1 class={h1}>One commit per <em class={accent}>release</em></h1>
+  <p class={lead}>
+    Linear history, tags <span class={mono}>v0.3.0 … v0.8.0</span>, v0.9.0 in progress.
+    Version identity lives in two places that must agree: <span class={mono}>package.json</span> and
+    <span class={mono}> POLIS_VERSION</span> in <span class={mono}>src/main/prelude.ts</span>.
+    Lane B does not bump, tag, commit, or deploy — the coordinator does, once lanes merge.
+  </p>
+  <nav aria-label="Meta sections" class="flex flex-wrap gap-1.5">
+    {META_NAV.map((n) => <a href={n.href} aria-current={n.href === '/meta/versioning' ? 'page' : undefined} class={`${btn} bevel-btn ${n.href === '/meta/versioning' ? 'border-polis-rose/60 text-polis-rose' : ''}`}>{n.label}</a>)}
+  </nav>
+</section>
+<section class="mt-4" aria-label="Release history">
+  <div class="flex flex-col gap-3">
+    {META_CHANGELOG.map((c) => (
+      <article class={`${card} bevel-card`}>
+        <p class="flex flex-wrap items-baseline gap-x-2">
+          <span class={`${mono} text-[18px] font-bold text-polis-gold`}>v{c.version}</span>
+          <span class={chipTeal}>{c.status}</span>
+          <strong>{c.title}</strong>
+        </p>
+        <p class={`${body} ${muted} mt-1`}>{c.body}</p>
+      </article>
+    ))}
+  </div>
+  <article class={`${card} bevel-card mt-4`}>
+    <h2 class={h2}>Release <em class={accent}>discipline</em></h2>
+    <ul class={`${body} ${muted} mt-2 list-disc space-y-1.5 pl-5`}>
+      <li>Every v0.4.0 URL is preserved forever; routes are added, never silently renamed. Aliases redirect (e.g. <span class={mono}>/homelessness → /handup</span>).</li>
+      <li>PR gates: <span class={mono}>npm run check</span> (0 errors) + <span class={mono}>npm run build</span>; squash-merge; tag <span class={mono}>vMAJOR.MINOR.PATCH</span>; update SPEC + changelog per release.</li>
+      <li>Pre-1.0 means the grammar can still change — but data honesty rules cannot. 1.0 should mean: live identity, editorial process, and a second operator.</li>
+    </ul>
+    <p class={`${small} ${muted} mt-2`}>Known drift: README still headlines v0.5.0. Logged on <a class="font-semibold text-polis-rose underline-offset-4 hover:underline" href="/meta/issues">/meta/issues</a>.</p>
+  </article>
+</section>

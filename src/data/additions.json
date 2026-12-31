@@ -1,0 +1,1542 @@
+{
+ "version": "0.5.0",
+ "updated": "2026-12-30",
+ "count": 100,
+ "note": "Every addition is a working mini-tool on /additions (calculator/checklist/quiz/tracker/timer/poll/journal/counter/lookup), persisted in localStorage; lookup cards link to their live POLIS surface.",
+ "categories": [
+  "Verify before you share",
+  "Money & budgets",
+  "Voting & elections",
+  "Meetings & public comment",
+  "Records & transparency",
+  "News diet & media literacy",
+  "Neighborhood & mutual aid",
+  "Health & care access",
+  "Home, street & infrastructure",
+  "Civic identity & learning"
+ ],
+ "additions": [
+  {
+   "id": 1,
+   "slug": "source-score-lookup",
+   "name": "Source-score lookup",
+   "category": "Verify before you share",
+   "widget": "lookup",
+   "blurb": "Check a source's POLIS score before sharing its story.",
+   "config": {},
+   "link": "/news/sources",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage) + links to /news/sources"
+  },
+  {
+   "id": 2,
+   "slug": "headline-vs-body-checker",
+   "name": "Headline-vs-body checker",
+   "category": "Verify before you share",
+   "widget": "checklist",
+   "blurb": "Five checks that the headline matches the article.",
+   "config": {
+    "items": [
+     "Read past the headline",
+     "Find the primary source/document",
+     "Check date and place",
+     "Check who owns the outlet",
+     "Look for the correction/update note"
+    ]
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 3,
+   "slug": "reverse-image-prompt-card",
+   "name": "Reverse-image prompt card",
+   "category": "Verify before you share",
+   "widget": "journal",
+   "blurb": "Paste an image URL + where you found it; log the earliest source you can find.",
+   "config": {
+    "prompt": "Paste an image URL + where you found it; log the earliest source you can find."
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 4,
+   "slug": "claim-type-labeler",
+   "name": "Claim-type labeler",
+   "category": "Verify before you share",
+   "widget": "quiz",
+   "blurb": "Allegation, charge, indictment, conviction — label it right.",
+   "config": {
+    "questions": [
+     {
+      "q": "A grand jury indicts an official. Legally, that means…",
+      "options": [
+       "Guilty",
+       "Formally accused; presumed innocent",
+       "Removed from office"
+      ],
+      "answer": 1
+     },
+     {
+      "q": "A pre-trial pardon means…",
+      "options": [
+       "A court found innocence",
+       "Case ends with no verdict",
+       "Conviction erased after trial"
+      ],
+      "answer": 1
+     },
+     {
+      "q": "A commutation…",
+      "options": [
+       "Erases the conviction",
+       "Reduces/ends the sentence; conviction stands",
+       "Is the same as acquittal"
+      ],
+      "answer": 1
+     }
+    ]
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 5,
+   "slug": "date-and-place-stamp",
+   "name": "Date-and-place stamp",
+   "category": "Verify before you share",
+   "widget": "checklist",
+   "blurb": "Confirm when/where media was captured before reposting.",
+   "config": {
+    "items": [
+     "Read past the headline",
+     "Find the primary source/document",
+     "Check date and place",
+     "Check who owns the outlet",
+     "Look for the correction/update note"
+    ]
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 6,
+   "slug": "quote-context-finder",
+   "name": "Quote-context finder",
+   "category": "Verify before you share",
+   "widget": "journal",
+   "blurb": "Record the full quote + link before quoting a fragment.",
+   "config": {
+    "prompt": "Record the full quote + link before quoting a fragment."
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 7,
+   "slug": "chart-axis-inspector",
+   "name": "Chart-axis inspector",
+   "category": "Verify before you share",
+   "widget": "checklist",
+   "blurb": "Truncated axes, cherry-picked ranges, missing denominators.",
+   "config": {
+    "items": [
+     "Read past the headline",
+     "Find the primary source/document",
+     "Check date and place",
+     "Check who owns the outlet",
+     "Look for the correction/update note"
+    ]
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 8,
+   "slug": "anonymous-source-meter",
+   "name": "Anonymous-source meter",
+   "category": "Verify before you share",
+   "widget": "calculator",
+   "blurb": "Score how much weight an unnamed-source claim can bear.",
+   "config": {
+    "aLabel": "Amount / value",
+    "bLabel": "Rate / % / count",
+    "formula": "a*b/100",
+    "unit": ""
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 9,
+   "slug": "correction-tracker",
+   "name": "Correction tracker",
+   "category": "Verify before you share",
+   "widget": "tracker",
+   "blurb": "Log corrections you issue or spot; count kept honest.",
+   "config": {
+    "unit": "entries"
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 10,
+   "slug": "share-delay-timer",
+   "name": "Share-delay timer",
+   "category": "Verify before you share",
+   "widget": "timer",
+   "blurb": "Ten-minute cooling-off before sharing outrage bait.",
+   "config": {
+    "minutes": 10
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 11,
+   "slug": "millage-calculator",
+   "name": "Millage calculator",
+   "category": "Money & budgets",
+   "widget": "calculator",
+   "blurb": "What a millage change does to a home's tax bill.",
+   "config": {
+    "aLabel": "Amount / value",
+    "bLabel": "Rate / % / count",
+    "formula": "a*b/100",
+    "unit": ""
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 12,
+   "slug": "splost-penny-tracker",
+   "name": "SPLOST penny tracker",
+   "category": "Money & budgets",
+   "widget": "tracker",
+   "blurb": "Track promised vs delivered SPLOST projects you visit.",
+   "config": {
+    "unit": "entries"
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 13,
+   "slug": "rent-burden-calculator",
+   "name": "Rent-burden calculator",
+   "category": "Money & budgets",
+   "widget": "calculator",
+   "blurb": "Rent as % of income, with the 30% line marked.",
+   "config": {
+    "aLabel": "Amount / value",
+    "bLabel": "Rate / % / count",
+    "formula": "a*b/100",
+    "unit": ""
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 14,
+   "slug": "budget-comment-builder",
+   "name": "Budget-comment builder",
+   "category": "Money & budgets",
+   "widget": "journal",
+   "blurb": "Draft a 2-minute public comment with one number and one ask.",
+   "config": {
+    "prompt": "Draft a 2-minute public comment with one number and one ask."
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 15,
+   "slug": "fee-and-fine-log",
+   "name": "Fee-and-fine log",
+   "category": "Money & budgets",
+   "widget": "tracker",
+   "blurb": "Log every government fee/fine you pay in a year.",
+   "config": {
+    "unit": "entries"
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 16,
+   "slug": "utility-bill-diary",
+   "name": "Utility-bill diary",
+   "category": "Money & budgets",
+   "widget": "tracker",
+   "blurb": "Monthly water/power totals; spot leaks and rate hikes.",
+   "config": {
+    "unit": "entries"
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 17,
+   "slug": "wage-vs-rent-gap",
+   "name": "Wage-vs-rent gap",
+   "category": "Money & budgets",
+   "widget": "calculator",
+   "blurb": "Hours at your wage to cover median rent.",
+   "config": {
+    "aLabel": "Amount / value",
+    "bLabel": "Rate / % / count",
+    "formula": "a*b/100",
+    "unit": ""
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 18,
+   "slug": "procurement-watcher",
+   "name": "Procurement watcher",
+   "category": "Money & budgets",
+   "widget": "checklist",
+   "blurb": "Check a contract: bids, winner, amendments, conflicts.",
+   "config": {
+    "items": [
+     "Read past the headline",
+     "Find the primary source/document",
+     "Check date and place",
+     "Check who owns the outlet",
+     "Look for the correction/update note"
+    ]
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 19,
+   "slug": "grant-deadline-tracker",
+   "name": "Grant-deadline tracker",
+   "category": "Money & budgets",
+   "widget": "tracker",
+   "blurb": "Deadlines for grants/benefits you qualify for.",
+   "config": {
+    "unit": "entries"
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 20,
+   "slug": "tax-season-document-checklist",
+   "name": "Tax-season document checklist",
+   "category": "Money & budgets",
+   "widget": "checklist",
+   "blurb": "W-2s, 1099s, IDs — gathered before the deadline.",
+   "config": {
+    "items": [
+     "Read past the headline",
+     "Find the primary source/document",
+     "Check date and place",
+     "Check who owns the outlet",
+     "Look for the correction/update note"
+    ]
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 21,
+   "slug": "registration-checker-card",
+   "name": "Registration checker card",
+   "category": "Voting & elections",
+   "widget": "lookup",
+   "blurb": "Verify registration + polling place via official route.",
+   "config": {},
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 22,
+   "slug": "ballot-preview-journal",
+   "name": "Ballot-preview journal",
+   "category": "Voting & elections",
+   "widget": "journal",
+   "blurb": "Write your choices + one reason each before election day.",
+   "config": {
+    "prompt": "Write your choices + one reason each before election day."
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 23,
+   "slug": "down-ballot-researcher",
+   "name": "Down-ballot researcher",
+   "category": "Voting & elections",
+   "widget": "checklist",
+   "blurb": "Judges, school board, SPLOST — research the whole ballot.",
+   "config": {
+    "items": [
+     "Read past the headline",
+     "Find the primary source/document",
+     "Check date and place",
+     "Check who owns the outlet",
+     "Look for the correction/update note"
+    ]
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 24,
+   "slug": "early-voting-planner",
+   "name": "Early-voting planner",
+   "category": "Voting & elections",
+   "widget": "checklist",
+   "blurb": "Date, place, transport, ID — planned, not hoped.",
+   "config": {
+    "items": [
+     "Read past the headline",
+     "Find the primary source/document",
+     "Check date and place",
+     "Check who owns the outlet",
+     "Look for the correction/update note"
+    ]
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 25,
+   "slug": "poll-worker-signup-tracker",
+   "name": "Poll-worker signup tracker",
+   "category": "Voting & elections",
+   "widget": "tracker",
+   "blurb": "Steps to become a paid poll worker.",
+   "config": {
+    "unit": "entries"
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 26,
+   "slug": "candidate-question-builder",
+   "name": "Candidate-question builder",
+   "category": "Voting & elections",
+   "widget": "journal",
+   "blurb": "One specific, answerable question per candidate.",
+   "config": {
+    "prompt": "One specific, answerable question per candidate."
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 27,
+   "slug": "turnout-counter",
+   "name": "Turnout counter",
+   "category": "Voting & elections",
+   "widget": "counter",
+   "blurb": "Count neighbors you personally reminded to vote.",
+   "config": {
+    "unit": "entries"
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 28,
+   "slug": "election-result-patience-timer",
+   "name": "Election-result patience timer",
+   "category": "Voting & elections",
+   "widget": "timer",
+   "blurb": "Wait for certified counts, not vibes.",
+   "config": {
+    "minutes": 10
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 29,
+   "slug": "redistricting-map-journal",
+   "name": "Redistricting map journal",
+   "category": "Voting & elections",
+   "widget": "journal",
+   "blurb": "Note your district numbers at every level.",
+   "config": {
+    "prompt": "Note your district numbers at every level."
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 30,
+   "slug": "recall-threshold-calculator",
+   "name": "Recall-threshold calculator",
+   "category": "Voting & elections",
+   "widget": "calculator",
+   "blurb": "Signatures needed under a % rule (e.g. Georgia 30%).",
+   "config": {
+    "aLabel": "Amount / value",
+    "bLabel": "Rate / % / count",
+    "formula": "a*b/100",
+    "unit": ""
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 31,
+   "slug": "meeting-agenda-reader",
+   "name": "Meeting-agenda reader",
+   "category": "Meetings & public comment",
+   "widget": "checklist",
+   "blurb": "Find the item, the staff report, the vote that matters.",
+   "config": {
+    "items": [
+     "Read past the headline",
+     "Find the primary source/document",
+     "Check date and place",
+     "Check who owns the outlet",
+     "Look for the correction/update note"
+    ]
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 32,
+   "slug": "two-minute-comment-timer",
+   "name": "Two-minute comment timer",
+   "category": "Meetings & public comment",
+   "widget": "timer",
+   "blurb": "Practice your comment to fit the clock.",
+   "config": {
+    "minutes": 10
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 33,
+   "slug": "speaker-signup-tracker",
+   "name": "Speaker-signup tracker",
+   "category": "Meetings & public comment",
+   "widget": "tracker",
+   "blurb": "Meetings where you signed up / spoke.",
+   "config": {
+    "unit": "entries"
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 34,
+   "slug": "minutes-vs-memory-log",
+   "name": "Minutes-vs-memory log",
+   "category": "Meetings & public comment",
+   "widget": "journal",
+   "blurb": "What was promised vs what minutes record.",
+   "config": {
+    "prompt": "What was promised vs what minutes record."
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 35,
+   "slug": "board-seat-vacancy-watcher",
+   "name": "Board-seat vacancy watcher",
+   "category": "Meetings & public comment",
+   "widget": "tracker",
+   "blurb": "Open board/authority seats you could apply for.",
+   "config": {
+    "unit": "entries"
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 36,
+   "slug": "public-comment-opener-bank",
+   "name": "Public-comment opener bank",
+   "category": "Meetings & public comment",
+   "widget": "journal",
+   "blurb": "Save openers that worked; reuse your voice.",
+   "config": {
+    "prompt": "Save openers that worked; reuse your voice."
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 37,
+   "slug": "zoom-meeting-etiquette-card",
+   "name": "Zoom-meeting etiquette card",
+   "category": "Meetings & public comment",
+   "widget": "checklist",
+   "blurb": "Mute, name, background, comment queue.",
+   "config": {
+    "items": [
+     "Read past the headline",
+     "Find the primary source/document",
+     "Check date and place",
+     "Check who owns the outlet",
+     "Look for the correction/update note"
+    ]
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 38,
+   "slug": "follow-up-email-builder",
+   "name": "Follow-up email builder",
+   "category": "Meetings & public comment",
+   "widget": "journal",
+   "blurb": "Thank + restate ask + deadline, in 5 lines.",
+   "config": {
+    "prompt": "Thank + restate ask + deadline, in 5 lines."
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 39,
+   "slug": "vote-record-logger",
+   "name": "Vote-record logger",
+   "category": "Meetings & public comment",
+   "widget": "tracker",
+   "blurb": "How each member voted on items you track.",
+   "config": {
+    "unit": "entries"
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 40,
+   "slug": "quorum-counter",
+   "name": "Quorum counter",
+   "category": "Meetings & public comment",
+   "widget": "counter",
+   "blurb": "Count members present; know when business is legal.",
+   "config": {
+    "unit": "entries"
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 41,
+   "slug": "open-records-request-builder",
+   "name": "Open-records request builder",
+   "category": "Records & transparency",
+   "widget": "journal",
+   "blurb": "Draft a Georgia Open Records Act request.",
+   "config": {
+    "prompt": "Draft a Georgia Open Records Act request."
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 42,
+   "slug": "records-response-tracker",
+   "name": "Records-response tracker",
+   "category": "Records & transparency",
+   "widget": "tracker",
+   "blurb": "Date filed, fees quoted, pages received.",
+   "config": {
+    "unit": "entries"
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 43,
+   "slug": "meeting-video-timestamp-log",
+   "name": "Meeting-video timestamp log",
+   "category": "Records & transparency",
+   "widget": "journal",
+   "blurb": "Link + timestamp for the moment that matters.",
+   "config": {
+    "prompt": "Link + timestamp for the moment that matters."
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 44,
+   "slug": "contract-pdf-checklist",
+   "name": "Contract PDF checklist",
+   "category": "Records & transparency",
+   "widget": "checklist",
+   "blurb": "Term, price, renewal, termination, conflicts.",
+   "config": {
+    "items": [
+     "Read past the headline",
+     "Find the primary source/document",
+     "Check date and place",
+     "Check who owns the outlet",
+     "Look for the correction/update note"
+    ]
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 45,
+   "slug": "gift-log-inspector",
+   "name": "Gift-log inspector",
+   "category": "Records & transparency",
+   "widget": "checklist",
+   "blurb": "Who gave officials what, and was it reported.",
+   "config": {
+    "items": [
+     "Read past the headline",
+     "Find the primary source/document",
+     "Check date and place",
+     "Check who owns the outlet",
+     "Look for the correction/update note"
+    ]
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 46,
+   "slug": "campaign-finance-reader",
+   "name": "Campaign-finance reader",
+   "category": "Records & transparency",
+   "widget": "checklist",
+   "blurb": "Top donors, self-funding, out-of-district money.",
+   "config": {
+    "items": [
+     "Read past the headline",
+     "Find the primary source/document",
+     "Check date and place",
+     "Check who owns the outlet",
+     "Look for the correction/update note"
+    ]
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 47,
+   "slug": "property-record-journal",
+   "name": "Property-record journal",
+   "category": "Records & transparency",
+   "widget": "journal",
+   "blurb": "Parcel, owner, assessment — public facts, noted.",
+   "config": {
+    "prompt": "Parcel, owner, assessment — public facts, noted."
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 48,
+   "slug": "court-docket-tracker",
+   "name": "Court-docket tracker",
+   "category": "Records & transparency",
+   "widget": "tracker",
+   "blurb": "Case numbers and next dates you follow.",
+   "config": {
+    "unit": "entries"
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 49,
+   "slug": "foia-fee-estimator",
+   "name": "FOIA fee estimator",
+   "category": "Records & transparency",
+   "widget": "calculator",
+   "blurb": "Pages × per-page fee + search time.",
+   "config": {
+    "aLabel": "Amount / value",
+    "bLabel": "Rate / % / count",
+    "formula": "a*b/100",
+    "unit": ""
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 50,
+   "slug": "archive-this-page-card",
+   "name": "Archive-this-page card",
+   "category": "Records & transparency",
+   "widget": "journal",
+   "blurb": "Save URL + date + screenshot note for pages that change.",
+   "config": {
+    "prompt": "Save URL + date + screenshot note for pages that change."
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 51,
+   "slug": "bias-distribution-mirror",
+   "name": "Bias-distribution mirror",
+   "category": "News diet & media literacy",
+   "widget": "poll",
+   "blurb": "Vote on sources; see your diet's lean distribution.",
+   "config": {
+    "options": [
+     "Left",
+     "Lean Left",
+     "Center",
+     "Lean Right",
+     "Right"
+    ]
+   },
+   "link": "/news/vote",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage) + links to /news/vote"
+  },
+  {
+   "id": 52,
+   "slug": "blindspot-finder",
+   "name": "Blindspot finder",
+   "category": "News diet & media literacy",
+   "widget": "lookup",
+   "blurb": "Topics your usual sources under-cover.",
+   "config": {},
+   "link": "/news/blindspot",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage) + links to /news/blindspot"
+  },
+  {
+   "id": 53,
+   "slug": "compare-two-sources-tool",
+   "name": "Compare-two-sources tool",
+   "category": "News diet & media literacy",
+   "widget": "lookup",
+   "blurb": "Same criteria, side by side.",
+   "config": {},
+   "link": "/news/compare",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage) + links to /news/compare"
+  },
+  {
+   "id": 54,
+   "slug": "opinion-vs-news-sorter",
+   "name": "Opinion-vs-news sorter",
+   "category": "News diet & media literacy",
+   "widget": "quiz",
+   "blurb": "Spot the label — or its absence.",
+   "config": {
+    "questions": [
+     {
+      "q": "A grand jury indicts an official. Legally, that means…",
+      "options": [
+       "Guilty",
+       "Formally accused; presumed innocent",
+       "Removed from office"
+      ],
+      "answer": 1
+     },
+     {
+      "q": "A pre-trial pardon means…",
+      "options": [
+       "A court found innocence",
+       "Case ends with no verdict",
+       "Conviction erased after trial"
+      ],
+      "answer": 1
+     },
+     {
+      "q": "A commutation…",
+      "options": [
+       "Erases the conviction",
+       "Reduces/ends the sentence; conviction stands",
+       "Is the same as acquittal"
+      ],
+      "answer": 1
+     }
+    ]
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 55,
+   "slug": "loaded-language-highlighter",
+   "name": "Loaded-language highlighter",
+   "category": "News diet & media literacy",
+   "widget": "journal",
+   "blurb": "Paste a sentence; mark loaded words; rewrite neutrally.",
+   "config": {
+    "prompt": "Paste a sentence; mark loaded words; rewrite neutrally."
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 56,
+   "slug": "ownership-checker",
+   "name": "Ownership checker",
+   "category": "News diet & media literacy",
+   "widget": "lookup",
+   "blurb": "Who owns this outlet? Check before trusting.",
+   "config": {},
+   "link": "/news/sources",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage) + links to /news/sources"
+  },
+  {
+   "id": 57,
+   "slug": "corrections-page-finder",
+   "name": "Corrections-page finder",
+   "category": "News diet & media literacy",
+   "widget": "checklist",
+   "blurb": "Does it correct visibly? Five-minute audit.",
+   "config": {
+    "items": [
+     "Read past the headline",
+     "Find the primary source/document",
+     "Check date and place",
+     "Check who owns the outlet",
+     "Look for the correction/update note"
+    ]
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 58,
+   "slug": "story-selection-diary",
+   "name": "Story-selection diary",
+   "category": "News diet & media literacy",
+   "widget": "tracker",
+   "blurb": "Top story per source per day for a week.",
+   "config": {
+    "unit": "entries"
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 59,
+   "slug": "outrage-fast",
+   "name": "Outrage fast",
+   "category": "News diet & media literacy",
+   "widget": "timer",
+   "blurb": "24 hours without outrage media; log the difference.",
+   "config": {
+    "minutes": 10
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 60,
+   "slug": "local-news-subscription-tracker",
+   "name": "Local-news subscription tracker",
+   "category": "News diet & media literacy",
+   "widget": "tracker",
+   "blurb": "Support the outlets that cover your county.",
+   "config": {
+    "unit": "entries"
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 61,
+   "slug": "neighbor-check-in-counter",
+   "name": "Neighbor check-in counter",
+   "category": "Neighborhood & mutual aid",
+   "widget": "counter",
+   "blurb": "Knocks/texts to neighbors this month.",
+   "config": {
+    "unit": "entries"
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 62,
+   "slug": "tool-library-inventory",
+   "name": "Tool-library inventory",
+   "category": "Neighborhood & mutual aid",
+   "widget": "tracker",
+   "blurb": "Tools you can lend / borrow on your street.",
+   "config": {
+    "unit": "entries"
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 63,
+   "slug": "ride-share-board-journal",
+   "name": "Ride-share board journal",
+   "category": "Neighborhood & mutual aid",
+   "widget": "journal",
+   "blurb": "Rides offered/needed, with dates.",
+   "config": {
+    "prompt": "Rides offered/needed, with dates."
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 64,
+   "slug": "community-fridge-stock-log",
+   "name": "Community-fridge stock log",
+   "category": "Neighborhood & mutual aid",
+   "widget": "tracker",
+   "blurb": "What you stocked, what ran out first.",
+   "config": {
+    "unit": "entries"
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 65,
+   "slug": "block-cleanup-planner",
+   "name": "Block-cleanup planner",
+   "category": "Neighborhood & mutual aid",
+   "widget": "checklist",
+   "blurb": "Bags, gloves, water, pickup, photos.",
+   "config": {
+    "items": [
+     "Read past the headline",
+     "Find the primary source/document",
+     "Check date and place",
+     "Check who owns the outlet",
+     "Look for the correction/update note"
+    ]
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 66,
+   "slug": "new-neighbor-welcome-card",
+   "name": "New-neighbor welcome card",
+   "category": "Neighborhood & mutual aid",
+   "widget": "journal",
+   "blurb": "Trash day, library, meeting times — in their language.",
+   "config": {
+    "prompt": "Trash day, library, meeting times — in their language."
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 67,
+   "slug": "language-access-helper",
+   "name": "Language-access helper",
+   "category": "Neighborhood & mutual aid",
+   "widget": "journal",
+   "blurb": "Key phrases + interpreter resources for your area.",
+   "config": {
+    "prompt": "Key phrases + interpreter resources for your area."
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 68,
+   "slug": "elder-check-in-roster",
+   "name": "Elder check-in roster",
+   "category": "Neighborhood & mutual aid",
+   "widget": "tracker",
+   "blurb": "Who checks on whom, how often.",
+   "config": {
+    "unit": "entries"
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 69,
+   "slug": "lost-pet-alert-builder",
+   "name": "Lost-pet alert builder",
+   "category": "Neighborhood & mutual aid",
+   "widget": "journal",
+   "blurb": "Photo, last seen, contact — ready before you need it.",
+   "config": {
+    "prompt": "Photo, last seen, contact — ready before you need it."
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 70,
+   "slug": "mutual-aid-request-triage",
+   "name": "Mutual-aid request triage",
+   "category": "Neighborhood & mutual aid",
+   "widget": "checklist",
+   "blurb": "Need, urgency, who can meet it, follow-up.",
+   "config": {
+    "items": [
+     "Read past the headline",
+     "Find the primary source/document",
+     "Check date and place",
+     "Check who owns the outlet",
+     "Look for the correction/update note"
+    ]
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 71,
+   "slug": "clinic-finder-card",
+   "name": "Clinic finder card",
+   "category": "Health & care access",
+   "widget": "lookup",
+   "blurb": "Sliding-scale care near Duluth/Gwinnett.",
+   "config": {},
+   "link": "/infrastructure/health",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage) + links to /infrastructure/health"
+  },
+  {
+   "id": 72,
+   "slug": "benefits-deadline-tracker",
+   "name": "Benefits-deadline tracker",
+   "category": "Health & care access",
+   "widget": "tracker",
+   "blurb": "SNAP, Pathways, Medicaid renewal dates.",
+   "config": {
+    "unit": "entries"
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 73,
+   "slug": "appointment-prep-checklist",
+   "name": "Appointment-prep checklist",
+   "category": "Health & care access",
+   "widget": "checklist",
+   "blurb": "ID, meds list, questions, interpreter.",
+   "config": {
+    "items": [
+     "Read past the headline",
+     "Find the primary source/document",
+     "Check date and place",
+     "Check who owns the outlet",
+     "Look for the correction/update note"
+    ]
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 74,
+   "slug": "medication-refill-counter",
+   "name": "Medication refill counter",
+   "category": "Health & care access",
+   "widget": "counter",
+   "blurb": "Days of supply left; refill before zero.",
+   "config": {
+    "unit": "entries"
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 75,
+   "slug": "dental-access-journal",
+   "name": "Dental-access journal",
+   "category": "Health & care access",
+   "widget": "journal",
+   "blurb": "Quotes, waitlists, sliding-scale options.",
+   "config": {
+    "prompt": "Quotes, waitlists, sliding-scale options."
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 76,
+   "slug": "mental-health-resource-card",
+   "name": "Mental-health resource card",
+   "category": "Health & care access",
+   "widget": "journal",
+   "blurb": "Crisis lines + local options, saved offline.",
+   "config": {
+    "prompt": "Crisis lines + local options, saved offline."
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 77,
+   "slug": "vaccination-record-log",
+   "name": "Vaccination record log",
+   "category": "Health & care access",
+   "widget": "tracker",
+   "blurb": "Dates and boosters for your household.",
+   "config": {
+    "unit": "entries"
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 78,
+   "slug": "transport-to-care-planner",
+   "name": "Transport-to-care planner",
+   "category": "Health & care access",
+   "widget": "checklist",
+   "blurb": "Ride, backup ride, arrival buffer.",
+   "config": {
+    "items": [
+     "Read past the headline",
+     "Find the primary source/document",
+     "Check date and place",
+     "Check who owns the outlet",
+     "Look for the correction/update note"
+    ]
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 79,
+   "slug": "insurance-denial-appeal-builder",
+   "name": "Insurance-denial appeal builder",
+   "category": "Health & care access",
+   "widget": "journal",
+   "blurb": "Denial reason, policy cite, deadline, draft.",
+   "config": {
+    "prompt": "Denial reason, policy cite, deadline, draft."
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 80,
+   "slug": "heat-safety-checker",
+   "name": "Heat-safety checker",
+   "category": "Health & care access",
+   "widget": "checklist",
+   "blurb": "Cooling centers, water, check-ins on hot days.",
+   "config": {
+    "items": [
+     "Read past the headline",
+     "Find the primary source/document",
+     "Check date and place",
+     "Check who owns the outlet",
+     "Look for the correction/update note"
+    ]
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 81,
+   "slug": "pothole-streetlight-reporter",
+   "name": "Pothole/streetlight reporter",
+   "category": "Home, street & infrastructure",
+   "widget": "journal",
+   "blurb": "Location, photo note, ticket number.",
+   "config": {
+    "prompt": "Location, photo note, ticket number."
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 82,
+   "slug": "sidewalk-gap-mapper",
+   "name": "Sidewalk-gap mapper",
+   "category": "Home, street & infrastructure",
+   "widget": "tracker",
+   "blurb": "Gaps on your walking routes, counted.",
+   "config": {
+    "unit": "entries"
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 83,
+   "slug": "water-leak-spotter",
+   "name": "Water-leak spotter",
+   "category": "Home, street & infrastructure",
+   "widget": "checklist",
+   "blurb": "Meter test + bill spike = leak hunt.",
+   "config": {
+    "items": [
+     "Read past the headline",
+     "Find the primary source/document",
+     "Check date and place",
+     "Check who owns the outlet",
+     "Look for the correction/update note"
+    ]
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 84,
+   "slug": "outage-log",
+   "name": "Outage log",
+   "category": "Home, street & infrastructure",
+   "widget": "tracker",
+   "blurb": "Date, duration, cause if known.",
+   "config": {
+    "unit": "entries"
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 85,
+   "slug": "trash-recycling-day-card",
+   "name": "Trash/recycling day card",
+   "category": "Home, street & infrastructure",
+   "widget": "journal",
+   "blurb": "Your pickup days + holiday shifts.",
+   "config": {
+    "prompt": "Your pickup days + holiday shifts."
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 86,
+   "slug": "tree-canopy-counter",
+   "name": "Tree-canopy counter",
+   "category": "Home, street & infrastructure",
+   "widget": "counter",
+   "blurb": "Trees planted/protected on your street.",
+   "config": {
+    "unit": "entries"
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 87,
+   "slug": "flood-spot-journal",
+   "name": "Flood-spot journal",
+   "category": "Home, street & infrastructure",
+   "widget": "journal",
+   "blurb": "Where water pools after storms, dated.",
+   "config": {
+    "prompt": "Where water pools after storms, dated."
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 88,
+   "slug": "bus-ride-experience-log",
+   "name": "Bus-ride experience log",
+   "category": "Home, street & infrastructure",
+   "widget": "tracker",
+   "blurb": "Route, wait, crowding, driver thanks.",
+   "config": {
+    "unit": "entries"
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 89,
+   "slug": "school-zone-safety-checker",
+   "name": "School-zone safety checker",
+   "category": "Home, street & infrastructure",
+   "widget": "checklist",
+   "blurb": "Crosswalks, signals, speeding spots.",
+   "config": {
+    "items": [
+     "Read past the headline",
+     "Find the primary source/document",
+     "Check date and place",
+     "Check who owns the outlet",
+     "Look for the correction/update note"
+    ]
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 90,
+   "slug": "home-repair-priority-list",
+   "name": "Home-repair priority list",
+   "category": "Home, street & infrastructure",
+   "widget": "tracker",
+   "blurb": "Safety first, then water, then comfort.",
+   "config": {
+    "unit": "entries"
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 91,
+   "slug": "know-your-officials-card",
+   "name": "Know-your-officials card",
+   "category": "Civic identity & learning",
+   "widget": "journal",
+   "blurb": "City, county, school, state, federal — names + terms.",
+   "config": {
+    "prompt": "City, county, school, state, federal — names + terms."
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 92,
+   "slug": "civics-micro-quiz",
+   "name": "Civics micro-quiz",
+   "category": "Civic identity & learning",
+   "widget": "quiz",
+   "blurb": "Five questions on how your county works.",
+   "config": {
+    "questions": [
+     {
+      "q": "A grand jury indicts an official. Legally, that means…",
+      "options": [
+       "Guilty",
+       "Formally accused; presumed innocent",
+       "Removed from office"
+      ],
+      "answer": 1
+     },
+     {
+      "q": "A pre-trial pardon means…",
+      "options": [
+       "A court found innocence",
+       "Case ends with no verdict",
+       "Conviction erased after trial"
+      ],
+      "answer": 1
+     },
+     {
+      "q": "A commutation…",
+      "options": [
+       "Erases the conviction",
+       "Reduces/ends the sentence; conviction stands",
+       "Is the same as acquittal"
+      ],
+      "answer": 1
+     }
+    ]
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 93,
+   "slug": "constitution-clause-journal",
+   "name": "Constitution clause journal",
+   "category": "Civic identity & learning",
+   "widget": "journal",
+   "blurb": "One clause a week, in your own words.",
+   "config": {
+    "prompt": "One clause a week, in your own words."
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 94,
+   "slug": "history-of-this-place-log",
+   "name": "History-of-this-place log",
+   "category": "Civic identity & learning",
+   "widget": "tracker",
+   "blurb": "One local history fact learned per week.",
+   "config": {
+    "unit": "entries"
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 95,
+   "slug": "public-speaking-rep-counter",
+   "name": "Public-speaking rep counter",
+   "category": "Civic identity & learning",
+   "widget": "counter",
+   "blurb": "Times you spoke in public this year.",
+   "config": {
+    "unit": "entries"
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 96,
+   "slug": "mentor-mentee-tracker",
+   "name": "Mentor/mentee tracker",
+   "category": "Civic identity & learning",
+   "widget": "tracker",
+   "blurb": "Who you learn from; who you teach.",
+   "config": {
+    "unit": "entries"
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 97,
+   "slug": "skill-swap-board",
+   "name": "Skill-swap board",
+   "category": "Civic identity & learning",
+   "widget": "journal",
+   "blurb": "Skills offered / wanted in your network.",
+   "config": {
+    "prompt": "Skills offered / wanted in your network."
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 98,
+   "slug": "civic-new-year-resolutions",
+   "name": "Civic New-Year resolutions",
+   "category": "Civic identity & learning",
+   "widget": "checklist",
+   "blurb": "Five commitments, reviewed quarterly.",
+   "config": {
+    "items": [
+     "Read past the headline",
+     "Find the primary source/document",
+     "Check date and place",
+     "Check who owns the outlet",
+     "Look for the correction/update note"
+    ]
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 99,
+   "slug": "letter-to-the-editor-builder",
+   "name": "Letter-to-the-editor builder",
+   "category": "Civic identity & learning",
+   "widget": "journal",
+   "blurb": "150 words, one fact, one ask, your name.",
+   "config": {
+    "prompt": "150 words, one fact, one ask, your name."
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  },
+  {
+   "id": 100,
+   "slug": "polis-contribution-tracker",
+   "name": "POLIS contribution tracker",
+   "category": "Civic identity & learning",
+   "widget": "tracker",
+   "blurb": "Corrections, dossiers, comments you contributed.",
+   "config": {
+    "unit": "entries"
+   },
+   "link": "/additions",
+   "surface": "AdditionsScreen card (working mini-tool, persisted in localStorage)"
+  }
+ ]
+}

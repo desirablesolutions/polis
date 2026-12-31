@@ -1,0 +1,497 @@
+---
+// Screen (v0.8.0 Hand-Up): Phaneron — community perception board.
+// Route (/handup/phaneron), title, Layout owned by src/routes/registry.ts +
+// src/pages/[...path].astro — no <Layout> here. Seed: PHANERON_SEED from
+// src/data/handup.ts (another lane), normalized tolerantly with a labeled
+// fallback. Everything personal stays on this device (localStorage
+// 'polis-handup-phaneron'); the board shows aggregates and consented offers.
+import { PHANERON_SEED, PHANERON_K_ANONYMITY } from '../data/handup';
+import { accent, btn, btnPrimary, card, chipGold, chipRose, chipTeal, eyebrow, h1, h2, h3, hero, lead, muted, small } from '../components/tokens';
+
+type Need = { area: string; need: string; count: number; trend: string; sector?: string };
+type Offer = { id: string; type: string; alias: string; area: string; detail: string; when: string; sector?: string; claim?: string };
+type Win = { text: string; area: string; when: string };
+type Employer = { name: string; sector: string; pledge: string; status: string };
+
+const arr = (v: any, ...keys: string[]): any[] => {
+  if (Array.isArray(v)) return v;
+  for (const k of keys) if (Array.isArray(v?.[k])) return v[k];
+  return [];
+};
+const str = (...vs: any[]) => { for (const v of vs) if (typeof v === 'string' && v.trim()) return v.trim(); return ''; };
+
+const OFFER_TYPES = ['Skills', 'Rides', 'Storage', 'Laundry', 'Mailing address', 'Job referral'] as const;
+// Which offer types answer which coarse need categories (two-sided matching).
+const NEED_TO_OFFERS: Record<string, string[]> = {
+  'Transport': ['Rides'], 'Documents & ID': ['Mailing address', 'Skills'],
+  'Work': ['Job referral', 'Skills'], 'Storage & belongings': ['Storage'],
+  'Hygiene & laundry': ['Laundry'], 'Mail & address': ['Mailing address'],
+  'Skills & repairs': ['Skills'],
+};
+// Sector ids from src/data/handup.ts -> human label + answering offer types.
+const SECTOR_LABEL: Record<string, string> = {
+  'shelter-tonight': 'Shelter tonight', 'housing-placement': 'Housing placement',
+  'family': 'Family support', 'transport': 'Transport', 'documents': 'Documents & ID',
+  'work': 'Work', 'food': 'Food', 'health': 'Health', 'safety': 'Safety', 'legal': 'Legal help',
+};
+const SECTOR_TO_OFFERS: Record<string, string[]> = {
+  'transport': ['Rides'], 'documents': ['Mailing address', 'Storage', 'Skills'],
+  'work': ['Job referral', 'Skills'], 'housing-placement': ['Storage', 'Skills'],
+  'shelter-tonight': ['Rides', 'Storage'], 'family': ['Laundry', 'Rides'],
+  'food': ['Skills'], 'health': ['Rides'], 'safety': ['Storage'], 'legal': ['Skills'],
+};
+const sectorLabel = (id: string) => SECTOR_LABEL[id] ?? id.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+
+const FALLBACK_NEEDS: Need[] = [
+  { area: 'Duluth corridor', need: 'Transport', count: 42, trend: 'rising' },
+  { area: 'Duluth corridor', need: 'Documents & ID', count: 31, trend: 'steady' },
+  { area: 'Norcross', need: 'Work', count: 38, trend: 'rising' },
+  { area: 'Norcross', need: 'Hygiene & laundry', count: 24, trend: 'steady' },
+  { area: 'Lawrenceville', need: 'Storage & belongings', count: 19, trend: 'rising' },
+  { area: 'Lawrenceville', need: 'Mail & address', count: 16, trend: 'steady' },
+  { area: 'Buford Hwy', need: 'Transport', count: 27, trend: 'steady' },
+  { area: 'Buford Hwy', need: 'Skills & repairs', count: 12, trend: 'falling' },
+  { area: 'Snellville', need: 'Documents & ID', count: 3, trend: 'steady' },
+];
+const FALLBACK_OFFERS: Offer[] = [
+  { id: 'seed-1', type: 'Rides', alias: 'Lantern-7', area: 'Duluth corridor', detail: 'Weekday rides to clinic, SSA, and shelter intake within ~10 miles. Gas covered by me.', when: 'Mon–Fri mornings' },
+  { id: 'seed-2', type: 'Laundry', alias: 'QuietHarbor', area: 'Norcross', detail: 'Two machines’ worth every Sunday, detergent included. Stay for coffee or drop and go.', when: 'Sundays' },
+  { id: 'seed-3', type: 'Storage', alias: 'MapBearer', area: 'Lawrenceville', detail: 'One locked bin (documents, photos, keepsakes) in a dry garage. You hold the only key copy.', when: 'By arrangement' },
+  { id: 'seed-4', type: 'Mailing address', alias: 'SecondShift', area: 'Buford Hwy', detail: 'Use my PO box for ID, benefits, and job mail. I hand it over unopened, same week.', when: 'Ongoing' },
+  { id: 'seed-5', type: 'Job referral', alias: 'SocksAndGrace', area: 'Norcross', detail: 'Warehouse and kitchen leads that hire fair-chance; I will walk your name in personally.', when: 'Ongoing' },
+  { id: 'seed-6', type: 'Skills', alias: 'Lantern-7', area: 'Duluth corridor', detail: 'Resume help, benefits applications, phone setup, bike repair. Patient, no jargon.', when: 'Evenings' },
+];
+const FALLBACK_WINS: Win[] = [
+  { text: 'A neighbor got her state ID after 6 years without one — birth certificate, SS card, ID, in that order, with a document buddy at each step.', area: 'Duluth corridor', when: 'This month' },
+  { text: 'Sunday laundry host now covers 9 neighbors a week; two used the mailing-address offer to land job interviews.', area: 'Norcross', when: 'This month' },
+  { text: 'A storage bin kept a family’s photos and papers safe through a sweep. Everything came back, unopened.', area: 'Lawrenceville', when: 'Last month' },
+  { text: 'First second-chance hire through the board: kitchen prep, full-time, bus pass included by the employer.', area: 'Buford Hwy', when: 'Last month' },
+];
+const FALLBACK_EMPLOYERS: Employer[] = [
+  { name: 'Employer board — opening soon', sector: 'Kitchens, warehouses, trades, care work', pledge: 'Fair-chance pledge: no blanket record bans, interview before background questions, a named human contact.', status: 'Scaffold — listings verified before they post' },
+];
+
+function normalizeSeed(raw: any) {
+  const needs: Need[] = arr(raw, 'needs', 'heat', 'signals').map((n: any) => ({
+    area: str(n?.area, n?.locale, n?.place, 'Gwinnett'),
+    need: str(n?.need, n?.category, n?.label) || (n?.sectorId ? sectorLabel(String(n.sectorId)) : 'Support'),
+    sector: str(n?.sectorId, n?.sector),
+    count: Number(n?.count ?? n?.n ?? n?.signals) || 0,
+    trend: str(n?.trend, n?.window, 'steady'),
+  })).filter((n) => n.count > 0);
+  const offers: Offer[] = arr(raw, 'offers').map((o: any, i: number) => ({
+    id: str(o?.id) || `seed-${i}`,
+    type: str(o?.type, o?.category) || (o?.sectorId ? sectorLabel(String(o.sectorId)) : 'Skills'),
+    sector: str(o?.sectorId, o?.sector),
+    alias: str(o?.alias, o?.handle, 'Community offer'),
+    area: str(o?.area, o?.locale, 'Gwinnett'),
+    detail: str(o?.detail, o?.offer, o?.description, o?.body),
+    when: str(o?.when, o?.availability, o?.expires, 'By arrangement'),
+    claim: str(o?.claimRoute, o?.claim),
+  })).filter((o) => o.detail);
+  const wins: Win[] = arr(raw, 'wins', 'stories').map((w: any) => ({
+    text: str(w?.text, w?.body, w?.summary), area: str(w?.area, 'Gwinnett'), when: str(w?.when, w?.date, 'Recently'),
+  })).filter((w) => w.text);
+  const employers: Employer[] = arr(raw, 'employers').map((e: any) => ({
+    name: str(e?.name, e?.employer), sector: str(e?.sector, e?.industry),
+    pledge: str(e?.pledge, e?.detail, e?.description), status: str(e?.status, 'Verification pending'),
+  })).filter((e) => e.name);
+  return {
+    note: str(raw?.note),
+    needs: needs.length ? needs : FALLBACK_NEEDS,
+    offers: offers.length ? offers : FALLBACK_OFFERS,
+    wins: wins.length ? wins : FALLBACK_WINS,
+    employers: employers.length ? employers : FALLBACK_EMPLOYERS,
+  };
+}
+
+const seed = normalizeSeed(PHANERON_SEED as any);
+const K = Number(PHANERON_K_ANONYMITY) || 5; // k-anonymity floor: cells below this are suppressed, never shown.
+const filterTypes = [...OFFER_TYPES, ...seed.offers.map((o) => o.type).filter((t) => !(OFFER_TYPES as readonly string[]).includes(t))].filter((t, i, a) => a.indexOf(t) === i);
+const visibleNeeds = seed.needs.filter((n) => n.count >= K).sort((a, b) => b.count - a.count);
+const suppressedCount = seed.needs.length - visibleNeeds.length;
+const maxCount = Math.max(1, ...visibleNeeds.map((n) => n.count));
+const heatPct = (c: number) => Math.max(8, Math.round((c / maxCount) * 100));
+const trendMark = (t: string) => (t === 'rising' ? '▲ rising' : t === 'falling' ? '▼ easing' : t === 'steady' ? '● steady' : t);
+
+const WALLET = [
+  { id: 'birth-cert', label: 'Birth certificate', hint: 'First domino. Vital records in the state of birth; fee help exists — ask a document buddy.' },
+  { id: 'ss-card', label: 'Social Security card', hint: 'SSA office or online replacement once you have ID or birth certificate.' },
+  { id: 'state-id', label: 'State ID or driver’s license', hint: 'Needs birth certificate + SS proof + address — a mailing-address offer can bridge the address.' },
+  { id: 'benefits', label: 'Benefits letters (SNAP / Medicaid / SSI)', hint: 'Keep award letters; they unlock other doors and prove income.' },
+  { id: 'medical', label: 'Medical records & prescriptions list', hint: 'Clinic names, meds, allergies — one page that speaks for you in an ER.' },
+  { id: 'legal', label: 'Legal papers (court dates, protective orders)', hint: 'Dates and case numbers only, stored where only you can reach them.' },
+  { id: 'contacts', label: 'Trusted contacts list', hint: 'Two humans and one organization who will answer. On paper, not only in a phone.' },
+  { id: 'copies', label: 'Copies stored safely', hint: 'Photos or photocopies in a storage offer or with a trusted person. Originals stay with you.' },
+];
+---
+
+<div class="flex min-w-0 flex-col gap-4" data-handup-phaneron>
+  <section class={hero}>
+    <p class={eyebrow}>Hand-Up · Phaneron</p>
+    <h1 class={h1}>See the need, <em class={accent}>never</em> expose the person.</h1>
+    <p class={lead}>
+      The phaneron is the community’s shared field of perception: coarse, aggregate signals of
+      where help is needed, matched against consented offers of help. It perceives patterns —
+      it never points at a human being.
+    </p>
+    <p class="flex flex-wrap items-center gap-2">
+      <span class={chipTeal}>{visibleNeeds.length} need signals shown</span>
+      <span class={chipGold}>k-anonymity ≥ {K}</span>
+      <span class={`${small} ${muted}`}>Your offers, wallet, and plan stay on this device.</span>
+    </p>
+  </section>
+
+  <section class={card} aria-label="Needs heat board">
+    <p class={eyebrow}>Needs heat · aggregate &amp; coarse</p>
+    <h2 class={`${h2} mt-1`}>Where the pressure is</h2>
+    <p class={`mt-1 ${small} ${muted}`}>
+      Each cell counts consented, de-identified signals for a whole corridor and a broad need —
+      no names, no exact places, no timestamps finer than a month. <strong class="text-polis-gold">k-anonymity ≥ {K}</strong> means
+      any cell with fewer than {K} signals is suppressed entirely, so no one can be singled out by
+      arithmetic.{suppressedCount > 0 && <> {suppressedCount} cell{suppressedCount === 1 ? ' is' : 's are'} currently suppressed below the floor — shown as a count of cells, never as data.</>}
+    </p>
+    {seed.note && <p class={`mt-2 rounded-xl border border-polis-gold/50 px-3 py-2 ${small}`}>{seed.note}</p>}
+    <ul class="mt-3 flex flex-col gap-2">
+      {visibleNeeds.map((n) => (
+        <li class="rounded-xl border border-polis-border px-3 py-2.5">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <span class="text-[13px] font-semibold">{n.need} <span class="font-normal text-polis-muted">· {n.area}</span></span>
+            <span class="font-mono text-[12px] tabular-nums text-polis-muted">{n.count} signals · {trendMark(n.trend)}</span>
+          </div>
+          <div class="mt-1.5 h-2 overflow-hidden rounded-full bg-polis-border" role="img"
+            aria-label={`${n.need} in ${n.area}: ${n.count} aggregate signals, ${n.trend}`}>
+            <div class="h-full rounded-full bg-[linear-gradient(90deg,var(--polis-teal),var(--polis-gold),#c94f83)]" style={`width:${heatPct(n.count)}%`}></div>
+          </div>
+          <p class={`mt-1.5 ${small} ${muted}`} data-match-line data-need={n.need} data-sector={n.sector ?? ''}>
+            Matching offer types: {((n.sector && SECTOR_TO_OFFERS[n.sector]) || NEED_TO_OFFERS[n.need] || ['Skills']).join(' · ')}
+          </p>
+        </li>
+      ))}
+    </ul>
+    <p class={`mt-3 ${small} ${muted}`}>
+      Heat guides where helpers gather and what offers to recruit. It is never a map to people,
+      never shared with enforcement, and never sold. If a use would endanger a neighbor, the answer is no.
+    </p>
+  </section>
+
+  <section class={card} aria-label="Offers board">
+    <p class={eyebrow}>Two-sided matching · consented offers</p>
+    <h2 class={`${h2} mt-1`}>What neighbors are offering</h2>
+    <p class={`mt-1 ${small} ${muted}`}>
+      Offers are posted by alias, at corridor granularity, and only with the offerer’s consent.
+      Needs never post publicly — they surface only as the aggregate heat above. Matching is
+      human-mediated: a helper connects an offer to a person who asked, privately.
+    </p>
+    <div class="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="Filter offers by type">
+      <button type="button" class={btn} data-offer-filter="All" aria-pressed="true">All</button>
+      {filterTypes.map((t) => (
+        <button type="button" class={btn} data-offer-filter={t} aria-pressed="false">{t}</button>
+      ))}
+    </div>
+    <ul class="mt-3 grid gap-2.5 sm:grid-cols-2" data-offer-list></ul>
+    <p class={`mt-2 ${small} ${muted}`} data-offer-status aria-live="polite"></p>
+
+    <form class="mt-4 rounded-xl border border-polis-border p-3" data-offer-form>
+      <h3 class={h3}>Post an offer (saved on this device)</h3>
+      <div class="mt-2 grid gap-2 sm:grid-cols-2">
+        <label class={small}><span class="font-semibold">Offer type</span>
+          <select name="type" required class="mt-1 w-full rounded-xl border border-polis-border bg-polis-surface px-3 py-2 text-[13px] focus-visible:outline-2 focus-visible:outline-polis-rose">
+            {OFFER_TYPES.map((t) => <option value={t}>{t}</option>)}
+          </select></label>
+        <label class={small}><span class="font-semibold">Your alias</span>
+          <input name="alias" required maxlength="24" autocomplete="off" placeholder="e.g. Lantern-8"
+            class="mt-1 w-full rounded-xl border border-polis-border bg-polis-surface px-3 py-2 text-[13px] focus-visible:outline-2 focus-visible:outline-polis-rose" /></label>
+        <label class={small}><span class="font-semibold">Coarse area</span>
+          <input name="area" required maxlength="40" autocomplete="off" placeholder="e.g. Duluth corridor — never a street address"
+            class="mt-1 w-full rounded-xl border border-polis-border bg-polis-surface px-3 py-2 text-[13px] focus-visible:outline-2 focus-visible:outline-polis-rose" /></label>
+        <label class={small}><span class="font-semibold">When</span>
+          <input name="when" maxlength="40" autocomplete="off" placeholder="e.g. Sunday afternoons"
+            class="mt-1 w-full rounded-xl border border-polis-border bg-polis-surface px-3 py-2 text-[13px] focus-visible:outline-2 focus-visible:outline-polis-rose" /></label>
+      </div>
+      <label class={`${small} mt-2 block`}><span class="font-semibold">What you’re offering</span>
+        <textarea name="detail" required maxlength="280" rows="3" placeholder="Plain words, real limits. No home address, no phone number in the post."
+          class="mt-1 w-full rounded-xl border border-polis-border bg-polis-surface px-3 py-2 text-[13px] focus-visible:outline-2 focus-visible:outline-polis-rose"></textarea></label>
+      <label class={`mt-2 flex items-start gap-2 ${small}`}>
+        <input type="checkbox" name="consent" required class="mt-0.5 h-4 w-4 shrink-0 accent-[#c94f83]" />
+        <span>I consent to this offer being shown by alias at corridor level, and I can withdraw it any time. Contact happens through a human mediator, never by publishing my details.</span>
+      </label>
+      <button type="submit" class={`${btnPrimary} mt-3`}>Post my offer</button>
+    </form>
+  </section>
+
+  <div class="grid gap-3 lg:grid-cols-2">
+    <section class={card} aria-label="Dignity wallet checklist">
+      <p class={eyebrow}>Dignity wallet · documents checklist</p>
+      <h2 class={`${h2} mt-1`}>Papers that prove you exist</h2>
+      <p class={`mt-1 ${small} ${muted}`}>
+        Check off what you hold. This is a checklist only — never type document numbers here,
+        never upload scans. Stored on this device under <span class="font-mono text-[11.5px]">polis-handup-phaneron</span>.
+      </p>
+      <p class="mt-2 text-[13px] font-semibold" data-wallet-progress aria-live="polite">0 of {WALLET.length} in hand</p>
+      <div class="mt-1.5 h-2 overflow-hidden rounded-full bg-polis-border" role="progressbar"
+        aria-label="Dignity wallet progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-wallet-bar-wrap>
+        <div class="h-full rounded-full bg-[linear-gradient(90deg,var(--polis-teal),#c94f83)] transition-all motion-reduce:transition-none" style="width:0%" data-wallet-bar></div>
+      </div>
+      <ul class="mt-3 flex flex-col gap-2">
+        {WALLET.map((w) => (
+          <li>
+            <label class="flex items-start gap-2.5 rounded-xl border border-polis-border px-3 py-2.5">
+              <input type="checkbox" class="mt-0.5 h-4 w-4 shrink-0 accent-[#c94f83]" data-wallet-item={w.id} />
+              <span>
+                <span class="block text-[13px] font-semibold">{w.label}</span>
+                <span class={`block ${small} ${muted}`}>{w.hint}</span>
+              </span>
+            </label>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class={card} aria-label="Runway plan generator">
+      <p class={eyebrow}>Runway · 7 / 30 / 90 days</p>
+      <h2 class={`${h2} mt-1`}>A plan with a horizon</h2>
+      <p class={`mt-1 ${small} ${muted}`}>Pick the front door you’re aiming at; get a staged plan that sequences documents, offers, and follow-through.</p>
+      <form class="mt-3 flex flex-col gap-2" data-runway-form>
+        <label class={small}><span class="font-semibold">Goal</span>
+          <select name="goal" class="mt-1 w-full rounded-xl border border-polis-border bg-polis-surface px-3 py-2 text-[13px] focus-visible:outline-2 focus-visible:outline-polis-rose">
+            <option value="housing">Stable housing</option>
+            <option value="work">Work &amp; income</option>
+            <option value="documents">Documents &amp; benefits</option>
+            <option value="health">Health &amp; stability</option>
+          </select></label>
+        <label class={small}><span class="font-semibold">Starting point</span>
+          <select name="start" class="mt-1 w-full rounded-xl border border-polis-border bg-polis-surface px-3 py-2 text-[13px] focus-visible:outline-2 focus-visible:outline-polis-rose">
+            <option value="outside">Sleeping outside / in a vehicle</option>
+            <option value="shelter">Shelter or transitional housing</option>
+            <option value="doubled">Doubled up / couch-surfing</option>
+            <option value="housed">Housed but at risk</option>
+          </select></label>
+        <label class={`flex items-start gap-2 ${small}`}>
+          <input type="checkbox" name="buddy" class="mt-0.5 h-4 w-4 shrink-0 accent-[#c94f83]" />
+          <span>I have (or want) a document buddy / helper walking with me.</span>
+        </label>
+        <button type="submit" class={`${btnPrimary} justify-center`}>Generate my runway</button>
+      </form>
+      <div class="mt-3 flex flex-col gap-3" data-runway-out aria-live="polite"></div>
+      <button type="button" class={`${btn} mt-3 hidden`} data-runway-copy>Copy plan as text</button>
+      <p class={`mt-2 ${small} ${muted}`} data-runway-status aria-live="polite"></p>
+    </section>
+  </div>
+
+  <section class={card} aria-label="Second-chance employer board">
+    <p class={eyebrow}>Employer board · second-chance scaffold</p>
+    <h2 class={`${h2} mt-1`}>Doors that open for real</h2>
+    <p class={`mt-1 ${small} ${muted}`}>
+      Scaffold stage: employers list only after verification — a named human contact, a fair-chance
+      pledge (no blanket record bans; interview before background questions), and honest pay and hours.
+      No listing is ever pay-to-post, and no applicant data flows to employers without the applicant’s consent.
+    </p>
+    <ul class="mt-3 grid gap-2.5 sm:grid-cols-2">
+      {seed.employers.map((e) => (
+        <li class="rounded-xl border border-polis-border px-3 py-2.5">
+          <p class="text-[13px] font-semibold">{e.name}</p>
+          {e.sector && <p class={`${small} ${muted}`}>{e.sector}</p>}
+          {e.pledge && <p class={`mt-1 ${small}`}>{e.pledge}</p>}
+          <p class="mt-1.5"><span class={chipRose}>{e.status}</span></p>
+        </li>
+      ))}
+      <li class="rounded-xl border border-dashed border-polis-border px-3 py-2.5" data-nominated-wrap>
+        <p class="text-[13px] font-semibold">Nominate an employer</p>
+        <p class={`${small} ${muted}`}>Know a kitchen, warehouse, shop, or crew that hires fair-chance? Nominate them here; verification happens before any listing posts. Saved on this device.</p>
+        <form class="mt-2 flex flex-col gap-2" data-employer-form>
+          <label class={small}><span class="font-semibold">Business name</span>
+            <input name="name" required maxlength="60" autocomplete="off"
+              class="mt-1 w-full rounded-xl border border-polis-border bg-polis-surface px-3 py-2 text-[13px] focus-visible:outline-2 focus-visible:outline-polis-rose" /></label>
+          <label class={small}><span class="font-semibold">Why they’re fair-chance</span>
+            <input name="why" required maxlength="160" autocomplete="off" placeholder="e.g. Hired two neighbors last year, bus pass included"
+              class="mt-1 w-full rounded-xl border border-polis-border bg-polis-surface px-3 py-2 text-[13px] focus-visible:outline-2 focus-visible:outline-polis-rose" /></label>
+          <button type="submit" class={`${btn} justify-center`}>Save nomination</button>
+        </form>
+        <ul class={`mt-2 flex flex-col gap-1 ${small}`} data-nominated-list></ul>
+      </li>
+    </ul>
+  </section>
+
+  <section class={card} aria-label="Consented wins feed">
+    <p class={eyebrow}>Wins · anonymized &amp; consented</p>
+    <h2 class={`${h2} mt-1`}>Proof the hand-up works</h2>
+    <p class={`mt-1 ${small} ${muted}`}>
+      Every win is shared with the explicit consent of the neighbor it concerns, stripped of names
+      and exact places, and told as a system working — never as a person being rescued for an audience.
+    </p>
+    <ul class="mt-3 grid gap-2.5 sm:grid-cols-2">
+      {seed.wins.map((w) => (
+        <li class="rounded-xl border border-polis-border px-3 py-2.5">
+          <p class="text-[13px] leading-[1.55]">{w.text}</p>
+          <p class={`mt-1.5 flex flex-wrap gap-1.5 ${small} ${muted}`}>
+            <span class={chipTeal}>{w.area}</span><span class={chipGold}>{w.when}</span>
+            <span class={chipRose}>Shared with consent</span>
+          </p>
+        </li>
+      ))}
+    </ul>
+    <p class={`mt-3 ${small} ${muted}`}>
+      Train for this work in the <a class="font-semibold text-polis-rose underline-offset-4 hover:underline" href="/handup/academy">Hand-Up Academy</a> —
+      points for training and verified follow-through, never for extracting data or counting approaches.
+    </p>
+  </section>
+</div>
+
+<script define:vars={{ seedOffers: seed.offers, needToOffers: NEED_TO_OFFERS, sectorToOffers: SECTOR_TO_OFFERS, walletTotal: WALLET.length }}>
+  const KEY = 'polis-handup-phaneron';
+  const root = document.querySelector('[data-handup-phaneron]');
+  if (root) {
+    const blank = () => ({ offers: [], wallet: {}, nominations: [], runway: null });
+    let state = blank();
+    try { state = { ...blank(), ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch (e) { /* fresh */ }
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private mode */ } };
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    let filter = 'All';
+
+    function renderOffers() {
+      const all = [...state.offers, ...seedOffers];
+      const shown = all.filter((o) => filter === 'All' || o.type === filter);
+      root.querySelector('[data-offer-list]').innerHTML = shown.length ? shown.map((o) =>
+        '<li class="rounded-xl border border-polis-border px-3 py-2.5">' +
+        '<p class="flex flex-wrap items-center gap-1.5"><span class="inline-flex rounded-full border border-polis-border px-2 py-0.5 text-[10.5px] font-semibold text-polis-teal">' + esc(o.type) + '</span>' +
+        '<span class="text-[12px] text-polis-muted">' + esc(o.area) + ' · ' + esc(o.when || 'By arrangement') + '</span></p>' +
+        '<p class="mt-1.5 text-[13px] leading-[1.55]">' + esc(o.detail) + '</p>' +
+        (o.claim ? '<p class="mt-1 text-[12px] leading-[1.5] text-polis-muted"><strong>Claim:</strong> ' + esc(o.claim) + '</p>' : '') +
+        '<p class="mt-1.5 flex items-center justify-between gap-2 text-[12px] text-polis-muted"><span>Offered by <strong>' + esc(o.alias) + '</strong> · consented</span>' +
+        (o.mine ? '<button type="button" class="font-semibold text-polis-rose underline-offset-4 hover:underline" data-withdraw="' + esc(o.id) + '">Withdraw</button>' : '') +
+        '</p></li>').join('')
+        : '<li class="rounded-xl border border-dashed border-polis-border px-3 py-3 text-[12.5px] text-polis-muted">No ' + esc(filter) + ' offers yet — yours could be the first.</li>';
+      root.querySelector('[data-offer-status]').textContent =
+        shown.length + ' offer' + (shown.length === 1 ? '' : 's') + ' shown' + (filter === 'All' ? '' : ' for ' + filter) +
+        '. ' + state.offers.length + ' posted from this device.';
+      root.querySelectorAll('[data-withdraw]').forEach((b) => b.addEventListener('click', () => {
+        state.offers = state.offers.filter((o) => o.id !== b.getAttribute('data-withdraw'));
+        save(); renderOffers(); renderMatches();
+      }));
+    }
+    function renderMatches() {
+      const all = [...state.offers, ...seedOffers];
+      root.querySelectorAll('[data-match-line]').forEach((el) => {
+        const sector = el.getAttribute('data-sector');
+        const types = (sector && sectorToOffers[sector]) || needToOffers[el.getAttribute('data-need')] || ['Skills'];
+        const n = all.filter((o) => types.includes(o.type) || (sector && o.sector === sector)).length;
+        el.textContent = 'Matching offers on the board: ' + n + ' (' + types.join(' · ') + ')' +
+          (n === 0 ? ' — recruit this offer type first.' : '.');
+      });
+    }
+    root.querySelectorAll('[data-offer-filter]').forEach((b) => b.addEventListener('click', () => {
+      filter = b.getAttribute('data-offer-filter');
+      root.querySelectorAll('[data-offer-filter]').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      renderOffers();
+    }));
+    root.querySelector('[data-offer-form]').addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const f = ev.currentTarget;
+      if (!f.querySelector('[name="consent"]').checked) return;
+      state.offers.unshift({
+        id: 'mine-' + Date.now(), mine: true,
+        type: f.querySelector('[name="type"]').value,
+        alias: f.querySelector('[name="alias"]').value.trim().slice(0, 24),
+        area: f.querySelector('[name="area"]').value.trim().slice(0, 40),
+        when: f.querySelector('[name="when"]').value.trim().slice(0, 40) || 'By arrangement',
+        detail: f.querySelector('[name="detail"]').value.trim().slice(0, 280),
+      });
+      save(); f.reset(); renderOffers(); renderMatches();
+      root.querySelector('[data-offer-status]').textContent = 'Offer posted on this device. Withdraw it any time from its card.';
+    });
+
+    function renderWallet() {
+      const boxes = root.querySelectorAll('[data-wallet-item]');
+      let done = 0;
+      boxes.forEach((b) => { b.checked = Boolean(state.wallet[b.getAttribute('data-wallet-item')]); if (b.checked) done++; });
+      const pct = walletTotal ? Math.round((done / walletTotal) * 100) : 0;
+      root.querySelector('[data-wallet-progress]').textContent = done + ' of ' + walletTotal + ' in hand' +
+        (done === walletTotal ? ' — dignity wallet complete. Copies stored safely?' : '');
+      root.querySelector('[data-wallet-bar]').style.width = pct + '%';
+      root.querySelector('[data-wallet-bar-wrap]').setAttribute('aria-valuenow', String(pct));
+    }
+    root.querySelectorAll('[data-wallet-item]').forEach((b) => b.addEventListener('change', () => {
+      state.wallet[b.getAttribute('data-wallet-item')] = b.checked; save(); renderWallet();
+    }));
+
+    const PLANS = {
+      housing: {
+        d7: ['Confirm tonight’s safest sleep option and a backup; write both down.', 'Start the dignity wallet: order birth certificate, note fee-help options.', 'Claim a mailing-address offer so housing mail can reach you.'],
+        d30: ['Complete ID sequence (birth certificate → SS card → state ID).', 'Apply to every housing list you qualify for; log dates and confirmation numbers.', 'Weekly check-in with a helper; report back even when lists don’t move.'],
+        d90: ['Tour units as offers come; keep documents in one folder, copies stored safely.', 'Line up move-in basics: deposit help, furniture, utility hookup plan.', 'Set the 90-day review: what worked, what’s next, who’s in your corner.'],
+      },
+      work: {
+        d7: ['Pick two job-referral or skills offers; draft a one-page resume with a helper.', 'Secure mailing address + phone voicemail that employers can actually reach.', 'Laundry + storage offers so interview clothes stay clean and safe.'],
+        d30: ['Apply through second-chance employers first; track every application and reply.', 'Finish ID documents employers will ask for on day one.', 'Practice the interview story: skills forward, record questions answered plainly.'],
+        d90: ['First paycheck plan: transport, phone, savings buffer — in that order.', 'Ask about raises, shifts, and training once you’re through probation.', 'Become the referral: walk the next neighbor’s name in.'],
+      },
+      documents: {
+        d7: ['Order birth certificate; ask about fee waivers before paying anything.', 'List every benefit you may qualify for (SNAP, Medicaid, SSI) with a helper.', 'Claim a mailing-address offer for agency letters.'],
+        d30: ['SS card replacement, then state ID — sequence matters, don’t skip steps.', 'File benefit applications; calendar every deadline and appeal window.', 'Store copies safely; originals stay on you or in a storage offer.'],
+        d90: ['Benefits active and renewals calendared with reminders.', 'Dignity wallet complete; trusted contacts list on paper.', 'Use the documents to open the next door: housing list, employer board, clinic.'],
+      },
+      health: {
+        d7: ['Book a clinic visit; bring a one-page meds/allergies list.', 'Find the pharmacy and clinic hours you can actually reach; plan rides.', 'Sleep, water, food rhythm first — stability is treatment too.'],
+        d30: ['Follow-ups kept or rescheduled, never silently dropped; ride offers booked ahead.', 'Benefits check: Medicaid eligibility, prescription help programs.', 'One trusted contact knows your plan and where your papers are.'],
+        d90: ['Care team steady: primary care, meds refilled on schedule, records in wallet.', 'Review what improved; set the next 90-day health goal with your clinician.', 'Share the win (consented, anonymized) so the board learns what works.'],
+      },
+    };
+    const START_NOTE = {
+      outside: 'Starting outside: safety and storage come before paperwork — protect documents and belongings first.',
+      shelter: 'Starting in shelter: use curfew hours for applications; ask staff which lists they can refer into directly.',
+      doubled: 'Doubled up: protect the relationship and the timeline — agree expectations early, keep a backup plan warm.',
+      housed: 'Housed but at risk: prevention money and landlord mediation move fastest in the first 7 days — ask immediately.',
+    };
+    let planText = '';
+    function renderRunway(plan) {
+      const out = root.querySelector('[data-runway-out]');
+      if (!plan) { out.innerHTML = ''; return; }
+      const stage = (label, items) =>
+        '<div class="rounded-xl border border-polis-border px-3 py-2.5"><p class="text-[11px] font-bold uppercase tracking-[0.14em] text-polis-gold">' + label + '</p>' +
+        '<ul class="mt-1.5 flex flex-col gap-1 text-[12.5px] leading-[1.5]">' +
+        items.map((i) => '<li class="flex gap-2"><span aria-hidden="true">▸</span><span>' + esc(i) + '</span></li>').join('') + '</ul></div>';
+      out.innerHTML = '<p class="text-[12.5px] leading-[1.55] text-polis-muted">' + esc(plan.note) + '</p>' +
+        stage('Days 1–7 · Stabilize', plan.d7) + stage('Days 8–30 · Build', plan.d30) + stage('Days 31–90 · Land', plan.d90);
+      planText = 'RUNWAY PLAN\n' + plan.note + '\n\nDAYS 1–7\n' + plan.d7.map((i) => '- ' + i).join('\n') +
+        '\n\nDAYS 8–30\n' + plan.d30.map((i) => '- ' + i).join('\n') +
+        '\n\nDAYS 31–90\n' + plan.d90.map((i) => '- ' + i).join('\n');
+      root.querySelector('[data-runway-copy]').classList.remove('hidden');
+    }
+    root.querySelector('[data-runway-form]').addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const f = ev.currentTarget;
+      const base = PLANS[f.querySelector('[name="goal"]').value] || PLANS.housing;
+      const buddy = f.querySelector('[name="buddy"]').checked;
+      const plan = {
+        note: START_NOTE[f.querySelector('[name="start"]').value] +
+          (buddy ? ' A document buddy walks each step with you — schedule the first meet this week.' : ' Consider claiming a skills or document-buddy offer; nobody should run this alone.'),
+        d7: [...base.d7], d30: [...base.d30], d90: [...base.d90],
+      };
+      state.runway = plan; save(); renderRunway(plan);
+      root.querySelector('[data-runway-status]').textContent = 'Plan generated and saved on this device. Adjust it with a helper — it’s a runway, not a contract.';
+    });
+    root.querySelector('[data-runway-copy]').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(planText); root.querySelector('[data-runway-status]').textContent = 'Plan copied — paste it anywhere.'; }
+      catch (e) { root.querySelector('[data-runway-status]').textContent = 'Copy blocked by the browser; screenshot or transcribe the plan above.'; }
+    });
+
+    function renderNominations() {
+      root.querySelector('[data-nominated-list]').innerHTML = state.nominations.map((n) =>
+        '<li class="rounded-lg border border-polis-border px-2.5 py-1.5"><strong>' + esc(n.name) + '</strong> — ' + esc(n.why) +
+        ' <span class="text-polis-muted">(verification pending)</span></li>').join('');
+    }
+    root.querySelector('[data-employer-form]').addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const f = ev.currentTarget;
+      state.nominations.unshift({
+        name: f.querySelector('[name="name"]').value.trim().slice(0, 60),
+        why: f.querySelector('[name="why"]').value.trim().slice(0, 160),
+      });
+      save(); f.reset(); renderNominations();
+    });
+
+    renderOffers(); renderMatches(); renderWallet(); renderNominations();
+    if (state.runway) renderRunway(state.runway);
+  }
+</script>

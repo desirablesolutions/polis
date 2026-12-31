@@ -1,0 +1,352 @@
+[
+ {
+  "name": "Greg Whitlock",
+  "role": "Mayor",
+  "level": "city",
+  "district": "Duluth",
+  "term_ends": "Jan 2028",
+  "next_election": "Nov 2 2027",
+  "public_route": "gwhitlock@duluthga.net",
+  "stance_signals": ""
+ },
+ {
+  "name": "Sarah Y. Park",
+  "role": "Council Post 1",
+  "level": "city",
+  "district": "Duluth",
+  "term_ends": "Jan 2030",
+  "next_election": "2029",
+  "public_route": "spark@duluthga.net",
+  "stance_signals": ""
+ },
+ {
+  "name": "Marline Thomas",
+  "role": "Council Post 2",
+  "level": "city",
+  "district": "Duluth",
+  "term_ends": "Jan 2030",
+  "next_election": "2029",
+  "public_route": "mthomas@duluthga.net",
+  "stance_signals": ""
+ },
+ {
+  "name": "Kenneth Lamar Doss",
+  "role": "Council Post 3",
+  "level": "city",
+  "district": "Duluth",
+  "term_ends": "Jan 2030",
+  "next_election": "2029",
+  "public_route": "ldoss@duluthga.net",
+  "stance_signals": ""
+ },
+ {
+  "name": "Manfred Graeder",
+  "role": "Council Post 4",
+  "level": "city",
+  "district": "Duluth",
+  "term_ends": "Jan 2028",
+  "next_election": "Nov 2 2027",
+  "public_route": "mgraeder@duluthga.net",
+  "stance_signals": ""
+ },
+ {
+  "name": "Shen\u00e9e Johnson-Cummings",
+  "role": "Council Post 5",
+  "level": "city",
+  "district": "Duluth",
+  "term_ends": "Jan 2028",
+  "next_election": "Nov 2 2027",
+  "public_route": "sjohnsoncummings@duluthga.net",
+  "stance_signals": ""
+ },
+ {
+  "name": "James Riker",
+  "role": "City Manager",
+  "level": "city",
+  "district": "Duluth",
+  "term_ends": "appointed",
+  "next_election": "",
+  "public_route": "citymanager@duluthga.net",
+  "stance_signals": ""
+ },
+ {
+  "name": "Nicole Love Hendrickson",
+  "role": "BOC Chair",
+  "level": "county",
+  "district": "at-large",
+  "term_ends": "2028",
+  "next_election": "2028",
+  "public_route": "nicole.hendrickson@gwinnettcounty.com",
+  "stance_signals": "D; $2.65B 2027 budget, inclusion/small-business"
+ },
+ {
+  "name": "Kirkland Carden",
+  "role": "Commissioner",
+  "level": "county",
+  "district": "District 1 (Duluth)",
+  "term_ends": "2028",
+  "next_election": "2028",
+  "public_route": "kirkland.carden@gwinnettcounty.com",
+  "stance_signals": "D; ex-Duluth council; Arepo's commissioner"
+ },
+ {
+  "name": "Ben Ku",
+  "role": "Commissioner",
+  "level": "county",
+  "district": "District 2",
+  "term_ends": "2030",
+  "next_election": "2030",
+  "public_route": "Ben.Ku@GwinnettCounty.com",
+  "stance_signals": "D; re-elected 2026"
+ },
+ {
+  "name": "Jasper Watkins III",
+  "role": "Commissioner",
+  "level": "county",
+  "district": "District 3",
+  "term_ends": "2028",
+  "next_election": "2028",
+  "public_route": "jasper.watkins@gwinnettcounty.com",
+  "stance_signals": "D"
+ },
+ {
+  "name": "Benjamin Culberson",
+  "role": "Commissioner",
+  "level": "county",
+  "district": "District 4",
+  "term_ends": "2030",
+  "next_election": "2030",
+  "public_route": "UNVERIFIED email",
+  "stance_signals": "D; from Jan 1 2027, flipped seat"
+ },
+ {
+  "name": "Glenn Stephens",
+  "role": "County Administrator",
+  "level": "county",
+  "district": "\u2014",
+  "term_ends": "appointed",
+  "next_election": "",
+  "public_route": "via 770-822-8000",
+  "stance_signals": "no published email"
+ },
+ {
+  "name": "Keybo Taylor",
+  "role": "Sheriff",
+  "level": "county",
+  "district": "at-large",
+  "term_ends": "2028",
+  "next_election": "2028",
+  "public_route": "770-619-6500",
+  "stance_signals": "ended jail 287(g) 2021; HB 1105 compliance"
+ },
+ {
+  "name": "Patsy Austin-Gatson",
+  "role": "District Attorney",
+  "level": "county",
+  "district": "Gwinnett Circuit",
+  "term_ends": "2028",
+  "next_election": "2028",
+  "public_route": "county site",
+  "stance_signals": ""
+ },
+ {
+  "name": "Lisamarie N. Bristol",
+  "role": "Solicitor-General",
+  "level": "county",
+  "district": "at-large",
+  "term_ends": "2030",
+  "next_election": "2030",
+  "public_route": "county site",
+  "stance_signals": "re-elected 2026"
+ },
+ {
+  "name": "Denise R. Mitchell",
+  "role": "Tax Commissioner",
+  "level": "county",
+  "district": "at-large",
+  "term_ends": "2028",
+  "next_election": "2028",
+  "public_route": "tax@gwinnettcounty.com",
+  "stance_signals": ""
+ },
+ {
+  "name": "Tiana P. Garner",
+  "role": "Clerk of Superior Court",
+  "level": "county",
+  "district": "at-large",
+  "term_ends": "2028",
+  "next_election": "2028",
+  "public_route": "770-822-8100",
+  "stance_signals": ""
+ },
+ {
+  "name": "Christopher A. Ballar",
+  "role": "Probate Judge",
+  "level": "county",
+  "district": "at-large",
+  "term_ends": "2028",
+  "next_election": "2028",
+  "public_route": "phone UNVERIFIED",
+  "stance_signals": ""
+ },
+ {
+  "name": "Dr. Tarece Johnson-Morgan",
+  "role": "GCPS Board Chair",
+  "level": "school",
+  "district": "District V",
+  "term_ends": "2028",
+  "next_election": "2028",
+  "public_route": "myschoolboard@gcpsk12.org",
+  "stance_signals": ""
+ },
+ {
+  "name": "Dr. Adrienne Simmons",
+  "role": "GCPS Board Vice Chair",
+  "level": "school",
+  "district": "District IV",
+  "term_ends": "2030",
+  "next_election": "2030",
+  "public_route": "myschoolboard@gcpsk12.org",
+  "stance_signals": "re-elected 2026"
+ },
+ {
+  "name": "Chelsea Hutchings",
+  "role": "GCPS Board",
+  "level": "school",
+  "district": "District II",
+  "term_ends": "2030",
+  "next_election": "2030",
+  "public_route": "myschoolboard@gcpsk12.org",
+  "stance_signals": "from Jan 2027"
+ },
+ {
+  "name": "Dr. Alexandra Estrella",
+  "role": "GCPS Superintendent",
+  "level": "school",
+  "district": "\u2014",
+  "term_ends": "appointed Jul 2026",
+  "next_election": "",
+  "public_route": "gcpsk12.org",
+  "stance_signals": ""
+ },
+ {
+  "name": "Ruwa Romman",
+  "role": "State Senator",
+  "level": "state",
+  "district": "Senate 7 (Duluth)",
+  "term_ends": "2028",
+  "next_election": "2028",
+  "public_route": "legis.ga.gov",
+  "stance_signals": "D; from Jan 11 2027, 66%"
+ },
+ {
+  "name": "Arlene Beckles",
+  "role": "State Representative",
+  "level": "state",
+  "district": "House 96",
+  "term_ends": "2028",
+  "next_election": "2028",
+  "public_route": "legis.ga.gov",
+  "stance_signals": "D"
+ },
+ {
+  "name": "Jyot Singh",
+  "role": "State Representative",
+  "level": "state",
+  "district": "House 97",
+  "term_ends": "2028",
+  "next_election": "2028",
+  "public_route": "legis.ga.gov",
+  "stance_signals": "D; from Jan 11 2027"
+ },
+ {
+  "name": "Michelle Kang",
+  "role": "State Representative",
+  "level": "state",
+  "district": "House 99",
+  "term_ends": "2028",
+  "next_election": "2028",
+  "public_route": "legis.ga.gov",
+  "stance_signals": "D; flipped seat 2026"
+ },
+ {
+  "name": "Sam Park",
+  "role": "State Representative",
+  "level": "state",
+  "district": "House 107",
+  "term_ends": "2028",
+  "next_election": "2028",
+  "public_route": "legis.ga.gov",
+  "stance_signals": "D"
+ },
+ {
+  "name": "Keisha Lance Bottoms",
+  "role": "Governor",
+  "level": "state",
+  "district": "Georgia",
+  "term_ends": "2030",
+  "next_election": "2030",
+  "public_route": "georgia.gov",
+  "stance_signals": "D; from Jan 12 2027"
+ },
+ {
+  "name": "Josh McLaurin",
+  "role": "Lt. Governor",
+  "level": "state",
+  "district": "Georgia",
+  "term_ends": "2030",
+  "next_election": "2030",
+  "public_route": "georgia.gov",
+  "stance_signals": "D; presides R Senate"
+ },
+ {
+  "name": "Penny Brown Reynolds",
+  "role": "Secretary of State",
+  "level": "state",
+  "district": "Georgia",
+  "term_ends": "2030",
+  "next_election": "2030",
+  "public_route": "sos.ga.gov",
+  "stance_signals": "D; elections"
+ },
+ {
+  "name": "Tanya Miller",
+  "role": "Attorney General",
+  "level": "state",
+  "district": "Georgia",
+  "term_ends": "2030",
+  "next_election": "2030",
+  "public_route": "law.georgia.gov",
+  "stance_signals": "D; spelling variant in sources"
+ },
+ {
+  "name": "Henry Hank Johnson Jr.",
+  "role": "U.S. Representative",
+  "level": "federal",
+  "district": "GA-04",
+  "term_ends": "Jan 2029",
+  "next_election": "Nov 7 2028",
+  "public_route": "202-225-1605 / house.gov form",
+  "stance_signals": "D; re-elected 82.6%"
+ },
+ {
+  "name": "Jon Ossoff",
+  "role": "U.S. Senator",
+  "level": "federal",
+  "district": "Georgia",
+  "term_ends": "2032",
+  "next_election": "2032",
+  "public_route": "202-224-3521",
+  "stance_signals": "D; re-elected 2026"
+ },
+ {
+  "name": "Raphael Warnock",
+  "role": "U.S. Senator",
+  "level": "federal",
+  "district": "Georgia",
+  "term_ends": "Jan 2029",
+  "next_election": "Nov 7 2028",
+  "public_route": "202-224-3643",
+  "stance_signals": "D"
+ }
+]

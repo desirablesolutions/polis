@@ -1,0 +1,78 @@
+---
+// Screen (v0.5.0): single-file page body. Route/title/Layout are owned by
+// src/routes/registry.ts + src/pages/[...path].astro — do not add <Layout> here.
+import { ArrowLeft } from 'lucide-react';
+import { Avatar, CopyButton, Donut, Expandable, Progress, Stat } from '../ui';
+import { initials, paras, people } from '../services/data';
+import { body, btnPrimary, card, chipGold, chipRose, chipTeal, eyebrow, faint, grid2, h1, h2, h3, hero, lead, link, muted, small, stack } from '../components/tokens';
+const { p } = Astro.props;
+const excerptParas = paras(p.dossier_text).slice(0, 16);
+const allyChip = p.ally_score_1_5 >= 4 ? chipTeal : p.ally_score_1_5 <= 2 ? chipRose : chipGold;
+const handle = '@' + p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+---
+  <p><a href="/people" class={`${link} ${small} inline-flex items-center gap-1`}><ArrowLeft size={13} strokeWidth={1.75} /> All people</a></p>
+  <section class={`${hero} mt-2`}>
+    <div class="flex items-start gap-3.5">
+      <Avatar client:load label={p.name} name={p.name} fallback={initials(p.name)} size={52} />
+      <div class="min-w-0">
+        <p class={eyebrow}>{p.role} · {p.district}</p>
+        <h1 class={h1}>{p.name}</h1>
+        <p class={`${small} ${faint}`}>{handle} · next election {p.next_election}</p>
+        {p.stance_signals && <p class={`${lead} mt-1.5`}>{p.stance_signals}</p>}
+      </div>
+    </div>
+  </section>
+  <div class="mt-3 flex flex-col gap-3">
+    <div class={grid2}>
+      <section class={card}>
+        <h3 class={h3}>Ally score</h3>
+        <div class="mt-2.5 flex items-center gap-4">
+          <Donut client:load value={p.ally_score_1_5 * 20} label={p.ally_score_1_5 + '/5'} sub={p.ally_label} />
+          <div class="min-w-0 flex-1">
+            <span class={allyChip}>{p.ally_label}</span>
+            <div class="mt-2.5"><Progress client:load value={p.ally_score_1_5 * 20} label={`Ally score ${p.ally_score_1_5} of 5`} /></div>
+            <p class={`${small} ${muted} mt-2`}>Scored from public stance signals only. Re-score after every reply.</p>
+          </div>
+        </div>
+      </section>
+      <section class={card}>
+        <h3 class={h3}>Public route</h3>
+        <p class={`${body} ${muted} mt-1.5 break-words`}>{p.public_route || 'See official site'}</p>
+        <div class="mt-3 grid grid-cols-2 gap-3">
+          <Stat client:load label="District" value={p.district} />
+          <Stat client:load label="Next election" value={p.next_election} />
+        </div>
+        <div class="mt-3 flex flex-wrap gap-2">
+          {p.public_route && (
+            <CopyButton client:load text={p.public_route} value={p.public_route}
+              label="Copy public route" aria-label={`Copy public route for ${p.name}`}>
+              Copy public route
+            </CopyButton>
+          )}
+          <a class={btnPrimary} href="/playbook">Draft the comment</a>
+        </div>
+      </section>
+    </div>
+    <section class={card}>
+      <p class={eyebrow}>Dossier excerpt</p>
+      <h2 class={`${h2} mt-1`}>What the record shows</h2>
+      <div class={`${stack} mt-3`}>
+        {excerptParas.slice(0, 4).map((x: string) => <p class={`${body} ${muted}`}>{x}</p>)}
+      </div>
+      {excerptParas.length > 4 && (
+        <div class="mt-3">
+          <Expandable client:load title="Read the full excerpt" label="Read the full excerpt" trigger="Read the full excerpt">
+            <div class={stack}>
+              {excerptParas.slice(4).map((x: string) => <p class={`${body} ${muted}`}>{x}</p>)}
+            </div>
+          </Expandable>
+        </div>
+      )}
+      {!excerptParas.length && (
+        <p class={`${small} ${muted} mt-3`}>No excerpt yet — the scored summary above is live while the dossier assembles.</p>
+      )}
+      <p class={`${small} ${faint} mt-3`}>
+        Excerpt in-app; full sourced dossier in Drive LOGOS/research/gwinnett-politics/dossiers/people/.
+      </p>
+    </section>
+  </div>

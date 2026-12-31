@@ -1,0 +1,19 @@
+---
+// Screen (v0.7.0): submit evidence + claim audit thread (pre-auth, local).
+import EnemiesSubmit from '../components/enemies/EnemiesSubmit';
+import { EnemiesNav } from '../components/enemies/shared';
+import { accent, eyebrow, h1, hero, lead } from '../components/tokens';
+---
+  <section class={hero}>
+    <p class={eyebrow}>Enemies of the People · submit evidence</p>
+    <h1 class={h1}>Bring a citation, <em class={accent}>carry weight</em></h1>
+    <p class={lead}>
+      Evidence enters audit with a source URL and a justification, or it does not enter at
+      all. In the audit thread, uncited denial is shown at near-zero weight — the arithmetic
+      printed next to every contribution.
+    </p>
+    <EnemiesNav current="/enemies/submit-evidence" />
+  </section>
+  <div class="mt-3">
+    <EnemiesSubmit client:load />
+  </div>

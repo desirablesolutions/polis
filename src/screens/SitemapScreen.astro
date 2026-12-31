@@ -1,0 +1,61 @@
+---
+/**
+ * SitemapScreen — tabular human sitemap, generated from the route registry.
+ * Patterns, groups, and "about" lines come from src/routes/registry.ts;
+ * instance counts and examples come from src/routes/generate.ts expansion.
+ * Adding a route to the registry adds its row here automatically.
+ */
+import { ROUTE_GROUPS } from '../routes/registry';
+import { expandByRouteId, expandRoutes } from '../routes/generate';
+import { POLIS_VERSION } from '../main/prelude';
+import { accent, card, eyebrow, h1, h2, hero, lead, muted, small } from '../components/tokens';
+
+const byRouteId = expandByRouteId();
+const totalInstances = expandRoutes().length;
+const groups = ROUTE_GROUPS.map((group) => ({
+  name: group.label,
+  rows: group.routes.map((route) => {
+    const instances = byRouteId.get(route.id) ?? [];
+    return {
+      pattern: route.pattern,
+      count: instances.length,
+      desc: route.about,
+      examples: instances.slice(0, 4).map((c) => [c.label, c.url] as [string, string]),
+    };
+  }),
+}));
+---
+<section class={hero}>
+  <p class={eyebrow}>Sitemap · POLIS v{POLIS_VERSION}</p>
+  <h1 class={h1}>Every route, <em class={accent}>tabulated.</em></h1>
+  <p class={lead}>
+    Generated from the route registry and live seed data at build time — {totalInstances} route
+    instances across {groups.length} groups. Machine version:
+    <a href="/sitemap.xml" style="color:var(--polis-rose);font-weight:650">/sitemap.xml</a>.
+  </p>
+</section>
+
+{groups.map((g) => (
+  <section class={`${card} mt-3 overflow-x-auto noscroll`} aria-label={`Sitemap group: ${g.name}`}>
+    <h2 class={h2}>{g.name}</h2>
+    <table>
+      <thead><tr><th>Route pattern</th><th>Instances</th><th>What it is</th><th>Examples</th></tr></thead>
+      <tbody>
+        {g.rows.map((r) => (
+          <tr>
+            <td class="mono" style="white-space:nowrap">{r.pattern}</td>
+            <td class="mono">{r.count}</td>
+            <td>{r.desc}</td>
+            <td class={small}>
+              {r.examples.length
+                ? r.examples.map(([label, href], i) => (
+                    <>{i > 0 && ' · '}<a href={href} style="color:var(--polis-rose);font-weight:600">{label}</a></>
+                  ))
+                : <span class={muted}>none seeded yet</span>}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+))}

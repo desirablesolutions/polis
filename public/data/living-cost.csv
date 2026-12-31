@@ -1,0 +1,257 @@
+id,name,level,state_code,path,household,data_quality,uncertainty_pct,min_wage_hourly,tipped_wage_hourly,lowest_decile_wage_hourly,wage_source_id,sector_housing_monthly,sector_food_monthly,sector_transportation_monthly,sector_healthcare_monthly,sector_utilities_monthly,sector_childcare_monthly,sector_taxes_monthly,sector_communications_monthly,sector_clothingPersonal_monthly,sector_education_monthly,minimal_monthly,flourishing_monthly,income_monthly_at_min_wage,gap_minimal_monthly,gap_pct,living_wage_hourly_per_adult,hours_needed_minimal_per_adult_week,status
+us,United States,nation,,/nation,single,modeled,12,7.25,2.13,15,dol-state-min-2026,1208,383,802,270,165,0,812,143,432,144,4359,5449,1257,-3102,-71.2,25.15,138.7,red
+us,United States,nation,,/nation,singleChild,modeled,12,7.25,2.13,15,dol-state-min-2026,1427,562,927,732,194,799,1013,143,763,254,6814,8518,1257,-5557,-81.6,39.31,216.9,red
+us,United States,nation,,/nation,twoAdults,modeled,12,7.25,2.13,15,dol-state-min-2026,1275,702,927,566,173,0,855,193,763,254,5708,7135,2513,-3195,-56.0,16.47,90.8,red
+us,United States,nation,,/nation,twoAdultsTwoChildren,modeled,12,7.25,2.13,15,dol-state-min-2026,1427,1120,1344,838,194,1566,1343,193,944,315,9284,11605,2513,-6771,-72.9,26.78,147.8,red
+az,Arizona,state,AZ,/state/az,single,modeled,12,15.15,12.15,,dol-state-min-2026,1216,386,807,272,166,0,818,144,435,145,4389,5486,2626,-1763,-40.2,25.32,66.9,red
+az,Arizona,state,AZ,/state/az,singleChild,modeled,12,15.15,12.15,,dol-state-min-2026,1437,566,934,737,196,804,1021,144,769,256,6864,8580,2626,-4238,-61.7,39.60,104.6,red
+az,Arizona,state,AZ,/state/az,twoAdults,modeled,12,15.15,12.15,,dol-state-min-2026,1284,707,934,570,175,0,861,194,769,256,5750,7188,5252,-498,-8.7,16.59,43.8,red
+az,Arizona,state,AZ,/state/az,twoAdultsTwoChildren,modeled,12,15.15,12.15,,dol-state-min-2026,1437,1128,1353,844,196,1577,1352,194,951,317,9349,11686,5252,-4097,-43.8,26.97,71.2,red
+ca,California,state,CA,/state/ca,single,modeled,12,16.9,16.9,,dol-state-min-2026,1337,424,887,299,183,0,899,159,478,160,4826,6033,2929,-1897,-39.3,27.84,65.9,red
+ca,California,state,CA,/state/ca,singleChild,modeled,12,16.9,16.9,,dol-state-min-2026,1579,622,1027,810,215,884,1122,159,845,282,7545,9431,2929,-4616,-61.2,43.53,103.0,red
+ca,California,state,CA,/state/ca,twoAdults,modeled,12,16.9,16.9,,dol-state-min-2026,1412,777,1027,626,192,0,946,214,845,282,6321,7901,5859,-462,-7.3,18.23,43.2,red
+ca,California,state,CA,/state/ca,twoAdultsTwoChildren,modeled,12,16.9,16.9,,dol-state-min-2026,1579,1240,1487,928,215,1733,1486,214,1045,348,10275,12844,5859,-4416,-43.0,29.64,70.2,red
+co,Colorado,state,CO,/state/co,single,modeled,12,15.16,12.14,,dol-state-min-2026,1245,395,827,278,170,0,837,148,445,149,4494,5618,2628,-1866,-41.5,25.93,68.4,red
+co,Colorado,state,CO,/state/co,singleChild,modeled,12,15.16,12.14,,dol-state-min-2026,1471,579,956,755,200,823,1045,148,787,262,7026,8783,2628,-4398,-62.6,40.53,107.0,red
+co,Colorado,state,CO,/state/co,twoAdults,modeled,12,15.16,12.14,,dol-state-min-2026,1315,724,956,583,179,0,881,199,787,262,5886,7358,5255,-631,-10.7,16.98,44.8,red
+co,Colorado,state,CO,/state/co,twoAdultsTwoChildren,modeled,12,15.16,12.14,,dol-state-min-2026,1471,1155,1385,864,200,1614,1384,199,973,324,9569,11961,5255,-4314,-45.1,27.60,72.8,red
+dc,District of Columbia,state,DC,/state/dc,single,modeled,12,18.4,,,dol-state-min-2026,1327,421,881,297,181,0,892,157,475,159,4790,5988,3189,-1601,-33.4,27.63,60.1,red
+dc,District of Columbia,state,DC,/state/dc,singleChild,modeled,12,18.4,,,dol-state-min-2026,1568,617,1019,805,213,878,1114,157,839,280,7490,9363,3189,-4301,-57.4,43.21,93.9,red
+dc,District of Columbia,state,DC,/state/dc,twoAdults,modeled,12,18.4,,,dol-state-min-2026,1401,771,1019,622,191,0,939,212,839,280,6274,7843,6379,105,1.7,18.10,39.3,yellow
+dc,District of Columbia,state,DC,/state/dc,twoAdultsTwoChildren,modeled,12,18.4,,,dol-state-min-2026,1568,1231,1477,921,213,1721,1476,212,1037,346,10202,12753,6379,-3823,-37.5,29.43,64.0,red
+fl,Florida,state,FL,/state/fl,single,modeled,12,15,11.98,,dol-state-min-2026,1249,396,829,279,171,0,840,148,447,149,4508,5635,2600,-1908,-42.3,26.01,69.4,red
+fl,Florida,state,FL,/state/fl,singleChild,modeled,12,15,11.98,,dol-state-min-2026,1475,581,959,757,201,826,1048,148,789,263,7047,8809,2600,-4447,-63.1,40.66,108.4,red
+fl,Florida,state,FL,/state/fl,twoAdults,modeled,12,15,11.98,,dol-state-min-2026,1319,726,959,585,179,0,884,200,789,263,5904,7380,5200,-704,-11.9,17.03,45.4,red
+fl,Florida,state,FL,/state/fl,twoAdultsTwoChildren,modeled,12,15,11.98,,dol-state-min-2026,1475,1159,1389,866,201,1619,1388,200,976,325,9598,11998,5200,-4398,-45.8,27.69,73.8,red
+ga,Georgia,state,GA,/state/ga,single,sourced,5,7.25,2.13,13.43,dol-state-min-2026,1163,369,772,260,159,0,782,138,416,139,4198,5248,1257,-2941,-70.1,24.22,133.6,red
+ga,Georgia,state,GA,/state/ga,singleChild,sourced,5,7.25,2.13,13.43,dol-state-min-2026,1374,541,893,705,187,769,976,138,735,245,6563,8204,1257,-5306,-80.9,37.86,208.9,red
+ga,Georgia,state,GA,/state/ga,twoAdults,sourced,5,7.25,2.13,13.43,dol-state-min-2026,1228,676,893,545,167,0,823,186,735,245,5498,6873,2513,-2985,-54.3,15.86,87.5,red
+ga,Georgia,state,GA,/state/ga,twoAdultsTwoChildren,sourced,5,7.25,2.13,13.43,dol-state-min-2026,1374,1079,1294,807,187,1508,1293,186,909,303,8940,11175,2513,-6427,-71.9,25.79,142.3,red
+il,Illinois,state,IL,/state/il,single,modeled,12,15,9,,dol-state-min-2026,1208,383,802,270,165,0,812,143,432,144,4359,5449,2600,-1759,-40.4,25.15,67.1,red
+il,Illinois,state,IL,/state/il,singleChild,modeled,12,15,9,,dol-state-min-2026,1427,562,927,732,194,799,1013,143,763,254,6814,8518,2600,-4214,-61.8,39.31,104.8,red
+il,Illinois,state,IL,/state/il,twoAdults,modeled,12,15,9,,dol-state-min-2026,1275,702,927,566,173,0,855,193,763,254,5708,7135,5200,-508,-8.9,16.47,43.9,red
+il,Illinois,state,IL,/state/il,twoAdultsTwoChildren,modeled,12,15,9,,dol-state-min-2026,1427,1120,1344,838,194,1566,1343,193,944,315,9284,11605,5200,-4084,-44.0,26.78,71.4,red
+mi,Michigan,state,MI,/state/mi,single,modeled,12,13.73,,,dol-state-min-2026,1162,369,771,260,159,0,781,138,416,139,4195,5244,2380,-1815,-43.3,24.20,70.5,red
+mi,Michigan,state,MI,/state/mi,singleChild,modeled,12,13.73,,,dol-state-min-2026,1373,540,892,704,187,768,975,138,734,245,6556,8195,2380,-4176,-63.7,37.82,110.2,red
+mi,Michigan,state,MI,/state/mi,twoAdults,modeled,12,13.73,,,dol-state-min-2026,1227,675,892,544,167,0,822,186,734,245,5492,6865,4760,-732,-13.3,15.84,46.2,red
+mi,Michigan,state,MI,/state/mi,twoAdultsTwoChildren,modeled,12,13.73,,,dol-state-min-2026,1373,1078,1293,806,187,1506,1292,186,908,303,8932,11165,4760,-4172,-46.7,25.77,75.1,red
+mn,Minnesota,state,MN,/state/mn,single,modeled,12,11.41,11.41,,dol-state-min-2026,1191,378,790,266,163,0,801,141,426,142,4298,5373,1978,-2320,-54.0,24.80,86.9,red
+mn,Minnesota,state,MN,/state/mn,singleChild,modeled,12,11.41,11.41,,dol-state-min-2026,1407,554,914,722,191,787,999,141,753,251,6719,8399,1978,-4741,-70.6,38.76,135.9,red
+mn,Minnesota,state,MN,/state/mn,twoAdults,modeled,12,11.41,11.41,,dol-state-min-2026,1257,692,914,558,171,0,843,190,753,251,5629,7036,3955,-1674,-29.7,16.24,56.9,red
+mn,Minnesota,state,MN,/state/mn,twoAdultsTwoChildren,modeled,12,11.41,11.41,,dol-state-min-2026,1407,1105,1325,826,191,1544,1324,190,931,310,9153,11441,3955,-5198,-56.8,26.40,92.6,red
+ny,New York,state,NY,/state/ny,single,modeled,12,16,,,dol-state-min-2026,1303,413,865,291,178,0,876,155,466,156,4703,5879,2773,-1930,-41.0,27.13,67.8,red
+ny,New York,state,NY,/state/ny,singleChild,modeled,12,16,,,dol-state-min-2026,1540,606,1001,790,210,862,1094,155,824,275,7357,9196,2773,-4584,-62.3,42.44,106.1,red
+ny,New York,state,NY,/state/ny,twoAdults,modeled,12,16,,,dol-state-min-2026,1376,757,1001,611,187,0,922,208,824,275,6161,7701,5547,-614,-10.0,17.77,44.4,red
+ny,New York,state,NY,/state/ny,twoAdultsTwoChildren,modeled,12,16,,,dol-state-min-2026,1540,1209,1450,904,210,1690,1449,208,1018,339,10017,12521,5547,-4470,-44.6,28.90,72.2,red
+nc,North Carolina,state,NC,/state/nc,single,modeled,12,7.25,2.13,,dol-state-min-2026,1139,361,756,255,156,0,766,135,407,136,4111,5139,1257,-2854,-69.4,23.72,130.9,red
+nc,North Carolina,state,NC,/state/nc,singleChild,modeled,12,7.25,2.13,,dol-state-min-2026,1345,530,874,690,183,753,956,135,720,240,6426,8033,1257,-5169,-80.4,37.07,204.5,red
+nc,North Carolina,state,NC,/state/nc,twoAdults,modeled,12,7.25,2.13,,dol-state-min-2026,1202,662,874,534,164,0,806,182,720,240,5384,6730,2513,-2871,-53.3,15.53,85.7,red
+nc,North Carolina,state,NC,/state/nc,twoAdultsTwoChildren,modeled,12,7.25,2.13,,dol-state-min-2026,1345,1057,1267,790,183,1477,1266,182,890,297,8754,10943,2513,-6241,-71.3,25.25,139.3,red
+or,Oregon,state,OR,/state/or,single,modeled,12,15.55,15.55,,dol-state-min-2026,1249,396,829,279,171,0,840,148,447,149,4508,5635,2695,-1813,-40.2,26.01,66.9,red
+or,Oregon,state,OR,/state/or,singleChild,modeled,12,15.55,15.55,,dol-state-min-2026,1475,581,959,757,201,826,1048,148,789,263,7047,8809,2695,-4352,-61.8,40.66,104.6,red
+or,Oregon,state,OR,/state/or,twoAdults,modeled,12,15.55,15.55,,dol-state-min-2026,1319,726,959,585,179,0,884,200,789,263,5904,7380,5391,-513,-8.7,17.03,43.8,red
+or,Oregon,state,OR,/state/or,twoAdultsTwoChildren,modeled,12,15.55,15.55,,dol-state-min-2026,1475,1159,1389,866,201,1619,1388,200,976,325,9598,11998,5391,-4207,-43.8,27.69,71.2,red
+pa,Pennsylvania,state,PA,/state/pa,single,modeled,12,7.25,,,dol-state-min-2026,1179,374,782,264,161,0,793,140,422,141,4256,5320,1257,-2999,-70.5,24.55,135.5,red
+pa,Pennsylvania,state,PA,/state/pa,singleChild,modeled,12,7.25,,,dol-state-min-2026,1393,548,905,715,190,779,989,140,745,248,6652,8315,1257,-5395,-81.1,38.38,211.7,red
+pa,Pennsylvania,state,PA,/state/pa,twoAdults,modeled,12,7.25,,,dol-state-min-2026,1245,685,905,552,169,0,834,189,745,248,5572,6965,2513,-3059,-54.9,16.07,88.7,red
+pa,Pennsylvania,state,PA,/state/pa,twoAdultsTwoChildren,modeled,12,7.25,,,dol-state-min-2026,1393,1094,1311,818,190,1528,1310,189,921,307,9061,11326,2513,-6548,-72.3,26.14,144.2,red
+tn,Tennessee,state,TN,/state/tn,single,modeled,12,7.25,2.13,,dol-state-min-2026,1110,352,737,248,152,0,746,132,397,133,4007,5009,1257,-2750,-68.6,23.12,127.5,red
+tn,Tennessee,state,TN,/state/tn,singleChild,modeled,12,7.25,2.13,,dol-state-min-2026,1311,516,852,673,178,734,931,132,701,234,6262,7828,1257,-5005,-79.9,36.13,199.3,red
+tn,Tennessee,state,TN,/state/tn,twoAdults,modeled,12,7.25,2.13,,dol-state-min-2026,1172,645,852,520,159,0,785,178,701,234,5246,6558,2513,-2733,-52.1,15.13,83.5,red
+tn,Tennessee,state,TN,/state/tn,twoAdultsTwoChildren,modeled,12,7.25,2.13,,dol-state-min-2026,1311,1030,1235,770,178,1439,1234,178,867,289,8531,10664,2513,-6018,-70.5,24.61,135.8,red
+tx,Texas,state,TX,/state/tx,single,modeled,12,7.25,2.13,,dol-state-min-2026,1173,372,778,262,160,0,788,139,419,140,4231,5289,1257,-2974,-70.3,24.41,134.7,red
+tx,Texas,state,TX,/state/tx,singleChild,modeled,12,7.25,2.13,,dol-state-min-2026,1385,545,900,711,189,775,984,139,741,247,6616,8270,1257,-5359,-81.0,38.17,210.6,red
+tx,Texas,state,TX,/state/tx,twoAdults,modeled,12,7.25,2.13,,dol-state-min-2026,1238,682,900,550,168,0,830,188,741,247,5544,6930,2513,-3031,-54.7,15.99,88.2,red
+tx,Texas,state,TX,/state/tx,twoAdultsTwoChildren,modeled,12,7.25,2.13,,dol-state-min-2026,1385,1088,1305,814,189,1521,1304,188,917,306,9017,11271,2513,-6504,-72.1,26.01,143.5,red
+wa,Washington,state,WA,/state/wa,single,modeled,12,17.13,17.13,,dol-state-min-2026,1292,410,858,289,177,0,869,153,462,154,4664,5830,2969,-1695,-36.3,26.91,62.8,red
+wa,Washington,state,WA,/state/wa,singleChild,modeled,12,17.13,17.13,,dol-state-min-2026,1527,601,992,783,208,854,1084,153,817,272,7291,9114,2969,-4322,-59.3,42.06,98.2,red
+wa,Washington,state,WA,/state/wa,twoAdults,modeled,12,17.13,17.13,,dol-state-min-2026,1364,751,992,606,186,0,914,207,817,272,6109,7636,5938,-171,-2.8,17.62,41.1,red
+wa,Washington,state,WA,/state/wa,twoAdultsTwoChildren,modeled,12,17.13,17.13,,dol-state-min-2026,1527,1199,1438,897,208,1676,1437,207,1010,337,9936,12420,5938,-3998,-40.2,28.66,66.9,red
+gwinnett-ga,Gwinnett County,county,GA,/county/ga/gwinnett-ga,single,sourced,5,7.25,2.13,13.43,dol-state-min-2026,1527,357,782,258,208,0,916,132,416,139,4735,5919,1257,-3478,-73.5,27.32,150.7,red
+gwinnett-ga,Gwinnett County,county,GA,/county/ga/gwinnett-ga,singleChild,sourced,5,7.25,2.13,13.43,dol-state-min-2026,1753,524,905,698,239,935,1171,132,735,245,7337,9171,1257,-6080,-82.9,42.33,233.5,red
+gwinnett-ga,Gwinnett County,county,GA,/county/ga/gwinnett-ga,twoAdults,sourced,5,7.25,2.13,13.43,dol-state-min-2026,1599,655,905,541,218,0,957,180,735,245,6035,7544,2513,-3522,-58.4,17.41,96.0,red
+gwinnett-ga,Gwinnett County,county,GA,/county/ga/gwinnett-ga,twoAdultsTwoChildren,sourced,5,7.25,2.13,13.43,dol-state-min-2026,1753,1046,1312,800,239,1826,1534,180,909,303,9902,12378,2513,-7389,-74.6,28.56,157.6,red
+fulton-ga,Fulton County,county,GA,/county/ga/fulton-ga,single,modeled,10,7.25,2.13,,dol-state-min-2026,1279,406,849,286,175,0,860,152,458,153,4618,5773,1257,-3361,-72.8,26.64,147.0,red
+fulton-ga,Fulton County,county,GA,/county/ga/fulton-ga,singleChild,modeled,10,7.25,2.13,,dol-state-min-2026,1511,595,982,776,206,846,1074,152,809,270,7221,9026,1257,-5964,-82.6,41.66,229.8,red
+fulton-ga,Fulton County,county,GA,/county/ga/fulton-ga,twoAdults,modeled,10,7.25,2.13,,dol-state-min-2026,1351,744,982,600,184,0,905,205,809,270,6050,7563,2513,-3537,-58.5,17.45,96.3,red
+fulton-ga,Fulton County,county,GA,/county/ga/fulton-ga,twoAdultsTwoChildren,modeled,10,7.25,2.13,,dol-state-min-2026,1511,1187,1423,888,206,1659,1422,205,1000,333,9834,12293,2513,-7321,-74.4,28.37,156.5,red
+dekalb-ga,DeKalb County,county,GA,/county/ga/dekalb-ga,single,modeled,10,7.25,2.13,,dol-state-min-2026,1256,399,834,281,172,0,845,149,449,150,4535,5669,1257,-3278,-72.3,26.16,144.4,red
+dekalb-ga,DeKalb County,county,GA,/county/ga/dekalb-ga,singleChild,modeled,10,7.25,2.13,,dol-state-min-2026,1484,584,964,761,202,831,1054,149,794,265,7088,8860,1257,-5831,-82.3,40.89,225.6,red
+dekalb-ga,DeKalb County,county,GA,/county/ga/dekalb-ga,twoAdults,modeled,10,7.25,2.13,,dol-state-min-2026,1326,730,964,589,180,0,889,201,794,265,5938,7423,2513,-3425,-57.7,17.13,94.5,red
+dekalb-ga,DeKalb County,county,GA,/county/ga/dekalb-ga,twoAdultsTwoChildren,modeled,10,7.25,2.13,,dol-state-min-2026,1484,1165,1398,872,202,1629,1396,201,982,327,9656,12070,2513,-7143,-74.0,27.85,153.7,red
+cobb-ga,Cobb County,county,GA,/county/ga/cobb-ga,single,modeled,10,7.25,2.13,,dol-state-min-2026,1291,410,857,289,176,0,868,153,462,154,4660,5825,1257,-3403,-73.0,26.88,148.3,red
+cobb-ga,Cobb County,county,GA,/county/ga/cobb-ga,singleChild,modeled,10,7.25,2.13,,dol-state-min-2026,1525,601,991,783,208,854,1083,153,816,272,7286,9108,1257,-6029,-82.8,42.03,231.9,red
+cobb-ga,Cobb County,county,GA,/county/ga/cobb-ga,twoAdults,modeled,10,7.25,2.13,,dol-state-min-2026,1363,750,991,605,185,0,914,206,816,272,6102,7628,2513,-3589,-58.8,17.60,97.1,red
+cobb-ga,Cobb County,county,GA,/county/ga/cobb-ga,twoAdultsTwoChildren,modeled,10,7.25,2.13,,dol-state-min-2026,1525,1198,1436,896,208,1674,1435,206,1009,336,9923,12404,2513,-7410,-74.7,28.62,157.9,red
+chatham-ga,Chatham County,county,GA,/county/ga/chatham-ga,single,modeled,12,7.25,2.13,,dol-state-min-2026,1186,376,787,265,162,0,798,141,424,142,4281,5351,1257,-3024,-70.6,24.70,136.3,red
+chatham-ga,Chatham County,county,GA,/county/ga/chatham-ga,singleChild,modeled,12,7.25,2.13,,dol-state-min-2026,1401,552,911,719,191,784,996,141,750,250,6695,8369,1257,-5438,-81.2,38.63,213.1,red
+chatham-ga,Chatham County,county,GA,/county/ga/chatham-ga,twoAdults,modeled,12,7.25,2.13,,dol-state-min-2026,1253,690,911,556,170,0,839,190,750,250,5609,7011,2513,-3096,-55.2,16.18,89.3,red
+chatham-ga,Chatham County,county,GA,/county/ga/chatham-ga,twoAdultsTwoChildren,modeled,12,7.25,2.13,,dol-state-min-2026,1401,1101,1320,823,191,1538,1319,190,927,309,9119,11399,2513,-6606,-72.4,26.30,145.1,red
+clarke-ga,Clarke County,county,GA,/county/ga/clarke-ga,single,modeled,12,7.25,2.13,,dol-state-min-2026,1140,362,757,255,156,0,766,135,408,136,4115,5144,1257,-2858,-69.5,23.74,131.0,red
+clarke-ga,Clarke County,county,GA,/county/ga/clarke-ga,singleChild,modeled,12,7.25,2.13,,dol-state-min-2026,1347,530,875,691,183,754,956,135,720,240,6431,8039,1257,-5174,-80.5,37.10,204.7,red
+clarke-ga,Clarke County,county,GA,/county/ga/clarke-ga,twoAdults,modeled,12,7.25,2.13,,dol-state-min-2026,1203,662,875,534,164,0,807,182,720,240,5387,6734,2513,-2874,-53.3,15.54,85.7,red
+clarke-ga,Clarke County,county,GA,/county/ga/clarke-ga,twoAdultsTwoChildren,modeled,12,7.25,2.13,,dol-state-min-2026,1347,1057,1268,791,183,1478,1267,182,891,297,8761,10951,2513,-6248,-71.3,25.27,139.4,red
+cook-il,Cook County,county,IL,/county/il/cook-il,single,modeled,14,15.4,,,city-ordinances-2026,1256,399,834,281,172,0,845,149,449,150,4535,5669,2669,-1866,-41.1,26.16,68.0,red
+cook-il,Cook County,county,IL,/county/il/cook-il,singleChild,modeled,14,15.4,,,city-ordinances-2026,1484,584,964,761,202,830,1054,149,794,265,7087,8859,2669,-4418,-62.3,40.89,106.2,red
+cook-il,Cook County,county,IL,/county/il/cook-il,twoAdults,modeled,14,15.4,,,city-ordinances-2026,1326,730,964,589,180,0,889,201,794,265,5938,7423,5339,-599,-10.1,17.13,44.5,red
+cook-il,Cook County,county,IL,/county/il/cook-il,twoAdultsTwoChildren,modeled,14,15.4,,,city-ordinances-2026,1484,1165,1397,872,202,1629,1396,201,982,327,9655,12069,5339,-4316,-44.7,27.85,72.3,red
+harris-tx,Harris County,county,TX,/county/tx/harris-tx,single,modeled,14,7.25,2.13,,dol-state-min-2026,1196,380,794,267,164,0,804,142,428,143,4318,5398,1257,-3061,-70.9,24.91,137.4,red
+harris-tx,Harris County,county,TX,/county/tx/harris-tx,singleChild,modeled,14,7.25,2.13,,dol-state-min-2026,1413,556,918,725,192,791,1004,142,756,252,6749,8436,1257,-5492,-81.4,38.94,214.8,red
+harris-tx,Harris County,county,TX,/county/tx/harris-tx,twoAdults,modeled,14,7.25,2.13,,dol-state-min-2026,1263,695,918,561,172,0,846,191,756,252,5654,7068,2513,-3141,-55.5,16.31,90.0,red
+harris-tx,Harris County,county,TX,/county/tx/harris-tx,twoAdultsTwoChildren,modeled,14,7.25,2.13,,dol-state-min-2026,1413,1110,1331,830,192,1551,1330,191,935,312,9195,11494,2513,-6682,-72.7,26.52,146.3,red
+maricopa-az,Maricopa County,county,AZ,/county/az/maricopa-az,single,modeled,14,15.15,12.15,,dol-state-min-2026,1265,401,840,283,173,0,850,150,452,151,4565,5706,2626,-1939,-42.5,26.34,69.5,red
+maricopa-az,Maricopa County,county,AZ,/county/az/maricopa-az,singleChild,modeled,14,15.15,12.15,,dol-state-min-2026,1494,588,971,767,203,836,1061,150,799,266,7135,8919,2626,-4509,-63.2,41.16,108.7,red
+maricopa-az,Maricopa County,county,AZ,/county/az/maricopa-az,twoAdults,modeled,14,15.15,12.15,,dol-state-min-2026,1335,735,971,593,182,0,895,202,799,266,5978,7473,5252,-726,-12.1,17.24,45.5,red
+maricopa-az,Maricopa County,county,AZ,/county/az/maricopa-az,twoAdultsTwoChildren,modeled,14,15.15,12.15,,dol-state-min-2026,1494,1173,1407,878,203,1640,1406,202,989,330,9722,12153,5252,-4470,-46.0,28.04,74.0,red
+los-angeles-ca,Los Angeles County,county,CA,/county/ca/los-angeles-ca,single,modeled,14,18.47,18.47,,city-ordinances-2026,1377,437,914,308,188,0,926,163,493,165,4971,6214,3201,-1770,-35.6,28.68,62.1,red
+los-angeles-ca,Los Angeles County,county,CA,/county/ca/los-angeles-ca,singleChild,modeled,14,18.47,18.47,,city-ordinances-2026,1627,641,1057,835,221,911,1156,163,870,290,7771,9714,3201,-4570,-58.8,44.83,97.1,red
+los-angeles-ca,Los Angeles County,county,CA,/county/ca/los-angeles-ca,twoAdults,modeled,14,18.47,18.47,,city-ordinances-2026,1454,800,1057,645,198,0,974,220,870,290,6508,8135,6403,-105,-1.6,18.77,40.7,red
+los-angeles-ca,Los Angeles County,county,CA,/county/ca/los-angeles-ca,twoAdultsTwoChildren,modeled,14,18.47,18.47,,city-ordinances-2026,1627,1278,1532,956,221,1786,1531,220,1076,359,10586,13233,6403,-4183,-39.5,30.54,66.1,red
+king-wa,King County,county,WA,/county/wa/king-wa,single,modeled,14,17.13,17.13,,dol-state-min-2026,1447,459,961,324,198,0,973,172,518,173,5225,6531,2969,-2256,-43.2,30.14,70.4,red
+king-wa,King County,county,WA,/county/wa/king-wa,singleChild,modeled,14,17.13,17.13,,dol-state-min-2026,1710,673,1111,877,233,957,1215,172,915,305,8168,10210,2969,-5199,-63.6,47.12,110.0,red
+king-wa,King County,county,WA,/county/wa/king-wa,twoAdults,modeled,14,17.13,17.13,,dol-state-min-2026,1528,841,1111,678,208,0,1024,231,915,305,6841,8551,5938,-903,-13.2,19.73,46.1,red
+king-wa,King County,county,WA,/county/wa/king-wa,twoAdultsTwoChildren,modeled,14,17.13,17.13,,dol-state-min-2026,1710,1343,1610,1004,233,1877,1609,231,1131,377,11125,13906,5938,-5187,-46.6,32.09,74.9,red
+miami-dade-fl,Miami-Dade County,county,FL,/county/fl/miami-dade-fl,single,modeled,14,15,11.98,,dol-state-min-2026,1324,420,879,296,181,0,890,157,473,158,4778,5973,2600,-2178,-45.6,27.57,73.5,red
+miami-dade-fl,Miami-Dade County,county,FL,/county/fl/miami-dade-fl,singleChild,modeled,14,15,11.98,,dol-state-min-2026,1564,616,1016,802,213,875,1111,157,837,279,7470,9338,2600,-4870,-65.2,43.10,114.9,red
+miami-dade-fl,Miami-Dade County,county,FL,/county/fl/miami-dade-fl,twoAdults,modeled,14,15,11.98,,dol-state-min-2026,1398,769,1016,620,190,0,937,212,837,279,6258,7823,5200,-1058,-16.9,18.05,48.1,red
+miami-dade-fl,Miami-Dade County,county,FL,/county/fl/miami-dade-fl,twoAdultsTwoChildren,modeled,14,15,11.98,,dol-state-min-2026,1564,1228,1473,918,213,1716,1472,212,1035,345,10176,12720,5200,-4976,-48.9,29.35,78.3,red
+wayne-mi,Wayne County,county,MI,/county/mi/wayne-mi,single,modeled,14,13.73,,,dol-state-min-2026,1139,361,756,255,156,0,766,135,407,136,4111,5139,2380,-1731,-42.1,23.72,69.1,red
+wayne-mi,Wayne County,county,MI,/county/mi/wayne-mi,singleChild,modeled,14,13.73,,,dol-state-min-2026,1345,530,874,690,183,753,955,135,720,240,6425,8031,2380,-4045,-63.0,37.07,108.0,red
+wayne-mi,Wayne County,county,MI,/county/mi/wayne-mi,twoAdults,modeled,14,13.73,,,dol-state-min-2026,1202,662,874,534,163,0,806,182,720,240,5383,6729,4760,-623,-11.6,15.53,45.2,red
+wayne-mi,Wayne County,county,MI,/county/mi/wayne-mi,twoAdultsTwoChildren,modeled,14,13.73,,,dol-state-min-2026,1345,1056,1267,790,183,1476,1266,182,890,297,8752,10940,4760,-3992,-45.6,25.25,73.6,red
+philadelphia-pa,Philadelphia County,county,PA,/county/pa/philadelphia-pa,single,modeled,14,7.25,,,dol-state-min-2026,1214,385,806,271,166,0,816,144,434,145,4381,5476,1257,-3124,-71.3,25.27,139.4,red
+philadelphia-pa,Philadelphia County,county,PA,/county/pa/philadelphia-pa,singleChild,modeled,14,7.25,,,dol-state-min-2026,1434,565,932,736,195,803,1019,144,767,256,6851,8564,1257,-5594,-81.7,39.52,218.1,red
+philadelphia-pa,Philadelphia County,county,PA,/county/pa/philadelphia-pa,twoAdults,modeled,14,7.25,,,dol-state-min-2026,1282,706,932,569,174,0,859,194,767,256,5739,7174,2513,-3226,-56.2,16.55,91.3,red
+philadelphia-pa,Philadelphia County,county,PA,/county/pa/philadelphia-pa,twoAdultsTwoChildren,modeled,14,7.25,,,dol-state-min-2026,1434,1126,1351,842,195,1574,1350,194,949,316,9331,11664,2513,-6818,-73.1,26.92,148.5,red
+travis-tx,Travis County,county,TX,/county/tx/travis-tx,single,modeled,14,7.25,2.13,,dol-state-min-2026,1243,394,825,278,170,0,836,147,445,149,4487,5609,1257,-3230,-72.0,25.89,142.8,red
+travis-tx,Travis County,county,TX,/county/tx/travis-tx,singleChild,modeled,14,7.25,2.13,,dol-state-min-2026,1469,578,954,754,200,822,1043,147,786,262,7015,8769,1257,-5758,-82.1,40.47,223.3,red
+travis-tx,Travis County,county,TX,/county/tx/travis-tx,twoAdults,modeled,14,7.25,2.13,,dol-state-min-2026,1312,723,954,582,178,0,880,199,786,262,5876,7345,2513,-3363,-57.2,16.95,93.5,red
+travis-tx,Travis County,county,TX,/county/tx/travis-tx,twoAdultsTwoChildren,modeled,14,7.25,2.13,,dol-state-min-2026,1469,1153,1383,863,200,1612,1382,199,972,324,9557,11946,2513,-7044,-73.7,27.57,152.1,red
+denver-co,Denver County,county,CO,/county/co/denver-co,single,modeled,14,19.29,16.27,,city-ordinances-2026,1345,427,893,301,184,0,904,160,481,161,4856,6070,3344,-1512,-31.1,28.02,58.1,red
+denver-co,Denver County,county,CO,/county/co/denver-co,singleChild,modeled,14,19.29,16.27,,city-ordinances-2026,1589,626,1033,815,216,889,1129,160,850,283,7590,9488,3344,-4246,-55.9,43.79,90.8,red
+denver-co,Denver County,county,CO,/county/co/denver-co,twoAdults,modeled,14,19.29,16.27,,city-ordinances-2026,1420,782,1033,630,193,0,952,215,850,283,6358,7948,6687,329,5.2,18.34,38.0,yellow
+denver-co,Denver County,county,CO,/county/co/denver-co,twoAdultsTwoChildren,modeled,14,19.29,16.27,,city-ordinances-2026,1589,1248,1496,933,216,1744,1495,215,1051,350,10337,12921,6687,-3650,-35.3,29.82,61.8,red
+hennepin-mn,Hennepin County,county,MN,/county/mn/hennepin-mn,single,modeled,14,11.41,11.41,,dol-state-min-2026,1262,400,838,282,173,0,849,150,451,151,4556,5695,1978,-2578,-56.6,26.28,92.1,red
+hennepin-mn,Hennepin County,county,MN,/county/mn/hennepin-mn,singleChild,modeled,14,11.41,11.41,,dol-state-min-2026,1491,587,969,765,203,835,1059,150,798,266,7123,8904,1978,-5145,-72.2,41.09,144.1,red
+hennepin-mn,Hennepin County,county,MN,/county/mn/hennepin-mn,twoAdults,modeled,14,11.41,11.41,,dol-state-min-2026,1333,734,969,591,181,0,893,202,798,266,5967,7459,3955,-2012,-33.7,17.21,60.3,red
+hennepin-mn,Hennepin County,county,MN,/county/mn/hennepin-mn,twoAdultsTwoChildren,modeled,14,11.41,11.41,,dol-state-min-2026,1491,1171,1404,876,203,1637,1403,202,987,329,9703,12129,3955,-5748,-59.2,27.99,98.1,red
+allegheny-pa,Allegheny County,county,PA,/county/pa/allegheny-pa,single,modeled,14,7.25,,,dol-state-min-2026,1155,367,767,258,158,0,777,137,413,138,4170,5213,1257,-2913,-69.9,24.06,132.7,red
+allegheny-pa,Allegheny County,county,PA,/county/pa/allegheny-pa,singleChild,modeled,14,7.25,,,dol-state-min-2026,1365,537,887,700,186,764,969,137,730,243,6518,8148,1257,-5261,-80.7,37.60,207.5,red
+allegheny-pa,Allegheny County,county,PA,/county/pa/allegheny-pa,twoAdults,modeled,14,7.25,,,dol-state-min-2026,1220,671,887,541,166,0,817,185,730,243,5460,6825,2513,-2947,-54.0,15.75,86.9,red
+allegheny-pa,Allegheny County,county,PA,/county/pa/allegheny-pa,twoAdultsTwoChildren,modeled,14,7.25,,,dol-state-min-2026,1365,1072,1285,802,186,1498,1284,185,903,301,8881,11101,2513,-6368,-71.7,25.62,141.3,red
+multnomah-or,Multnomah County,county,OR,/county/or/multnomah-or,single,modeled,14,16.8,16.8,,dol-state-min-2026,1349,428,895,302,184,0,907,160,482,161,4868,6085,2912,-1956,-40.2,28.08,66.9,red
+multnomah-or,Multnomah County,county,OR,/county/or/multnomah-or,singleChild,modeled,14,16.8,16.8,,dol-state-min-2026,1593,627,1036,818,217,892,1132,160,852,284,7611,9514,2912,-4699,-61.7,43.91,104.5,red
+multnomah-or,Multnomah County,county,OR,/county/or/multnomah-or,twoAdults,modeled,14,16.8,16.8,,dol-state-min-2026,1424,784,1036,632,194,0,954,216,852,284,6376,7970,5824,-552,-8.7,18.39,43.8,red
+multnomah-or,Multnomah County,county,OR,/county/or/multnomah-or,twoAdultsTwoChildren,modeled,14,16.8,16.8,,dol-state-min-2026,1593,1251,1501,936,217,1749,1499,216,1054,351,10367,12959,5824,-4543,-43.8,29.90,71.2,red
+wake-nc,Wake County,county,NC,/county/nc/wake-nc,single,modeled,14,7.25,2.13,,dol-state-min-2026,1196,379,794,267,163,0,804,142,428,143,4316,5395,1257,-3059,-70.9,24.90,137.4,red
+wake-nc,Wake County,county,NC,/county/nc/wake-nc,singleChild,modeled,14,7.25,2.13,,dol-state-min-2026,1413,556,918,725,192,791,1004,142,756,252,6749,8436,1257,-5492,-81.4,38.94,214.8,red
+wake-nc,Wake County,county,NC,/county/nc/wake-nc,twoAdults,modeled,14,7.25,2.13,,dol-state-min-2026,1263,695,918,560,172,0,846,191,756,252,5653,7066,2513,-3140,-55.5,16.31,90.0,red
+wake-nc,Wake County,county,NC,/county/nc/wake-nc,twoAdultsTwoChildren,modeled,14,7.25,2.13,,dol-state-min-2026,1413,1109,1330,830,192,1551,1329,191,935,312,9192,11490,2513,-6679,-72.7,26.52,146.3,red
+davidson-tn,Davidson County,county,TN,/county/tn/davidson-tn,single,modeled,14,7.25,2.13,,dol-state-min-2026,1188,377,788,265,162,0,799,141,425,142,4287,5359,1257,-3030,-70.7,24.73,136.5,red
+davidson-tn,Davidson County,county,TN,/county/tn/davidson-tn,singleChild,modeled,14,7.25,2.13,,dol-state-min-2026,1403,552,912,720,191,785,997,141,751,250,6702,8378,1257,-5445,-81.2,38.67,213.3,red
+davidson-tn,Davidson County,county,TN,/county/tn/davidson-tn,twoAdults,modeled,14,7.25,2.13,,dol-state-min-2026,1254,690,912,557,171,0,840,190,751,250,5615,7019,2513,-3102,-55.2,16.20,89.4,red
+davidson-tn,Davidson County,county,TN,/county/tn/davidson-tn,twoAdultsTwoChildren,modeled,14,7.25,2.13,,dol-state-min-2026,1403,1102,1321,824,191,1540,1320,190,928,309,9128,11410,2513,-6615,-72.5,26.33,145.3,red
+new-york-ny,New York County,county,NY,/county/ny/new-york-ny,single,modeled,15,17,,,dol-state-min-2026,1538,488,1021,344,210,0,1034,182,550,184,5551,6939,2947,-2604,-46.9,32.02,75.4,red
+new-york-ny,New York County,county,NY,/county/ny/new-york-ny,singleChild,modeled,15,17,,,dol-state-min-2026,1817,715,1181,932,247,1017,1290,182,972,324,8677,10846,2947,-5730,-66.0,50.06,117.8,red
+new-york-ny,New York County,county,NY,/county/ny/new-york-ny,twoAdults,modeled,15,17,,,dol-state-min-2026,1624,894,1181,721,221,0,1088,246,972,324,7271,9089,5893,-1378,-18.9,20.97,49.4,red
+new-york-ny,New York County,county,NY,/county/ny/new-york-ny,twoAdultsTwoChildren,modeled,15,17,,,dol-state-min-2026,1817,1427,1711,1067,247,1994,1710,246,1202,401,11822,14778,5893,-5929,-50.1,34.10,80.2,red
+district-of-columbia-dc,District of Columbia,county,DC,/county/dc/district-of-columbia-dc,single,modeled,12,18.4,,,dol-state-min-2026,1327,421,881,297,181,0,892,157,475,159,4790,5988,3189,-1601,-33.4,27.63,60.1,red
+district-of-columbia-dc,District of Columbia,county,DC,/county/dc/district-of-columbia-dc,singleChild,modeled,12,18.4,,,dol-state-min-2026,1568,617,1019,805,213,878,1114,157,839,280,7490,9363,3189,-4301,-57.4,43.21,93.9,red
+district-of-columbia-dc,District of Columbia,county,DC,/county/dc/district-of-columbia-dc,twoAdults,modeled,12,18.4,,,dol-state-min-2026,1401,771,1019,622,191,0,939,212,839,280,6274,7843,6379,105,1.7,18.10,39.3,yellow
+district-of-columbia-dc,District of Columbia,county,DC,/county/dc/district-of-columbia-dc,twoAdultsTwoChildren,modeled,12,18.4,,,dol-state-min-2026,1568,1231,1477,921,213,1721,1476,212,1037,346,10202,12753,6379,-3823,-37.5,29.43,64.0,red
+duluth-ga,Duluth,city,GA,/city/ga/duluth-ga,single,modeled,8,7.25,2.13,13.43,dol-state-min-2026,1542,357,782,258,210,0,916,132,416,139,4752,5940,1257,-3495,-73.6,27.42,151.3,red
+duluth-ga,Duluth,city,GA,/city/ga/duluth-ga,singleChild,modeled,8,7.25,2.13,13.43,dol-state-min-2026,1771,524,905,698,241,935,1171,132,735,245,7357,9196,1257,-6100,-82.9,42.44,234.2,red
+duluth-ga,Duluth,city,GA,/city/ga/duluth-ga,twoAdults,modeled,8,7.25,2.13,13.43,dol-state-min-2026,1615,655,905,541,220,0,957,180,735,245,6053,7566,2513,-3540,-58.5,17.46,96.3,red
+duluth-ga,Duluth,city,GA,/city/ga/duluth-ga,twoAdultsTwoChildren,modeled,8,7.25,2.13,13.43,dol-state-min-2026,1771,1046,1312,800,241,1826,1534,180,909,303,9922,12403,2513,-7409,-74.7,28.62,157.9,red
+lawrenceville-ga,Lawrenceville,city,GA,/city/ga/lawrenceville-ga,single,modeled,10,7.25,2.13,,dol-state-min-2026,1312,416,871,293,179,0,882,156,469,157,4735,5919,1257,-3478,-73.5,27.32,150.7,red
+lawrenceville-ga,Lawrenceville,city,GA,/city/ga/lawrenceville-ga,singleChild,modeled,10,7.25,2.13,,dol-state-min-2026,1551,611,1008,796,211,868,1101,156,829,276,7407,9259,1257,-6150,-83.0,42.73,235.8,red
+lawrenceville-ga,Lawrenceville,city,GA,/city/ga/lawrenceville-ga,twoAdults,modeled,10,7.25,2.13,,dol-state-min-2026,1386,763,1008,615,188,0,929,210,829,276,6204,7755,2513,-3691,-59.5,17.90,98.7,red
+lawrenceville-ga,Lawrenceville,city,GA,/city/ga/lawrenceville-ga,twoAdultsTwoChildren,modeled,10,7.25,2.13,,dol-state-min-2026,1551,1218,1460,911,211,1702,1459,210,1026,342,10090,12613,2513,-7577,-75.1,29.11,160.6,red
+atlanta-ga,Atlanta,city,GA,/city/ga/atlanta-ga,single,modeled,10,7.25,2.13,,dol-state-min-2026,1305,414,866,292,178,0,877,155,467,156,4710,5888,1257,-3453,-73.3,27.17,149.9,red
+atlanta-ga,Atlanta,city,GA,/city/ga/atlanta-ga,singleChild,modeled,10,7.25,2.13,,dol-state-min-2026,1542,607,1002,791,210,863,1095,155,825,275,7365,9206,1257,-6108,-82.9,42.49,234.4,red
+atlanta-ga,Atlanta,city,GA,/city/ga/atlanta-ga,twoAdults,modeled,10,7.25,2.13,,dol-state-min-2026,1378,758,1002,611,187,0,923,209,825,275,6168,7710,2513,-3655,-59.3,17.79,98.2,red
+atlanta-ga,Atlanta,city,GA,/city/ga/atlanta-ga,twoAdultsTwoChildren,modeled,10,7.25,2.13,,dol-state-min-2026,1542,1211,1452,905,210,1692,1451,209,1020,340,10032,12540,2513,-7519,-74.9,28.94,159.7,red
+decatur-ga,Decatur,city,GA,/city/ga/decatur-ga,single,modeled,11,7.25,2.13,,dol-state-min-2026,1281,406,850,286,175,0,861,152,458,153,4622,5778,1257,-3365,-72.8,26.67,147.1,red
+decatur-ga,Decatur,city,GA,/city/ga/decatur-ga,singleChild,modeled,11,7.25,2.13,,dol-state-min-2026,1514,596,984,777,206,847,1075,152,810,270,7231,9039,1257,-5974,-82.6,41.72,230.2,red
+decatur-ga,Decatur,city,GA,/city/ga/decatur-ga,twoAdults,modeled,11,7.25,2.13,,dol-state-min-2026,1353,745,984,600,184,0,907,205,810,270,6058,7573,2513,-3545,-58.5,17.47,96.4,red
+decatur-ga,Decatur,city,GA,/city/ga/decatur-ga,twoAdultsTwoChildren,modeled,11,7.25,2.13,,dol-state-min-2026,1514,1189,1425,889,206,1661,1424,205,1001,334,9848,12310,2513,-7335,-74.5,28.41,156.7,red
+marietta-ga,Marietta,city,GA,/city/ga/marietta-ga,single,modeled,11,7.25,2.13,,dol-state-min-2026,1304,414,865,291,178,0,877,155,466,156,4706,5883,1257,-3449,-73.3,27.15,149.8,red
+marietta-ga,Marietta,city,GA,/city/ga/marietta-ga,singleChild,modeled,11,7.25,2.13,,dol-state-min-2026,1540,607,1001,790,210,862,1094,155,824,275,7358,9198,1257,-6101,-82.9,42.45,234.2,red
+marietta-ga,Marietta,city,GA,/city/ga/marietta-ga,twoAdults,modeled,11,7.25,2.13,,dol-state-min-2026,1377,758,1001,611,187,0,923,209,824,275,6165,7706,2513,-3652,-59.2,17.78,98.1,red
+marietta-ga,Marietta,city,GA,/city/ga/marietta-ga,twoAdultsTwoChildren,modeled,11,7.25,2.13,,dol-state-min-2026,1540,1210,1451,905,210,1691,1450,209,1019,340,10025,12531,2513,-7512,-74.9,28.92,159.5,red
+savannah-ga,Savannah,city,GA,/city/ga/savannah-ga,single,modeled,12,7.25,2.13,,dol-state-min-2026,1198,380,795,268,164,0,806,142,429,143,4325,5406,1257,-3068,-70.9,24.95,137.7,red
+savannah-ga,Savannah,city,GA,/city/ga/savannah-ga,singleChild,modeled,12,7.25,2.13,,dol-state-min-2026,1415,557,920,726,193,792,1005,142,757,252,6759,8449,1257,-5502,-81.4,38.99,215.1,red
+savannah-ga,Savannah,city,GA,/city/ga/savannah-ga,twoAdults,modeled,12,7.25,2.13,,dol-state-min-2026,1265,696,920,561,172,0,848,192,757,252,5663,7079,2513,-3150,-55.6,16.34,90.1,red
+savannah-ga,Savannah,city,GA,/city/ga/savannah-ga,twoAdultsTwoChildren,modeled,12,7.25,2.13,,dol-state-min-2026,1415,1112,1333,831,193,1554,1332,192,936,312,9210,11513,2513,-6697,-72.7,26.57,146.6,red
+athens-ga,Athens,city,GA,/city/ga/athens-ga,single,modeled,12,7.25,2.13,,dol-state-min-2026,1151,365,764,257,157,0,774,137,412,138,4155,5194,1257,-2898,-69.8,23.97,132.3,red
+athens-ga,Athens,city,GA,/city/ga/athens-ga,singleChild,modeled,12,7.25,2.13,,dol-state-min-2026,1360,535,884,698,185,761,966,137,728,243,6497,8121,1257,-5240,-80.7,37.48,206.8,red
+athens-ga,Athens,city,GA,/city/ga/athens-ga,twoAdults,modeled,12,7.25,2.13,,dol-state-min-2026,1215,669,884,539,165,0,815,184,728,243,5442,6803,2513,-2929,-53.8,15.70,86.6,red
+athens-ga,Athens,city,GA,/city/ga/athens-ga,twoAdultsTwoChildren,modeled,12,7.25,2.13,,dol-state-min-2026,1360,1068,1281,799,185,1493,1280,184,900,300,8850,11063,2513,-6337,-71.6,25.53,140.8,red
+chicago-il,Chicago,city,IL,/city/il/chicago-il,single,modeled,14,17.05,12.96,,city-ordinances-2026,1281,406,850,286,175,0,861,152,458,153,4622,5778,2955,-1667,-36.1,26.67,62.6,red
+chicago-il,Chicago,city,IL,/city/il/chicago-il,singleChild,modeled,14,17.05,12.96,,city-ordinances-2026,1514,596,984,777,206,847,1075,152,810,270,7231,9039,2955,-4276,-59.1,41.72,97.9,red
+chicago-il,Chicago,city,IL,/city/il/chicago-il,twoAdults,modeled,14,17.05,12.96,,city-ordinances-2026,1353,745,984,600,184,0,907,205,810,270,6058,7573,5911,-147,-2.4,17.47,41.0,red
+chicago-il,Chicago,city,IL,/city/il/chicago-il,twoAdultsTwoChildren,modeled,14,17.05,12.96,,city-ordinances-2026,1514,1189,1425,889,206,1661,1424,205,1001,334,9848,12310,5911,-3937,-40.0,28.41,66.6,red
+houston-tx,Houston,city,TX,/city/tx/houston-tx,single,modeled,14,7.25,2.13,,dol-state-min-2026,1208,383,802,270,165,0,812,143,432,144,4359,5449,1257,-3102,-71.2,25.15,138.7,red
+houston-tx,Houston,city,TX,/city/tx/houston-tx,singleChild,modeled,14,7.25,2.13,,dol-state-min-2026,1427,562,928,732,194,799,1014,143,763,254,6816,8520,1257,-5559,-81.6,39.32,217.0,red
+houston-tx,Houston,city,TX,/city/tx/houston-tx,twoAdults,modeled,14,7.25,2.13,,dol-state-min-2026,1276,702,928,566,173,0,855,193,763,254,5710,7138,2513,-3197,-56.0,16.47,90.9,red
+houston-tx,Houston,city,TX,/city/tx/houston-tx,twoAdultsTwoChildren,modeled,14,7.25,2.13,,dol-state-min-2026,1427,1121,1344,838,194,1566,1343,193,944,315,9285,11606,2513,-6772,-72.9,26.78,147.8,red
+phoenix-az,Phoenix,city,AZ,/city/az/phoenix-az,single,modeled,14,15.15,12.15,,dol-state-min-2026,1277,405,848,286,175,0,859,152,457,153,4612,5765,2626,-1986,-43.1,26.61,70.3,red
+phoenix-az,Phoenix,city,AZ,/city/az/phoenix-az,singleChild,modeled,14,15.15,12.15,,dol-state-min-2026,1509,594,981,774,205,845,1072,152,807,269,7208,9010,2626,-4582,-63.6,41.58,109.8,red
+phoenix-az,Phoenix,city,AZ,/city/az/phoenix-az,twoAdults,modeled,14,15.15,12.15,,dol-state-min-2026,1349,743,981,599,183,0,904,204,807,269,6039,7549,5252,-787,-13.0,17.42,46.0,red
+phoenix-az,Phoenix,city,AZ,/city/az/phoenix-az,twoAdultsTwoChildren,modeled,14,15.15,12.15,,dol-state-min-2026,1509,1185,1421,886,205,1656,1420,204,998,333,9817,12271,5252,-4565,-46.5,28.32,74.8,red
+los-angeles-ca-city,Los Angeles,city,CA,/city/ca/los-angeles-ca,single,modeled,14,18.42,18.42,,city-ordinances-2026,1405,446,932,314,192,0,944,167,502,168,5070,6338,3193,-1877,-37.0,29.25,63.5,red
+los-angeles-ca-city,Los Angeles,city,CA,/city/ca/los-angeles-ca,singleChild,modeled,14,18.42,18.42,,city-ordinances-2026,1659,653,1078,851,226,929,1179,167,888,296,7926,9908,3193,-4733,-59.7,45.73,99.3,red
+los-angeles-ca-city,Los Angeles,city,CA,/city/ca/los-angeles-ca,twoAdults,modeled,14,18.42,18.42,,city-ordinances-2026,1483,816,1078,658,202,0,994,225,888,296,6640,8300,6386,-254,-3.8,19.15,41.6,red
+los-angeles-ca-city,Los Angeles,city,CA,/city/ca/los-angeles-ca,twoAdultsTwoChildren,modeled,14,18.42,18.42,,city-ordinances-2026,1659,1303,1563,975,226,1821,1562,225,1098,366,10798,13498,6386,-4412,-40.9,31.15,67.6,red
+seattle-wa,Seattle,city,WA,/city/wa/seattle-wa,single,modeled,14,21.3,21.3,,city-ordinances-2026,1476,468,980,330,202,0,993,175,528,176,5328,6660,3692,-1636,-30.7,30.74,57.7,red
+seattle-wa,Seattle,city,WA,/city/wa/seattle-wa,singleChild,modeled,14,21.3,21.3,,city-ordinances-2026,1744,687,1134,895,237,976,1239,175,933,311,8331,10414,3692,-4639,-55.7,48.06,90.3,red
+seattle-wa,Seattle,city,WA,/city/wa/seattle-wa,twoAdults,modeled,14,21.3,21.3,,city-ordinances-2026,1559,858,1134,692,212,0,1045,236,933,311,6980,8725,7384,404,5.8,20.13,37.8,yellow
+seattle-wa,Seattle,city,WA,/city/wa/seattle-wa,twoAdultsTwoChildren,modeled,14,21.3,21.3,,city-ordinances-2026,1744,1370,1643,1024,237,1914,1641,236,1154,385,11348,14185,7384,-3964,-34.9,32.73,61.5,red
+miami-fl,Miami,city,FL,/city/fl/miami-fl,single,modeled,14,15,11.98,,dol-state-min-2026,1350,428,896,302,185,0,908,160,483,161,4873,6091,2600,-2273,-46.6,28.11,75.0,red
+miami-fl,Miami,city,FL,/city/fl/miami-fl,singleChild,modeled,14,15,11.98,,dol-state-min-2026,1595,628,1037,818,217,893,1133,160,853,284,7618,9523,2600,-5018,-65.9,43.95,117.2,red
+miami-fl,Miami,city,FL,/city/fl/miami-fl,twoAdults,modeled,14,15,11.98,,dol-state-min-2026,1426,785,1037,633,194,0,955,216,853,284,6383,7979,5200,-1183,-18.5,18.41,49.1,red
+miami-fl,Miami,city,FL,/city/fl/miami-fl,twoAdultsTwoChildren,modeled,14,15,11.98,,dol-state-min-2026,1595,1253,1502,937,217,1751,1501,216,1055,352,10379,12974,5200,-5179,-49.9,29.94,79.8,red
+detroit-mi,Detroit,city,MI,/city/mi/detroit-mi,single,modeled,14,13.73,,,dol-state-min-2026,1150,365,763,257,157,0,773,136,411,137,4149,5186,2380,-1769,-42.6,23.94,69.7,red
+detroit-mi,Detroit,city,MI,/city/mi/detroit-mi,singleChild,modeled,14,13.73,,,dol-state-min-2026,1359,535,883,697,185,760,965,136,727,242,6489,8111,2380,-4109,-63.3,37.44,109.1,red
+detroit-mi,Detroit,city,MI,/city/mi/detroit-mi,twoAdults,modeled,14,13.73,,,dol-state-min-2026,1214,668,883,539,165,0,814,184,727,242,5436,6795,4760,-676,-12.4,15.68,45.7,red
+detroit-mi,Detroit,city,MI,/city/mi/detroit-mi,twoAdultsTwoChildren,modeled,14,13.73,,,dol-state-min-2026,1359,1067,1279,798,185,1491,1278,184,899,300,8840,11050,4760,-4080,-46.2,25.50,74.3,red
+philadelphia-pa-city,Philadelphia,city,PA,/city/pa/philadelphia-pa,single,modeled,14,7.25,,,dol-state-min-2026,1226,389,814,274,168,0,824,145,439,147,4426,5533,1257,-3169,-71.6,25.53,140.9,red
+philadelphia-pa-city,Philadelphia,city,PA,/city/pa/philadelphia-pa,singleChild,modeled,14,7.25,,,dol-state-min-2026,1449,570,942,743,197,811,1029,145,775,258,6919,8649,1257,-5662,-81.8,39.92,220.2,red
+philadelphia-pa-city,Philadelphia,city,PA,/city/pa/philadelphia-pa,twoAdults,modeled,14,7.25,,,dol-state-min-2026,1295,713,942,575,176,0,868,196,775,258,5798,7248,2513,-3285,-56.7,16.72,92.3,red
+philadelphia-pa-city,Philadelphia,city,PA,/city/pa/philadelphia-pa,twoAdultsTwoChildren,modeled,14,7.25,,,dol-state-min-2026,1449,1138,1364,851,197,1590,1363,196,958,319,9425,11781,2513,-6912,-73.3,27.19,150.0,red
+austin-tx,Austin,city,TX,/city/tx/austin-tx,single,modeled,14,7.25,2.13,,dol-state-min-2026,1268,402,842,283,173,0,853,150,454,152,4577,5721,1257,-3320,-72.5,26.41,145.7,red
+austin-tx,Austin,city,TX,/city/tx/austin-tx,singleChild,modeled,14,7.25,2.13,,dol-state-min-2026,1498,590,974,769,204,838,1064,150,801,267,7155,8944,1257,-5898,-82.4,41.28,227.7,red
+austin-tx,Austin,city,TX,/city/tx/austin-tx,twoAdults,modeled,14,7.25,2.13,,dol-state-min-2026,1339,737,974,594,182,0,897,203,801,267,5994,7493,2513,-3481,-58.1,17.29,95.4,red
+austin-tx,Austin,city,TX,/city/tx/austin-tx,twoAdultsTwoChildren,modeled,14,7.25,2.13,,dol-state-min-2026,1498,1176,1411,880,204,1644,1410,203,991,330,9747,12184,2513,-7234,-74.2,28.12,155.1,red
+denver-co-city,Denver,city,CO,/city/co/denver-co,single,modeled,14,19.29,16.27,,city-ordinances-2026,1358,431,902,304,186,0,913,161,486,162,4903,6129,3344,-1559,-31.8,28.29,58.7,red
+denver-co-city,Denver,city,CO,/city/co/denver-co,singleChild,modeled,14,19.29,16.27,,city-ordinances-2026,1605,632,1043,823,218,898,1140,161,858,286,7664,9580,3344,-4320,-56.4,44.22,91.7,red
+denver-co-city,Denver,city,CO,/city/co/denver-co,twoAdults,modeled,14,19.29,16.27,,city-ordinances-2026,1434,789,1043,636,195,0,961,217,858,286,6419,8024,6687,268,4.2,18.52,38.4,yellow
+denver-co-city,Denver,city,CO,/city/co/denver-co,twoAdultsTwoChildren,modeled,14,19.29,16.27,,city-ordinances-2026,1605,1260,1511,942,218,1761,1510,217,1062,354,10440,13050,6687,-3753,-35.9,30.12,62.4,red
+minneapolis-mn,Minneapolis,city,MN,/city/mn/minneapolis-mn,single,modeled,14,16.37,16.37,,city-ordinances-2026,1287,408,855,288,176,0,866,153,461,154,4648,5810,2837,-1811,-39.0,26.82,65.5,red
+minneapolis-mn,Minneapolis,city,MN,/city/mn/minneapolis-mn,singleChild,modeled,14,16.37,16.37,,city-ordinances-2026,1521,599,989,780,207,851,1080,153,814,271,7265,9081,2837,-4428,-60.9,41.91,102.4,red
+minneapolis-mn,Minneapolis,city,MN,/city/mn/minneapolis-mn,twoAdults,modeled,14,16.37,16.37,,city-ordinances-2026,1359,748,989,603,185,0,911,206,814,271,6086,7608,5675,-411,-6.8,17.56,42.9,red
+minneapolis-mn,Minneapolis,city,MN,/city/mn/minneapolis-mn,twoAdultsTwoChildren,modeled,14,16.37,16.37,,city-ordinances-2026,1521,1194,1432,893,207,1669,1431,206,1006,335,9894,12368,5675,-4219,-42.6,28.54,69.7,red
+pittsburgh-pa,Pittsburgh,city,PA,/city/pa/pittsburgh-pa,single,modeled,14,7.25,,,dol-state-min-2026,1167,370,774,261,160,0,784,138,417,139,4210,5263,1257,-2953,-70.2,24.29,134.0,red
+pittsburgh-pa,Pittsburgh,city,PA,/city/pa/pittsburgh-pa,singleChild,modeled,14,7.25,,,dol-state-min-2026,1378,543,896,707,188,771,979,138,737,246,6583,8229,1257,-5326,-80.9,37.98,209.5,red
+pittsburgh-pa,Pittsburgh,city,PA,/city/pa/pittsburgh-pa,twoAdults,modeled,14,7.25,,,dol-state-min-2026,1232,678,896,547,168,0,826,187,737,246,5517,6896,2513,-3004,-54.4,15.91,87.8,red
+pittsburgh-pa,Pittsburgh,city,PA,/city/pa/pittsburgh-pa,twoAdultsTwoChildren,modeled,14,7.25,,,dol-state-min-2026,1378,1082,1298,810,188,1513,1297,187,912,304,8969,11211,2513,-6456,-72.0,25.87,142.7,red
+portland-or,Portland,city,OR,/city/or/portland-or,single,modeled,14,16.8,16.8,,dol-state-min-2026,1376,436,913,308,188,0,925,163,492,164,4965,6206,2912,-2053,-41.3,28.64,68.2,red
+portland-or,Portland,city,OR,/city/or/portland-or,singleChild,modeled,14,16.8,16.8,,dol-state-min-2026,1625,640,1056,834,221,910,1154,163,869,290,7762,9703,2912,-4850,-62.5,44.78,106.6,red
+portland-or,Portland,city,OR,/city/or/portland-or,twoAdults,modeled,14,16.8,16.8,,dol-state-min-2026,1453,800,1056,645,198,0,973,220,869,290,6504,8130,5824,-680,-10.5,18.76,44.7,red
+portland-or,Portland,city,OR,/city/or/portland-or,twoAdultsTwoChildren,modeled,14,16.8,16.8,,dol-state-min-2026,1625,1276,1531,955,221,1784,1529,220,1075,358,10574,13218,5824,-4750,-44.9,30.50,72.6,red
+raleigh-nc,Raleigh,city,NC,/city/nc/raleigh-nc,single,modeled,14,7.25,2.13,,dol-state-min-2026,1220,387,810,273,167,0,820,145,436,146,4404,5505,1257,-3147,-71.5,25.41,140.2,red
+raleigh-nc,Raleigh,city,NC,/city/nc/raleigh-nc,singleChild,modeled,14,7.25,2.13,,dol-state-min-2026,1441,567,937,739,196,806,1024,145,771,257,6883,8604,1257,-5626,-81.7,39.71,219.1,red
+raleigh-nc,Raleigh,city,NC,/city/nc/raleigh-nc,twoAdults,modeled,14,7.25,2.13,,dol-state-min-2026,1288,709,937,572,175,0,863,195,771,257,5767,7209,2513,-3254,-56.4,16.64,91.8,red
+raleigh-nc,Raleigh,city,NC,/city/nc/raleigh-nc,twoAdultsTwoChildren,modeled,14,7.25,2.13,,dol-state-min-2026,1441,1132,1357,846,196,1582,1356,195,953,318,9376,11720,2513,-6863,-73.2,27.05,149.2,red
+nashville-tn,Nashville,city,TN,/city/tn/nashville-tn,single,modeled,14,7.25,2.13,,dol-state-min-2026,1211,384,804,271,166,0,814,144,433,145,4372,5465,1257,-3115,-71.3,25.22,139.2,red
+nashville-tn,Nashville,city,TN,/city/tn/nashville-tn,singleChild,modeled,14,7.25,2.13,,dol-state-min-2026,1431,563,930,734,195,801,1017,144,766,255,6836,8545,1257,-5579,-81.6,39.44,217.6,red
+nashville-tn,Nashville,city,TN,/city/tn/nashville-tn,twoAdults,modeled,14,7.25,2.13,,dol-state-min-2026,1279,704,930,568,174,0,857,194,766,255,5727,7159,2513,-3214,-56.1,16.52,91.1,red
+nashville-tn,Nashville,city,TN,/city/tn/nashville-tn,twoAdultsTwoChildren,modeled,14,7.25,2.13,,dol-state-min-2026,1431,1124,1348,841,195,1571,1347,194,947,316,9314,11643,2513,-6801,-73.0,26.87,148.2,red
+new-york-ny-city,New York,city,NY,/city/ny/new-york-ny,single,modeled,15,17,,,dol-state-min-2026,1568,498,1041,351,214,0,1055,186,561,187,5661,7076,2947,-2714,-47.9,32.66,76.8,red
+new-york-ny-city,New York,city,NY,/city/ny/new-york-ny,singleChild,modeled,15,17,,,dol-state-min-2026,1853,730,1204,951,252,1037,1316,186,991,330,8850,11063,2947,-5903,-66.7,51.06,120.1,red
+new-york-ny-city,New York,city,NY,/city/ny/new-york-ny,twoAdults,modeled,15,17,,,dol-state-min-2026,1656,912,1204,735,225,0,1110,251,991,330,7414,9268,5893,-1521,-20.5,21.39,50.3,red
+new-york-ny-city,New York,city,NY,/city/ny/new-york-ny,twoAdultsTwoChildren,modeled,15,17,,,dol-state-min-2026,1853,1455,1745,1088,252,2034,1744,251,1226,409,12057,15071,5893,-6164,-51.1,34.78,81.8,red
+washington-dc,Washington,city,DC,/city/dc/washington-dc,single,modeled,12,18.4,,,dol-state-min-2026,1341,425,890,300,183,0,901,159,479,160,4838,6048,3189,-1649,-34.1,27.91,60.7,red
+washington-dc,Washington,city,DC,/city/dc/washington-dc,singleChild,modeled,12,18.4,,,dol-state-min-2026,1584,624,1029,813,216,886,1125,159,847,282,7565,9456,3189,-4376,-57.8,43.64,94.9,red
+washington-dc,Washington,city,DC,/city/dc/washington-dc,twoAdults,modeled,12,18.4,,,dol-state-min-2026,1415,779,1029,628,192,0,949,214,847,282,6335,7919,6379,44,0.7,18.27,39.7,yellow
+washington-dc,Washington,city,DC,/city/dc/washington-dc,twoAdultsTwoChildren,modeled,12,18.4,,,dol-state-min-2026,1584,1244,1492,930,216,1738,1490,214,1048,349,10305,12881,6379,-3926,-38.1,29.73,64.6,red

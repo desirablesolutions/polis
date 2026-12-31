@@ -1,0 +1,19 @@
+---
+// Screen (v0.5.0): single-file page body. Route/title/Layout are owned by
+// src/routes/registry.ts + src/pages/[...path].astro — do not add <Layout> here.
+import { Compass } from 'lucide-react';
+import { accent, btnPrimary, card, eyebrow, faint, h1, hero, lead } from '../components/tokens';
+---
+  <section class={`${hero} items-start`}>
+    <p class={eyebrow}>404</p>
+    <h1 class={h1}>Outside the <em class={accent}>agora.</em></h1>
+    <p class={lead}>That route does not exist yet. The feed does.</p>
+  </section>
+  <section class={`${card} mt-3 flex flex-col items-center gap-3 p-8 text-center`}>
+    <Compass size={22} strokeWidth={1.75} className={faint} />
+    <p class={lead}>Try the feed, the structure atlas, or search with the palette in the sidebar.</p>
+    <span class="flex flex-wrap justify-center gap-2">
+      <a class={btnPrimary} href="/">Back to POLIS</a>
+      <a class={btnPrimary} href="/structure">Structure atlas</a>
+    </span>
+  </section>

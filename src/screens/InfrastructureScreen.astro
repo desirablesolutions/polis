@@ -1,0 +1,12 @@
+---
+import InfrastructureTree from '../components/InfrastructureTree';
+const props: any = Astro.props ?? {};
+const params: any = props.params ?? props ?? {};
+const slug: string | undefined = params.slug ?? params.id ?? params.source ?? props.slug;
+---
+<section class="flex flex-col gap-2 pb-1 pt-1">
+  <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-polis-gold">Infrastructure · grand tree</p>
+  <h1 class="text-[27px] font-semibold leading-[1.06] tracking-[-0.02em]">Fifteen sectors, <em class="font-serif italic font-normal text-polis-rose">one tree.</em></h1>
+  <p class="text-[13.5px] leading-[1.55] text-polis-muted">Recursive infrastructure trees with icon emblems, Gwinnett/Duluth entities mapped, and a schema any municipality can instantiate.</p>
+</section>
+<InfrastructureTree client:load />

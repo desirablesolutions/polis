@@ -1,0 +1,945 @@
+{
+  "note": "Sourced public-record rows 2021-2026. Vote outcomes are chamber totals; see sourceUrl for bill/record detail. Local rows cite county/city releases and reference pages where primary minutes are PDFs.",
+  "records": [
+    {
+      "officialSlug": "chuck-schumer",
+      "date": "2021-03-06",
+      "body": "U.S. Senate",
+      "action": "Led passage of American Rescue Plan Act (H.R.1319) COVID relief",
+      "position": "support",
+      "outcome": "Passed Senate 50-49; signed 2021-03-11",
+      "topic": "healthcare",
+      "sourceUrl": "https://www.congress.gov/bill/117th-congress/house-bill/1319"
+    },
+    {
+      "officialSlug": "chuck-schumer",
+      "date": "2021-08-10",
+      "body": "U.S. Senate",
+      "action": "Voted for Infrastructure Investment and Jobs Act (H.R.3684)",
+      "position": "vote-yes",
+      "outcome": "Passed Senate 69-30; signed 2021-11-15",
+      "topic": "infrastructure",
+      "sourceUrl": "https://www.congress.gov/bill/117th-congress/house-bill/3684"
+    },
+    {
+      "officialSlug": "chuck-schumer",
+      "date": "2022-08-07",
+      "body": "U.S. Senate",
+      "action": "Led passage of Inflation Reduction Act (H.R.5376) climate/health/tax package",
+      "position": "support",
+      "outcome": "Passed Senate 51-50; signed 2022-08-16",
+      "topic": "climate",
+      "sourceUrl": "https://www.congress.gov/bill/117th-congress/house-bill/5376"
+    },
+    {
+      "officialSlug": "chuck-schumer",
+      "date": "2024-04-23",
+      "body": "U.S. Senate",
+      "action": "Voted for Ukraine/Israel/Taiwan supplemental aid (H.R.815)",
+      "position": "vote-yes",
+      "outcome": "Passed Senate 79-18; signed 2024-04-24",
+      "topic": "foreign-policy",
+      "sourceUrl": "https://www.congress.gov/bill/118th-congress/house-bill/815"
+    },
+    {
+      "officialSlug": "chuck-schumer",
+      "date": "2025-07-01",
+      "body": "U.S. Senate",
+      "action": "Voted against One Big Beautiful Bill Act (H.R.1) tax/spending package",
+      "position": "vote-no",
+      "outcome": "Passed Senate 51-50 despite opposition; signed 2025-07-04",
+      "topic": "budget",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1"
+    },
+    {
+      "officialSlug": "chuck-schumer",
+      "date": "2026-12-16",
+      "body": "U.S. Senate Democratic Caucus",
+      "action": "Announced Senate Democratic committee chairs for 120th Congress (e.g. Sherrod Brown, Agriculture; Elizabeth Warren, Banking; Bernie Sanders, HELP)",
+      "position": "statement",
+      "outcome": "Chairs take gavels 2027-01-03 with 56-44 Democratic majority",
+      "topic": "accountability",
+      "sourceUrl": "https://www.democrats.senate.gov/newsroom/press-releases/leader-schumer-announces-committee-chairmanships-for-the-120th-congress"
+    },
+    {
+      "officialSlug": "hakeem-jeffries",
+      "date": "2021-03-10",
+      "body": "U.S. House",
+      "action": "Voted for American Rescue Plan Act (H.R.1319)",
+      "position": "vote-yes",
+      "outcome": "Passed House 220-211; signed 2021-03-11",
+      "topic": "healthcare",
+      "sourceUrl": "https://www.congress.gov/bill/117th-congress/house-bill/1319"
+    },
+    {
+      "officialSlug": "hakeem-jeffries",
+      "date": "2021-11-05",
+      "body": "U.S. House",
+      "action": "Voted for Infrastructure Investment and Jobs Act (H.R.3684)",
+      "position": "vote-yes",
+      "outcome": "Passed House 228-206; signed 2021-11-15",
+      "topic": "infrastructure",
+      "sourceUrl": "https://www.congress.gov/bill/117th-congress/house-bill/3684"
+    },
+    {
+      "officialSlug": "hakeem-jeffries",
+      "date": "2022-08-12",
+      "body": "U.S. House",
+      "action": "Voted for Inflation Reduction Act (H.R.5376)",
+      "position": "vote-yes",
+      "outcome": "Passed House 220-207; signed 2022-08-16",
+      "topic": "climate",
+      "sourceUrl": "https://www.congress.gov/bill/117th-congress/house-bill/5376"
+    },
+    {
+      "officialSlug": "hakeem-jeffries",
+      "date": "2025-07-03",
+      "body": "U.S. House",
+      "action": "Led Democratic opposition to One Big Beautiful Bill Act (H.R.1)",
+      "position": "vote-no",
+      "outcome": "Passed House 218-214 despite opposition",
+      "topic": "budget",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1"
+    },
+    {
+      "officialSlug": "hakeem-jeffries",
+      "date": "2026-12-10",
+      "body": "House Democratic Caucus",
+      "action": "As Speaker-designate, announced incoming House committee chairs for 120th Congress (Morelle, Boyle, McGovern et al.)",
+      "position": "statement",
+      "outcome": "Caucus ratified selections; Speaker vote 2027-01-03",
+      "topic": "accountability",
+      "sourceUrl": "https://jeffries.house.gov/2026/page/2/"
+    },
+    {
+      "officialSlug": "alexandria-ocasio-cortez",
+      "date": "2021-02-18",
+      "body": "U.S. House",
+      "action": "Reintroduced Green New Deal resolution with Sen. Markey",
+      "position": "author",
+      "outcome": "Resolution; no floor passage",
+      "topic": "climate",
+      "sourceUrl": "https://www.congress.gov/bill/117th-congress/house-resolution/332"
+    },
+    {
+      "officialSlug": "alexandria-ocasio-cortez",
+      "date": "2021-11-05",
+      "body": "U.S. House",
+      "action": "Voted against Infrastructure Investment and Jobs Act, citing dropped Build Back Better commitments",
+      "position": "vote-no",
+      "outcome": "Passed House 228-206",
+      "topic": "infrastructure",
+      "sourceUrl": "https://www.congress.gov/bill/117th-congress/house-bill/3684"
+    },
+    {
+      "officialSlug": "alexandria-ocasio-cortez",
+      "date": "2022-08-12",
+      "body": "U.S. House",
+      "action": "Voted for Inflation Reduction Act (H.R.5376)",
+      "position": "vote-yes",
+      "outcome": "Passed House 220-207; signed 2022-08-16",
+      "topic": "climate",
+      "sourceUrl": "https://www.congress.gov/bill/117th-congress/house-bill/5376"
+    },
+    {
+      "officialSlug": "alexandria-ocasio-cortez",
+      "date": "2024-04-20",
+      "body": "U.S. House",
+      "action": "Voted against Israel security supplemental (H.R.8034), for Ukraine aid",
+      "position": "vote-no",
+      "outcome": "Israel aid passed House 366-58",
+      "topic": "foreign-policy",
+      "sourceUrl": "https://www.congress.gov/bill/118th-congress/house-bill/8034"
+    },
+    {
+      "officialSlug": "alexandria-ocasio-cortez",
+      "date": "2025-07-03",
+      "body": "U.S. House",
+      "action": "Voted against One Big Beautiful Bill Act (H.R.1)",
+      "position": "vote-no",
+      "outcome": "Passed House 218-214",
+      "topic": "budget",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1"
+    },
+    {
+      "officialSlug": "bernie-sanders",
+      "date": "2021-03-06",
+      "body": "U.S. Senate",
+      "action": "As Budget Chair, shepherded American Rescue Plan (H.R.1319); minimum-wage provision ruled out of order",
+      "position": "support",
+      "outcome": "Passed Senate 50-49; signed 2021-03-11",
+      "topic": "labor",
+      "sourceUrl": "https://www.congress.gov/bill/117th-congress/house-bill/1319"
+    },
+    {
+      "officialSlug": "bernie-sanders",
+      "date": "2021-08-10",
+      "body": "U.S. Senate",
+      "action": "Voted for Infrastructure Investment and Jobs Act (H.R.3684)",
+      "position": "vote-yes",
+      "outcome": "Passed Senate 69-30",
+      "topic": "infrastructure",
+      "sourceUrl": "https://www.congress.gov/bill/117th-congress/house-bill/3684"
+    },
+    {
+      "officialSlug": "bernie-sanders",
+      "date": "2022-08-07",
+      "body": "U.S. Senate",
+      "action": "Voted for Inflation Reduction Act after offering strengthening amendments",
+      "position": "vote-yes",
+      "outcome": "Passed Senate 51-50; signed 2022-08-16",
+      "topic": "climate",
+      "sourceUrl": "https://www.congress.gov/bill/117th-congress/house-bill/5376"
+    },
+    {
+      "officialSlug": "bernie-sanders",
+      "date": "2024-04-23",
+      "body": "U.S. Senate",
+      "action": "Voted against Israel military aid portion of supplemental (H.R.815)",
+      "position": "vote-no",
+      "outcome": "Passed Senate 79-18",
+      "topic": "foreign-policy",
+      "sourceUrl": "https://www.congress.gov/bill/118th-congress/house-bill/815"
+    },
+    {
+      "officialSlug": "bernie-sanders",
+      "date": "2025-07-01",
+      "body": "U.S. Senate",
+      "action": "Voted against One Big Beautiful Bill Act (H.R.1)",
+      "position": "vote-no",
+      "outcome": "Passed Senate 51-50",
+      "topic": "budget",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1"
+    },
+    {
+      "officialSlug": "raphael-warnock",
+      "date": "2021-03-06",
+      "body": "U.S. Senate",
+      "action": "Voted for American Rescue Plan (H.R.1319) in first months in office",
+      "position": "vote-yes",
+      "outcome": "Passed Senate 50-49",
+      "topic": "healthcare",
+      "sourceUrl": "https://www.congress.gov/bill/117th-congress/house-bill/1319"
+    },
+    {
+      "officialSlug": "raphael-warnock",
+      "date": "2022-08-07",
+      "body": "U.S. Senate",
+      "action": "Voted for Inflation Reduction Act (H.R.5376), incl. insulin cost cap advocacy",
+      "position": "vote-yes",
+      "outcome": "Passed Senate 51-50",
+      "topic": "healthcare",
+      "sourceUrl": "https://www.congress.gov/bill/117th-congress/house-bill/5376"
+    },
+    {
+      "officialSlug": "raphael-warnock",
+      "date": "2022-11-29",
+      "body": "U.S. Senate",
+      "action": "Voted for Respect for Marriage Act (H.R.8404)",
+      "position": "vote-yes",
+      "outcome": "Passed Senate 61-36; signed 2022-12-13",
+      "topic": "lgbtq-rights",
+      "sourceUrl": "https://www.congress.gov/bill/117th-congress/house-bill/8404"
+    },
+    {
+      "officialSlug": "raphael-warnock",
+      "date": "2023-03-09",
+      "body": "U.S. Senate",
+      "action": "Introduced legislation to cap insulin costs for all Americans",
+      "position": "author",
+      "outcome": "Referred to committee; partial caps enacted via IRA for Medicare",
+      "topic": "healthcare",
+      "sourceUrl": "https://www.warnock.senate.gov"
+    },
+    {
+      "officialSlug": "raphael-warnock",
+      "date": "2025-07-01",
+      "body": "U.S. Senate",
+      "action": "Voted against One Big Beautiful Bill Act (H.R.1), citing Medicaid/SNAP cuts",
+      "position": "vote-no",
+      "outcome": "Passed Senate 51-50",
+      "topic": "healthcare",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1"
+    },
+    {
+      "officialSlug": "jon-ossoff",
+      "date": "2021-03-06",
+      "body": "U.S. Senate",
+      "action": "Voted for American Rescue Plan (H.R.1319)",
+      "position": "vote-yes",
+      "outcome": "Passed Senate 50-49",
+      "topic": "healthcare",
+      "sourceUrl": "https://www.congress.gov/bill/117th-congress/house-bill/1319"
+    },
+    {
+      "officialSlug": "jon-ossoff",
+      "date": "2022-07-27",
+      "body": "U.S. Senate",
+      "action": "Voted for CHIPS and Science Act (H.R.4346)",
+      "position": "vote-yes",
+      "outcome": "Passed Senate 64-33; signed 2022-08-09",
+      "topic": "small-business",
+      "sourceUrl": "https://www.congress.gov/bill/117th-congress/house-bill/4346"
+    },
+    {
+      "officialSlug": "jon-ossoff",
+      "date": "2022-08-07",
+      "body": "U.S. Senate",
+      "action": "Voted for Inflation Reduction Act (H.R.5376)",
+      "position": "vote-yes",
+      "outcome": "Passed Senate 51-50",
+      "topic": "climate",
+      "sourceUrl": "https://www.congress.gov/bill/117th-congress/house-bill/5376"
+    },
+    {
+      "officialSlug": "jon-ossoff",
+      "date": "2024-04-23",
+      "body": "U.S. Senate",
+      "action": "Voted for Ukraine/Israel/Taiwan supplemental (H.R.815)",
+      "position": "vote-yes",
+      "outcome": "Passed Senate 79-18",
+      "topic": "foreign-policy",
+      "sourceUrl": "https://www.congress.gov/bill/118th-congress/house-bill/815"
+    },
+    {
+      "officialSlug": "jon-ossoff",
+      "date": "2026-11-03",
+      "body": "Georgia electorate",
+      "action": "Re-elected to second Senate term, 59.0% over Mike Collins",
+      "position": "statement",
+      "outcome": "Certified win; new term from 2027-01-03",
+      "topic": "voting-rights",
+      "sourceUrl": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Georgia"
+    },
+    {
+      "officialSlug": "hank-johnson",
+      "date": "2021-03-03",
+      "body": "U.S. House",
+      "action": "Voted for For the People Act (H.R.1) voting-rights package",
+      "position": "vote-yes",
+      "outcome": "Passed House 220-210; stalled in Senate",
+      "topic": "voting-rights",
+      "sourceUrl": "https://www.congress.gov/bill/117th-congress/house-bill/1"
+    },
+    {
+      "officialSlug": "hank-johnson",
+      "date": "2021-03-09",
+      "body": "U.S. House",
+      "action": "Voted for PRO Act (H.R.842) labor rights",
+      "position": "vote-yes",
+      "outcome": "Passed House 225-206; stalled in Senate",
+      "topic": "labor",
+      "sourceUrl": "https://www.congress.gov/bill/117th-congress/house-bill/842"
+    },
+    {
+      "officialSlug": "hank-johnson",
+      "date": "2022-08-12",
+      "body": "U.S. House",
+      "action": "Voted for Inflation Reduction Act (H.R.5376)",
+      "position": "vote-yes",
+      "outcome": "Passed House 220-207",
+      "topic": "climate",
+      "sourceUrl": "https://www.congress.gov/bill/117th-congress/house-bill/5376"
+    },
+    {
+      "officialSlug": "hank-johnson",
+      "date": "2025-07-03",
+      "body": "U.S. House",
+      "action": "Voted against One Big Beautiful Bill Act (H.R.1)",
+      "position": "vote-no",
+      "outcome": "Passed House 218-214",
+      "topic": "budget",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1"
+    },
+    {
+      "officialSlug": "hank-johnson",
+      "date": "2026-11-03",
+      "body": "Georgia electorate (GA-04)",
+      "action": "Re-elected with 82.6% over Jim Duffie",
+      "position": "statement",
+      "outcome": "Certified win; new term from 2027-01-03",
+      "topic": "voting-rights",
+      "sourceUrl": "https://justfacts.votesmart.org/election/2026/C/GA/"
+    },
+    {
+      "officialSlug": "keisha-lance-bottoms",
+      "date": "2021-09-01",
+      "body": "City of Atlanta",
+      "action": "Opposed Buckhead cityhood/secession effort, defending unified Atlanta",
+      "position": "oppose",
+      "outcome": "Cityhood bills stalled in Georgia legislature 2022-2023",
+      "topic": "accountability",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Keisha_Lance_Bottoms"
+    },
+    {
+      "officialSlug": "keisha-lance-bottoms",
+      "date": "2022-01-03",
+      "body": "City of Atlanta",
+      "action": "Left mayor's office at end of term; succeeded by Andre Dickens",
+      "position": "statement",
+      "outcome": "Transition completed",
+      "topic": "accountability",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Keisha_Lance_Bottoms"
+    },
+    {
+      "officialSlug": "keisha-lance-bottoms",
+      "date": "2022-06-15",
+      "body": "White House",
+      "action": "Became Senior Advisor and Director, White House Office of Public Engagement",
+      "position": "support",
+      "outcome": "Served 2022-2023",
+      "topic": "accountability",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Keisha_Lance_Bottoms"
+    },
+    {
+      "officialSlug": "keisha-lance-bottoms",
+      "date": "2025-04-04",
+      "body": "Georgia electorate",
+      "action": "Announced candidacy for Governor of Georgia",
+      "position": "statement",
+      "outcome": "Won Democratic primary May 19, 2026",
+      "topic": "affordability",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Keisha_Lance_Bottoms"
+    },
+    {
+      "officialSlug": "keisha-lance-bottoms",
+      "date": "2026-11-03",
+      "body": "Georgia electorate",
+      "action": "Elected Governor 54.3% to 45.7% over Rick Jackson; first Black woman elected governor in U.S. history",
+      "position": "statement",
+      "outcome": "Certified; takes office Jan 2027 succeeding Brian Kemp",
+      "topic": "affordability",
+      "sourceUrl": "https://www.britannica.com/biography/Keisha-Lance-Bottoms"
+    },
+    {
+      "officialSlug": "brian-kemp",
+      "date": "2021-03-25",
+      "body": "State of Georgia",
+      "action": "Signed SB 202 election law (absentee ID, drop-box limits, runoff changes)",
+      "position": "support",
+      "outcome": "Enacted; challenged in federal court",
+      "topic": "voting-rights",
+      "sourceUrl": "https://en.wikipedia.org/wiki/2021_Georgia_voting_law"
+    },
+    {
+      "officialSlug": "brian-kemp",
+      "date": "2022-04-12",
+      "body": "State of Georgia",
+      "action": "Signed SB 319 constitutional carry (permitless concealed carry)",
+      "position": "support",
+      "outcome": "Enacted",
+      "topic": "public-safety",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Brian_Kemp"
+    },
+    {
+      "officialSlug": "brian-kemp",
+      "date": "2022-11-08",
+      "body": "Georgia electorate",
+      "action": "Re-elected governor over Stacey Abrams",
+      "position": "statement",
+      "outcome": "Second term began Jan 2023",
+      "topic": "taxes",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Brian_Kemp"
+    },
+    {
+      "officialSlug": "brian-kemp",
+      "date": "2023-05-02",
+      "body": "State of Georgia",
+      "action": "Signed Georgia's Pathways to Coverage Medicaid work-requirement program implementation measures",
+      "position": "support",
+      "outcome": "Pathways launched July 2023",
+      "topic": "healthcare",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Brian_Kemp"
+    },
+    {
+      "officialSlug": "brian-kemp",
+      "date": "2026-11-03",
+      "body": "State of Georgia",
+      "action": "Term-limited; succeeded by governor-elect Keisha Lance Bottoms",
+      "position": "statement",
+      "outcome": "Leaves office Jan 2027",
+      "topic": "accountability",
+      "sourceUrl": "https://fox5atlanta.com/news/historic-election-reshapes-georgias-political-future-heres-what-happened"
+    },
+    {
+      "officialSlug": "ruwa-romman",
+      "date": "2022-11-08",
+      "body": "Georgia electorate (HD-97)",
+      "action": "Elected to Georgia House; first Muslim woman and Palestinian-American in Georgia legislature",
+      "position": "statement",
+      "outcome": "Took office 2023-01-09",
+      "topic": "immigration",
+      "sourceUrl": "https://ballotpedia.org/Ruwa_Romman"
+    },
+    {
+      "officialSlug": "ruwa-romman",
+      "date": "2024-08-21",
+      "body": "Democratic National Convention",
+      "action": "Palestinian-American delegate denied speaking slot; addressed press outside convention",
+      "position": "statement",
+      "outcome": "National coverage of Gaza ceasefire advocacy",
+      "topic": "foreign-policy",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ruwa_Romman"
+    },
+    {
+      "officialSlug": "ruwa-romman",
+      "date": "2025-09-29",
+      "body": "Georgia electorate",
+      "action": "Announced run for Governor, later withdrew Feb 2026 to run for State Senate",
+      "position": "statement",
+      "outcome": "Withdrew before May 2026 primary ballot",
+      "topic": "affordability",
+      "sourceUrl": "https://ballotpedia.org/Ruwa_Romman"
+    },
+    {
+      "officialSlug": "ruwa-romman",
+      "date": "2026-06-23",
+      "body": "Georgia House",
+      "action": "Voted no on SB 3 election-equipment standards committee bill",
+      "position": "vote-no",
+      "outcome": "Passed House 94-79",
+      "topic": "voting-rights",
+      "sourceUrl": "https://99chambers.app/people/ruwa-romman-ga"
+    },
+    {
+      "officialSlug": "ruwa-romman",
+      "date": "2026-11-03",
+      "body": "Georgia electorate (SD-07)",
+      "action": "Elected State Senator District 7, 66.0% over Aizaz Shaikh; first Palestinian-American in Georgia Senate",
+      "position": "statement",
+      "outcome": "Certified; takes office 2027-01-11",
+      "topic": "affordability",
+      "sourceUrl": "https://accessnorthga.com/news/state-rep-ruwa-romman-wins-election-for-state-senate-d7"
+    },
+    {
+      "officialSlug": "kirkland-carden",
+      "date": "2024-11-05",
+      "body": "Gwinnett electorate (District 1)",
+      "action": "Re-elected Gwinnett County Commissioner District 1",
+      "position": "statement",
+      "outcome": "Term through Jan 2029",
+      "topic": "accountability",
+      "sourceUrl": "https://www.gwinnettcounty.gov/news-events/media-releases/boc-media-releases"
+    },
+    {
+      "officialSlug": "kirkland-carden",
+      "date": "2026-12-07",
+      "body": "Georgia Association of Black County Officials",
+      "action": "Named 2026 Metro Atlanta Commissioner of the Year",
+      "position": "statement",
+      "outcome": "County announcement Dec 7, 2026",
+      "topic": "accountability",
+      "sourceUrl": "https://www.gwinnettcounty.gov/news-events/media-releases/boc-media-releases"
+    },
+    {
+      "officialSlug": "kirkland-carden",
+      "date": "2026-12-15",
+      "body": "Gwinnett Board of Commissioners",
+      "action": "Seconded agenda/minutes approvals; moved to table Herrington Road townhouse rezoning REZ2026-00028 to Jan 26, 2027",
+      "position": "support",
+      "outcome": "Tabled at Dec 15, 2026 public hearing",
+      "topic": "zoning",
+      "sourceUrl": "https://www.askgwinnett.com/meetings/2026-12-15-0700-public-hearing"
+    },
+    {
+      "officialSlug": "kirkland-carden",
+      "date": "2026-12-19",
+      "body": "Gwinnett County",
+      "action": "Spoke at Discovery Park ribbon-cutting (45-acre park opening)",
+      "position": "statement",
+      "outcome": "Park opened Dec 2026",
+      "topic": "parks",
+      "sourceUrl": "https://www.gwinnettcounty.gov/news-events/media-releases/boc-media-releases"
+    },
+    {
+      "officialSlug": "nicole-hendrickson",
+      "date": "2020-11-03",
+      "body": "Gwinnett electorate",
+      "action": "Elected Commission Chair; first African American chair in county history",
+      "position": "statement",
+      "outcome": "Took office Jan 2021",
+      "topic": "accountability",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Gwinnett_County,_Georgia"
+    },
+    {
+      "officialSlug": "nicole-hendrickson",
+      "date": "2024-11-05",
+      "body": "Gwinnett electorate",
+      "action": "Re-elected Commission Chair",
+      "position": "statement",
+      "outcome": "Term through Jan 2029",
+      "topic": "budget",
+      "sourceUrl": "https://www.gwinnettcounty.gov/news-events/media-releases/boc-media-releases"
+    },
+    {
+      "officialSlug": "nicole-hendrickson",
+      "date": "2026-12-01",
+      "body": "Gwinnett Board of Commissioners",
+      "action": "Presented proposed $2.65 billion FY2027 county budget (public safety, youth, core services)",
+      "position": "author",
+      "outcome": "Adoption vote scheduled Jan 5, 2027",
+      "topic": "budget",
+      "sourceUrl": "https://www.gwinnettcounty.gov/news-events/media-releases/boc-media-releases"
+    },
+    {
+      "officialSlug": "nicole-hendrickson",
+      "date": "2026-12-02",
+      "body": "Gwinnett County",
+      "action": "Hosted Legislative Delegation Breakfast with state lawmakers in Duluth",
+      "position": "statement",
+      "outcome": "2027 legislative priorities discussed",
+      "topic": "meetings",
+      "sourceUrl": "https://www.gwinnettcounty.com/static/upload/bac/52/20261202/a_60165_2026.12.02___Agenda_Gwinnett_Delegation_Meeting.pdf"
+    },
+    {
+      "officialSlug": "mike-johnson",
+      "date": "2023-10-25",
+      "body": "U.S. House",
+      "action": "Elected 56th Speaker after McCarthy removal",
+      "position": "support",
+      "outcome": "Won Speaker vote 220-209",
+      "topic": "accountability",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Mike_Johnson"
+    },
+    {
+      "officialSlug": "mike-johnson",
+      "date": "2025-07-03",
+      "body": "U.S. House",
+      "action": "Led passage of One Big Beautiful Bill Act (H.R.1)",
+      "position": "support",
+      "outcome": "Passed House 218-214; signed 2025-07-04",
+      "topic": "budget",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1"
+    },
+    {
+      "officialSlug": "mike-johnson",
+      "date": "2026-12-15",
+      "body": "U.S. House",
+      "action": "Delivered final floor speech as Speaker, preparing to pass gavel to Democrats",
+      "position": "statement",
+      "outcome": "120th Congress convenes 2027-01-03",
+      "topic": "accountability",
+      "sourceUrl": "https://www.speaker.gov/2026/"
+    },
+    {
+      "officialSlug": "john-thune",
+      "date": "2022-08-07",
+      "body": "U.S. Senate",
+      "action": "Voted against Inflation Reduction Act",
+      "position": "vote-no",
+      "outcome": "Passed Senate 51-50",
+      "topic": "climate",
+      "sourceUrl": "https://www.congress.gov/bill/117th-congress/house-bill/5376"
+    },
+    {
+      "officialSlug": "john-thune",
+      "date": "2025-07-01",
+      "body": "U.S. Senate",
+      "action": "As Majority Leader, led passage of One Big Beautiful Bill Act",
+      "position": "support",
+      "outcome": "Passed Senate 51-50",
+      "topic": "budget",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1"
+    },
+    {
+      "officialSlug": "nancy-pelosi",
+      "date": "2021-03-10",
+      "body": "U.S. House",
+      "action": "As Speaker, led passage of American Rescue Plan",
+      "position": "support",
+      "outcome": "Passed House 220-211",
+      "topic": "healthcare",
+      "sourceUrl": "https://www.congress.gov/bill/117th-congress/house-bill/1319"
+    },
+    {
+      "officialSlug": "nancy-pelosi",
+      "date": "2022-08-12",
+      "body": "U.S. House",
+      "action": "As Speaker, led passage of Inflation Reduction Act",
+      "position": "support",
+      "outcome": "Passed House 220-207",
+      "topic": "climate",
+      "sourceUrl": "https://www.congress.gov/bill/117th-congress/house-bill/5376"
+    },
+    {
+      "officialSlug": "nancy-pelosi",
+      "date": "2026-12-08",
+      "body": "U.S. House",
+      "action": "Delivered farewell address; retiring Jan 3, 2027 after nearly 40 years",
+      "position": "statement",
+      "outcome": "Scott Wiener succeeds her in CA-11",
+      "topic": "accountability",
+      "sourceUrl": "https://www.wvlt.tv/2026/12/09/pelosis-farewell-address-caps-nearly-40-years-congress/"
+    },
+    {
+      "officialSlug": "elizabeth-warren",
+      "date": "2022-08-07",
+      "body": "U.S. Senate",
+      "action": "Voted for Inflation Reduction Act, incl. corporate minimum tax",
+      "position": "vote-yes",
+      "outcome": "Passed Senate 51-50",
+      "topic": "taxes",
+      "sourceUrl": "https://www.congress.gov/bill/117th-congress/house-bill/5376"
+    },
+    {
+      "officialSlug": "elizabeth-warren",
+      "date": "2025-07-01",
+      "body": "U.S. Senate",
+      "action": "Voted against One Big Beautiful Bill Act",
+      "position": "vote-no",
+      "outcome": "Passed Senate 51-50",
+      "topic": "budget",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1"
+    },
+    {
+      "officialSlug": "greg-whitlock",
+      "date": "2023-11-07",
+      "body": "Duluth electorate",
+      "action": "Elected Mayor of Duluth",
+      "position": "statement",
+      "outcome": "Term Jan 2024-Jan 2028",
+      "topic": "accountability",
+      "sourceUrl": "https://www.duluthga.net/government/mayor___city_council/greg_whitlock.php"
+    },
+    {
+      "officialSlug": "greg-whitlock",
+      "date": "2026-12-14",
+      "body": "Duluth Mayor and Council",
+      "action": "Presided over council meeting approving rezoning case Z2026-007 (Hudgens property) 5-0",
+      "position": "support",
+      "outcome": "Approved Dec 14, 2026",
+      "topic": "zoning",
+      "sourceUrl": "https://georgiarecord.org/duluth/meetings/2026-12-14-city-council-regularly-scheduled-meeting-2026-12-14-4d0f8c50-7a80-48f4-84dd-3a01e77384f1"
+    },
+    {
+      "officialSlug": "gavin-newsom",
+      "date": "2025-11-04",
+      "body": "California electorate",
+      "action": "Championed Proposition 50 redistricting measure",
+      "position": "support",
+      "outcome": "Approved by voters Nov 2025",
+      "topic": "voting-rights",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Gavin_Newsom"
+    },
+    {
+      "officialSlug": "gavin-newsom",
+      "date": "2026-11-03",
+      "body": "State of California",
+      "action": "Term-limited; succeeded by Xavier Becerra",
+      "position": "statement",
+      "outcome": "Leaves office 2027-01-04",
+      "topic": "accountability",
+      "sourceUrl": "https://www.desertsun.com/story/news/politics/2026/12/22/when-does-californias-new-governor-take-office/93346981007/"
+    },
+    {
+      "officialSlug": "xavier-becerra",
+      "date": "2021-03-18",
+      "body": "U.S. Senate",
+      "action": "Confirmed as Secretary of Health and Human Services",
+      "position": "support",
+      "outcome": "Confirmed 50-49",
+      "topic": "healthcare",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Xavier_Becerra"
+    },
+    {
+      "officialSlug": "xavier-becerra",
+      "date": "2026-11-03",
+      "body": "California electorate",
+      "action": "Elected Governor 65.7% over Steve Hilton",
+      "position": "statement",
+      "outcome": "Takes office 2027-01-04",
+      "topic": "healthcare",
+      "sourceUrl": "https://www.pbssocal.org/news-community/its-official-california-picks-xavier-becerra-to-replace-gavin-newsom"
+    },
+    {
+      "officialSlug": "greg-abbott",
+      "date": "2021-09-01",
+      "body": "State of Texas",
+      "action": "Signed SB 8 abortion ban (six-week, private enforcement)",
+      "position": "support",
+      "outcome": "Enacted; later superseded by near-total ban",
+      "topic": "healthcare",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Texas_Heartbeat_Act"
+    },
+    {
+      "officialSlug": "greg-abbott",
+      "date": "2026-11-03",
+      "body": "Texas electorate",
+      "action": "Lost re-election to Gina Hinojosa, denied fourth term",
+      "position": "statement",
+      "outcome": "Leaves office 2027-01-19",
+      "topic": "accountability",
+      "sourceUrl": "https://www.republiccourt.us/governors"
+    },
+    {
+      "officialSlug": "gina-hinojosa",
+      "date": "2023-05-25",
+      "body": "Texas House",
+      "action": "Served as state representative for Austin-area district, education focus",
+      "position": "support",
+      "outcome": "Multiple terms in Texas House",
+      "topic": "education",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Gina_Hinojosa"
+    },
+    {
+      "officialSlug": "gina-hinojosa",
+      "date": "2026-11-03",
+      "body": "Texas electorate",
+      "action": "Elected Governor, first Latina and first Democrat since 1990",
+      "position": "statement",
+      "outcome": "Takes office 2027-01-19",
+      "topic": "education",
+      "sourceUrl": "https://www.republiccourt.us/governors"
+    },
+    {
+      "officialSlug": "jb-pritzker",
+      "date": "2023-01-10",
+      "body": "State of Illinois",
+      "action": "Signed assault-weapons ban (Protect Illinois Communities Act)",
+      "position": "support",
+      "outcome": "Enacted; upheld in federal court challenges",
+      "topic": "public-safety",
+      "sourceUrl": "https://en.wikipedia.org/wiki/JB_Pritzker"
+    },
+    {
+      "officialSlug": "jb-pritzker",
+      "date": "2026-11-03",
+      "body": "Illinois electorate",
+      "action": "Re-elected governor to third term, about 60% to 37%",
+      "position": "statement",
+      "outcome": "New term Jan 2027",
+      "topic": "healthcare",
+      "sourceUrl": "https://www.republiccourt.us/governors"
+    },
+    {
+      "officialSlug": "gretchen-whitmer",
+      "date": "2023-04-05",
+      "body": "State of Michigan",
+      "action": "Signed repeal of 1931 abortion ban",
+      "position": "support",
+      "outcome": "Enacted after 2022 ballot measure",
+      "topic": "healthcare",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Gretchen_Whitmer"
+    },
+    {
+      "officialSlug": "gretchen-whitmer",
+      "date": "2026-12-10",
+      "body": "State of Michigan",
+      "action": "Delivered farewell address; succeeded by Jocelyn Benson",
+      "position": "statement",
+      "outcome": "Leaves office 2027-01-01",
+      "topic": "infrastructure",
+      "sourceUrl": "https://www.michigan.gov/whitmer/news/press-releases/2026/12/10/whitmer-farewell-address-as-prepared-for-delivery"
+    },
+    {
+      "officialSlug": "jocelyn-benson",
+      "date": "2022-11-08",
+      "body": "Michigan electorate",
+      "action": "Re-elected Secretary of State",
+      "position": "statement",
+      "outcome": "Administered 2024/2026 elections",
+      "topic": "voting-rights",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Jocelyn_Benson"
+    },
+    {
+      "officialSlug": "jocelyn-benson",
+      "date": "2026-11-03",
+      "body": "Michigan electorate",
+      "action": "Elected Governor about 55% to 44% over John James",
+      "position": "statement",
+      "outcome": "Takes office 2027-01-01",
+      "topic": "voting-rights",
+      "sourceUrl": "https://www.republiccourt.us/governors"
+    },
+    {
+      "officialSlug": "zohran-mamdani",
+      "date": "2025-11-04",
+      "body": "New York City electorate",
+      "action": "Elected Mayor of New York City",
+      "position": "statement",
+      "outcome": "Inaugurated 2026-01-01",
+      "topic": "affordability",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Mayoralty_of_Zohran_Mamdani"
+    },
+    {
+      "officialSlug": "zohran-mamdani",
+      "date": "2026-01-08",
+      "body": "City of New York",
+      "action": "Launched free 2-K childcare with Gov. Hochul in first days in office",
+      "position": "support",
+      "outcome": "Rollout expanding fall 2027",
+      "topic": "childcare",
+      "sourceUrl": "https://www.nyc.gov/mayors-office/news/2026/12/promises-made--promises-kept--mayor-mamdani-delivers-free-2-k--f"
+    },
+    {
+      "officialSlug": "zohran-mamdani",
+      "date": "2026-12-08",
+      "body": "City of New York",
+      "action": "Unveiled tax proposal on wealthy residents/corporations to fund childcare, buses, housing",
+      "position": "author",
+      "outcome": "Requires state legislative approval",
+      "topic": "taxes",
+      "sourceUrl": "https://www.whatthefact.app/fact-checks/2026-12-12-mamdani-nyc-millionaires-up-40-percent-since-2021-tax-hike"
+    },
+    {
+      "officialSlug": "brandon-johnson",
+      "date": "2023-05-15",
+      "body": "City of Chicago",
+      "action": "Inaugurated Mayor of Chicago",
+      "position": "statement",
+      "outcome": "Term to 2027",
+      "topic": "education",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Brandon_Johnson_(politician)"
+    },
+    {
+      "officialSlug": "brandon-johnson",
+      "date": "2026-12-17",
+      "body": "City of Chicago",
+      "action": "Budget fight: tax-the-rich proposals vs $882M shortfall ahead of re-election",
+      "position": "statement",
+      "outcome": "No completed budget deal reported mid-Dec 2026",
+      "topic": "budget",
+      "sourceUrl": "https://news.bgov.com/bloomberg-government-news/search?topic=00000173-22ed-d229-a177-b7ff290e0000"
+    },
+    {
+      "officialSlug": "karen-bass",
+      "date": "2022-12-12",
+      "body": "City of Los Angeles",
+      "action": "Inaugurated 43rd Mayor of Los Angeles; declared homelessness emergency",
+      "position": "support",
+      "outcome": "Emergency declaration first day",
+      "topic": "housing",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Karen_Bass"
+    },
+    {
+      "officialSlug": "karen-bass",
+      "date": "2026-11-03",
+      "body": "Los Angeles electorate",
+      "action": "Lost re-election to Nithya Raman; left office Dec 14, 2026",
+      "position": "statement",
+      "outcome": "Raman sworn in Dec 14, 2026",
+      "topic": "housing",
+      "sourceUrl": "https://lacity.gov/government/elected-officials/mayor/karen-bass"
+    },
+    {
+      "officialSlug": "nithya-raman",
+      "date": "2020-11-03",
+      "body": "Los Angeles electorate",
+      "action": "Elected to LA City Council (District 4), defeating incumbent",
+      "position": "statement",
+      "outcome": "Took office Dec 2020",
+      "topic": "housing",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Nithya_Raman"
+    },
+    {
+      "officialSlug": "nithya-raman",
+      "date": "2026-12-14",
+      "body": "City of Los Angeles",
+      "action": "Sworn in as 44th Mayor after defeating Karen Bass",
+      "position": "statement",
+      "outcome": "Term from Dec 14, 2026",
+      "topic": "housing",
+      "sourceUrl": "https://www.kensingtonsalesgroup.com/resources/2026-mayoral-election-results.html"
+    }
+  ]
+}

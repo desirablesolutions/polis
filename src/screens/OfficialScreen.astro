@@ -1,0 +1,46 @@
+---
+// Screen (v0.5.0): single-file page body. Route/title/Layout are owned by
+// src/routes/registry.ts + src/pages/[...path].astro — do not add <Layout> here.
+import { ArrowLeft, Compass } from 'lucide-react';
+import { ProfileHeader } from '../components/profile/ProfileHeader';
+import ProfileTabs from '../components/profile/ProfileTabs';
+import { quadrantLabel } from '../services/typology';
+import { link, small } from '../components/tokens';
+import Breadcrumbs from '../components/Breadcrumbs';
+import { breadcrumbTrail } from '../services/breadcrumb-trail';
+const { profile, records } = Astro.props;
+const topics = new Set(records.map((r: any) => r.topic)).size;
+const stats = [
+  { label: 'Record entries', value: records.length ? String(records.length) : '—' },
+  { label: 'Topics', value: topics ? String(topics) : '—' },
+  {
+    label: 'Plane',
+    value: profile.plane ? quadrantLabel(profile.plane) : 'Not scored',
+  },
+  {
+    label: 'Next election',
+    value: profile.nextElection ?? '—',
+  },
+];
+---
+  <Breadcrumbs trail={breadcrumbTrail({ state: profile.state, county: profile.county, city: profile.city, leaf: profile.name })} />
+  <p class="mt-1 flex flex-wrap items-center justify-between gap-2">
+    <a href="/directory?type=official" class={`${link} ${small} inline-flex items-center gap-1`}>
+      <ArrowLeft size={13} strokeWidth={1.75} /> All officials
+    </a>
+    <a href="/plane" class={`${link} ${small} inline-flex items-center gap-1`}>
+      <Compass size={13} strokeWidth={1.75} /> Complex plane
+    </a>
+  </p>
+  <div class="mt-2 flex flex-col gap-3">
+    <ProfileHeader profile={profile} stats={stats} />
+    <ProfileTabs client:load profile={profile} records={records} />
+<a href="/enemies" class="group flex items-center justify-between gap-3 rounded-2xl border border-polis-border bg-polis-surface px-4 py-3 hover:border-polis-rose">
+  <span class="flex flex-col gap-0.5">
+    <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-polis-gold">Enemies of the People · v0.7.0</span>
+    <span class="text-[14px] font-semibold leading-snug">Is this official in a case file?</span>
+    <span class="text-[12.5px] leading-[1.5] text-polis-muted">Enemies of the People keeps evidence-first case files on abuses of public power. Check the index — and the methodology and right of reply that govern it.</span>
+  </span>
+  <span aria-hidden="true" class="text-polis-rose transition-transform group-hover:translate-x-0.5">→</span>
+</a>
+  </div>

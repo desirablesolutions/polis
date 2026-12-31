@@ -1,0 +1,79 @@
+---
+// Screen (v0.9.0, Lane B): /meta/novelty — qualitative positioning.
+import { META_NAV } from '../data/meta';
+import { accent, body, btn, card, eyebrow, grid2, h1, h2, h3, hero, lead, muted, small } from '../components/tokens';
+const novel = [
+  { title: 'One grammar, many instruments', body: 'Civic-tech usually ships one tool (bill tracker, meeting finder, budget viz). POLIS is a generative grammar — locale × typology × instrument — that produces ledger, living-cost, enemies, hand-up, news-rating, and education surfaces from the same axioms. The novelty is compositional, not any single screen.' },
+  { title: 'Accountability with legal-status exactness', body: 'Enemies of the People refuses the hit-list genre: allegation / charge / finding are distinct types, edges in the relationship graph are sourced, right of reply is structural. Surgical accountability as a data model, not a tone.' },
+  { title: 'Affordability as a theorem, not a vibe', body: 'The Living-Cost Observatory prices minimal vs flourishing baskets against full-time income, integrates the gap ∫(C−W)dt, and states untenability conditions as checkable math. Most cost-of-living content is journalism; this is an instrument.' },
+  { title: 'Hand-ups inside the townhall', body: 'Homelessness response usually lives in charity software or government portals. POLIS puts consent-first intake and aggregate need-visibility in the same agora as budget audit — the neighbor and the budget line in one frame, which is where the decision actually happens.' },
+  { title: 'Social form, anti-social-media soul', body: 'Feed, profiles, typology tags, raise-an-action — the muscle memory of social — ranked by leverage × feasibility, with no ads and no outrage metric. Incumbents optimize attention; POLIS optimizes the probability a citizen act lands.' },
+  { title: 'Honesty as a type system', body: 'CONFIRMED / INFERRED / UNVERIFIED / modeled, seeded vs scaffold, NotConfigured stubs. Uncertainty is rendered, not footnoted. Very few civic products type their own ignorance.' },
+];
+const notNovel = [
+  'Static Astro + React islands, registry routing, localStorage pre-auth: sound, standard engineering. The architecture is elegant; it is not research.',
+  'Dossiers, scorecards, and budget simulators exist elsewhere. POLIS differentiates by composition and labeling discipline, not by inventing the dossier.',
+  'No live network effects yet: a townhall with local-only posts is a rehearsal space. Novelty claims must wait for identity + federation to be load-bearing.',
+];
+const domains = [
+  { title: 'School boards & libraries', body: 'Same grammar: meetings, budgets, book challenges as ledger entries, living-cost for staff, enemies case files for captured boards.' },
+  { title: 'Labor & workplaces', body: 'Wage-theft ledger, shift-cost observatory, hand-up matching for laid-off workers, typology-tagged union/company profiles.' },
+  { title: 'Climate & infrastructure', body: 'Sector trees already exist; add outage/heat/flood ledgers, adaptation budgets, untenability detectors for insurance withdrawal.' },
+  { title: 'Health access', body: 'Coverage-gap baskets, clinic capacity phaneron, denial-appeal case packets — consent-first intake transfers directly.' },
+  { title: 'Any federation of locales', body: 'HOAs, congregations, mutual-aid networks, newsrooms: a node is ~$46/mo and a data-honesty constitution.' },
+];
+const risks = [
+  'Defamation and retaliation: naming power with receipts is the point and the exposure. Counsel + editor-of-record before scale.',
+  'Capture: a node can be taken over by the faction it audits. Federation, signed exports, and sponsor disclosure are mitigations, not guarantees.',
+  'Data rot: stale officials/meetings quietly convert an instrument into misinformation. Freshness ownership is existential.',
+  'Moderation debt: the first brigading event arrives the week auth ships. Budget humans before features.',
+  'Founder bottleneck: single-operator systems die of exhaustion, not competition. Onboarding and node sponsorship are survival features.',
+];
+---
+<section class={hero}>
+  <p class={eyebrow}>Meta · novelty</p>
+  <h1 class={h1}>What is actually <em class={accent}>new</em></h1>
+  <p class={lead}>
+    Qualitative positioning against civic-tech and social incumbents — including what is
+    not novel, because a novelty claim without its limits is marketing.
+  </p>
+  <nav aria-label="Meta sections" class="flex flex-wrap gap-1.5">
+    {META_NAV.map((n) => <a href={n.href} aria-current={n.href === '/meta/novelty' ? 'page' : undefined} class={`${btn} bevel-btn ${n.href === '/meta/novelty' ? 'border-polis-rose/60 text-polis-rose' : ''}`}>{n.label}</a>)}
+  </nav>
+</section>
+<section class="mt-4" aria-label="What is novel">
+  <div class={grid2}>
+    {novel.map((n) => (
+      <article class={`${card} bevel-card`}>
+        <h2 class={h3}>{n.title}</h2>
+        <p class={`${body} ${muted} mt-1`}>{n.body}</p>
+      </article>
+    ))}
+  </div>
+</section>
+<section class={`${card} bevel-card mt-4`} aria-label="What is not novel">
+  <p class={eyebrow}>Honest limits</p>
+  <h2 class={`${h2} mt-1`}>What is <em class={accent}>not</em> novel</h2>
+  <ul class={`${body} ${muted} mt-2 list-disc space-y-1.5 pl-5`}>
+    {notNovel.map((n) => <li>{n}</li>)}
+  </ul>
+</section>
+<section class="mt-5" aria-label="Expansion domains">
+  <p class={eyebrow}>Expansion domains</p>
+  <h2 class={`${h2} mt-1`}>Where the grammar <em class={accent}>travels</em></h2>
+  <div class={`${grid2} mt-3`}>
+    {domains.map((d) => (
+      <article class={`${card} bevel-card`}>
+        <h3 class={h3}>{d.title}</h3>
+        <p class={`${body} ${muted} mt-1`}>{d.body}</p>
+      </article>
+    ))}
+  </div>
+</section>
+<section class={`${card} bevel-card mt-4 border-polis-rose/50`} aria-label="Risks">
+  <p class={eyebrow}>Risks & limits</p>
+  <ul class={`${body} ${muted} mt-2 list-disc space-y-1.5 pl-5`}>
+    {risks.map((r) => <li>{r}</li>)}
+  </ul>
+  <p class={`${small} ${muted} mt-2`}>Scored version: <a class="font-semibold text-polis-rose underline-offset-4 hover:underline" href="/meta/analysis">/meta/analysis</a>.</p>
+</section>

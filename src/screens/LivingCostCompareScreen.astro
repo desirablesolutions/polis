@@ -1,0 +1,20 @@
+---
+// Screen (v0.6.0): Living-cost compare. Route/title/Layout owned by registry.
+import CompareExplorer from '../components/living-cost/CompareExplorer';
+import LivingCostNav from '../components/living-cost/LivingCostNav';
+import { accent, eyebrow, h1, hero, lead } from '../components/tokens';
+---
+  <section class={hero}>
+    <p class={eyebrow}>Living-Cost Observatory · compare</p>
+    <h1 class={h1}>Every locale, <em class={accent}>one ruler</em></h1>
+    <p class={lead}>
+      Sort by the monthly gap, filter by status, and overlay up to five locales'
+      cost and wage curves. A high minimum wage in an expensive place and a low one
+      in a cheap place can read the same colour — the gap, not the wage alone,
+      is the comparison that matters.
+    </p>
+    <LivingCostNav current="/living-cost/compare" />
+  </section>
+  <div class="mt-3">
+    <CompareExplorer client:load />
+  </div>

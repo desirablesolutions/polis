@@ -1,0 +1,299 @@
+---
+/**
+ * MapScreen.astro — POLIS locale drill-down (v0.6.0, Lane 3).
+ * Route (/map), title, and Layout are owned by src/routes/registry.ts +
+ * src/pages/[...path].astro; no <Layout> here.
+ *
+ * Composes MapGlobe + AutoLocate + Breadcrumbs + Pagination + VirtualFeed.
+ * Scoping contract: choosing a place on the globe or via AutoLocate writes
+ * the on-device locale filter (localStorage `polis:locale-filter`, see
+ * src/services/locale-filter.ts); the feed below — and any screen importing
+ * filterByLocale / subscribeLocaleFilter — narrows to that
+ * state/county/city. Coordinates are never stored or transmitted; only the
+ * named place is saved.
+ */
+import MapGlobe from '../components/MapGlobe';
+import AutoLocate from '../components/AutoLocate';
+import Breadcrumbs from '../components/Breadcrumbs';
+import Pagination from '../components/Pagination';
+import VirtualFeed from '../components/VirtualFeed';
+import { placesFromLocales } from '../services/geolocation';
+import localesData from '../data/locales.json';
+import postsData from '../data/posts.json';
+import { POLIS_VERSION } from '../main/prelude';
+import { canonicalLivingCostPath, livingCostLocales, LIVING_COST_STATUS_META, type LivingCostStatus } from '../routes/generate';
+
+const places = placesFromLocales(localesData as any);
+const seededStates = places.filter((p) => p.level === 'state');
+const seededCounties = places.filter((p) => p.level === 'county');
+const seededCities = places.filter((p) => p.level === 'city');
+const localeItems = [...seededStates, ...seededCounties, ...seededCities];
+const LOCALE_PAGE_SIZE = 12;
+
+// Living-Cost Observatory (v0.6.0): color seeded locales by cost status
+// where the dataset has a record (green flourishing · yellow surviving ·
+// red below minimal); unseeded locales keep the plain level coloring.
+const lcByPath = new Map(
+  livingCostLocales().map((l) => [canonicalLivingCostPath(l.path), l]),
+);
+const lcForPlace = (href: string) => lcByPath.get(canonicalLivingCostPath(href));
+const lcCounts: Record<LivingCostStatus, number> = { green: 0, yellow: 0, red: 0, unknown: 0 };
+for (const place of localeItems) lcCounts[lcForPlace(place.href)?.status ?? 'unknown'] += 1;
+
+// Normalize posts.json rows to the Post shape PostCard/VirtualFeed expect.
+const posts = ((postsData as any).posts ?? []).map((p: any) => ({
+  id: String(p.id ?? p.slug ?? p.title),
+  authorHandle: String(p.authorHandle ?? p.author ?? 'polis'),
+  authorName: p.authorName,
+  authorType: String(p.authorType ?? 'citizen'),
+  title: String(p.title ?? 'Untitled post'),
+  body: String(p.body ?? ''),
+  category: String(p.category ?? 'accountability'),
+  state: String(p.state ?? ''),
+  county: String(p.county ?? ''),
+  city: String(p.city ?? ''),
+  tags: Array.isArray(p.tags) ? p.tags.map(String) : [],
+  mentions: Array.isArray(p.mentions) ? p.mentions.map(String) : [],
+  createdAt: String(p.createdAt ?? new Date(0).toISOString()),
+  likes: Number(p.likes ?? 0),
+  comments: Number(p.comments ?? 0),
+  status: String(p.status ?? 'open'),
+  sourceUrl: p.sourceUrl,
+}));
+
+const stats: Array<[string, string]> = [
+  ['Seeded states', String(seededStates.length)],
+  ['Seeded counties', String(seededCounties.length)],
+  ['Seeded cities', String(seededCities.length)],
+  ['Posts in scope demo', String(posts.length)],
+];
+const levelChip = (level: string) =>
+  level === 'city'
+    ? 'text-polis-teal'
+    : level === 'county'
+      ? 'text-polis-gold'
+      : 'text-polis-rose';
+---
+
+<div class="flex min-w-0 flex-col gap-4">
+  <Breadcrumbs trail={[{ label: 'Nation', href: '/nation' }, { label: 'Map' }]} />
+
+  <header class="flex flex-col gap-2 pb-1 pt-1">
+    <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-polis-gold">
+      Map · locale drill-down · v{POLIS_VERSION}
+    </p>
+    <h1 class="text-[27px] font-semibold leading-[1.06] tracking-[-0.02em]">
+      Power, <em class="font-serif italic font-normal tracking-normal text-polis-rose">in place.</em>
+    </h1>
+    <p class="max-w-[68ch] text-[13.5px] leading-[1.55] text-polis-muted">
+      POLIS routes <strong class="text-[color:var(--polis-text)]">nation → state → county → city</strong>.
+      Spin the globe and tap a seeded marker to drill down, or let the device
+      suggest your nearest seeded locale. Scoping saves only the place name on
+      this device — feeds, officials, and actions then narrow to it, and you
+      can clear it any time to see the whole nation again.
+    </p>
+  </header>
+
+  <section
+    class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-polis-border bg-polis-border sm:grid-cols-4"
+    aria-label="Seeded locale counts"
+  >
+    {stats.map(([label, value]) => (
+      <div class="bg-polis-surface px-3.5 py-3">
+        <div class="text-[10px] font-bold uppercase tracking-[0.18em] text-polis-gold">{label}</div>
+        <div class="font-mono text-[20px] font-bold leading-tight tabular-nums tracking-tight">{value}</div>
+      </div>
+    ))}
+  </section>
+
+  <MapGlobe places={places} client:load />
+
+  <AutoLocate places={places} client:load />
+
+  <section aria-label="How scoping and filtering work" class="grid gap-3 sm:grid-cols-3">
+    <article class="rounded-2xl border border-polis-border bg-polis-surface p-4 shadow-[0_10px_30px_rgba(10,2,16,0.16)]">
+      <h2 class="text-[14.5px] font-semibold leading-snug">1 · Choose a scope</h2>
+      <p class="mt-1 text-[12.5px] leading-[1.55] text-polis-muted">
+        A marker tap, the locale list, or auto-locate sets one filter:
+        state, county, and city slugs plus a label. It lives in this
+        browser's local storage (<span class="font-mono text-[11.5px]">polis:locale-filter</span>)
+        and every screen can subscribe to it.
+      </p>
+    </article>
+    <article class="rounded-2xl border border-polis-border bg-polis-surface p-4 shadow-[0_10px_30px_rgba(10,2,16,0.16)]">
+      <h2 class="text-[14.5px] font-semibold leading-snug">2 · Everything narrows</h2>
+      <p class="mt-1 text-[12.5px] leading-[1.55] text-polis-muted">
+        Scope is containment: a county scope includes its cities, a state
+        scope includes its counties. Items tagged only more broadly are
+        excluded rather than claimed as local — try it on the feed below.
+      </p>
+    </article>
+    <article class="rounded-2xl border border-polis-border bg-polis-surface p-4 shadow-[0_10px_30px_rgba(10,2,16,0.16)]">
+      <h2 class="text-[14.5px] font-semibold leading-snug">3 · Coordinates stay yours</h2>
+      <p class="mt-1 text-[12.5px] leading-[1.55] text-polis-muted">
+        Auto-locate runs only on your tap, matches your position to the
+        nearest seeded locale on-device, and discards the coordinates.
+        Nothing is stored or transmitted; clearing the scope forgets the
+        place name too.
+      </p>
+    </article>
+  </section>
+
+  <section
+    class="rounded-2xl border border-polis-border bg-polis-surface p-4 shadow-[0_10px_30px_rgba(10,2,16,0.16)]"
+    aria-label="Living-cost status legend"
+  >
+    <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-polis-gold">Living-Cost Observatory</p>
+    <h2 class="mt-1 text-[14.5px] font-semibold leading-snug">Locales colored by living-cost status</h2>
+    <p class="mt-1 text-[12.5px] leading-[1.55] text-polis-muted">
+      <span style={`color:${LIVING_COST_STATUS_META.green.color}`}>●</span> green — flourishing reachable ({lcCounts.green}) ·
+      <span style={`color:${LIVING_COST_STATUS_META.yellow.color}`}>●</span> yellow — surviving, not flourishing ({lcCounts.yellow}) ·
+      <span style={`color:${LIVING_COST_STATUS_META.red.color}`}>●</span> red — below minimal cost ({lcCounts.red}) ·
+      no dot — no living-cost record seeded yet ({lcCounts.unknown}).
+      Status is full-time minimum-wage income against the minimal and flourishing baskets.
+      <a class="font-semibold text-polis-rose hover:underline" href="/living-cost">Open the observatory</a> ·
+      <a class="font-semibold text-polis-rose hover:underline" href="/living-cost/compare">Compare locales</a>
+    </p>
+  </section>
+
+  <section id="locales" aria-label="All seeded locales" data-locale-browser data-page-size={LOCALE_PAGE_SIZE}>
+    <div class="mb-2 flex flex-wrap items-baseline justify-between gap-2">
+      <h2 class="text-[17px] font-semibold leading-tight tracking-[-0.01em]">
+        Seeded locales <span class="font-mono text-[12px] tabular-nums text-polis-muted">({localeItems.length})</span>
+      </h2>
+      <p class="text-[12px] text-polis-muted" data-locale-status aria-live="polite">
+        Every seeded state, county, and city — open one to drill in.
+      </p>
+    </div>
+
+    <ul class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3" data-locale-list>
+      {localeItems.map((place) => { const lc = lcForPlace(place.href); return (
+        <li data-locale-item data-cost-status={lc?.status ?? 'unknown'}>
+          <a
+            href={place.href}
+            class="block rounded-2xl border border-polis-border bg-polis-surface p-3.5 shadow-[0_10px_30px_rgba(10,2,16,0.16)] transition duration-200 hover:-translate-y-px hover:border-polis-rose/50 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            style={lc && lc.status !== 'unknown' ? `border-left:3px solid ${LIVING_COST_STATUS_META[lc.status].color}` : undefined}
+            aria-label={lc && lc.status !== 'unknown' ? `${place.name} — living cost ${lc.status}, ${lc.statusLabel}` : undefined}
+          >
+            <span class="flex items-baseline justify-between gap-2">
+              <strong class="min-w-0 truncate text-[13.5px]">{place.name}</strong>
+              <span class={`shrink-0 text-[10px] font-bold uppercase tracking-[0.14em] ${levelChip(place.level)}`}>
+                {place.level}
+              </span>
+            </span>
+            <span class="mt-0.5 block truncate text-[12px] text-polis-muted">
+              {place.label}
+              {place.population ? ` · pop. ${place.population.toLocaleString('en-US')}` : ''}
+            </span>
+            {lc && lc.status !== 'unknown' && (
+              <span class="mt-1 block text-[11px] font-bold" style={`color:${LIVING_COST_STATUS_META[lc.status].color}`}>
+                ● living cost: {lc.status} — {lc.statusLabel.toLowerCase()}
+              </span>
+            )}
+          </a>
+        </li>
+      ); })}
+    </ul>
+
+    <div class="mt-3" data-locale-pagination>
+      <Pagination
+        page={1}
+        totalItems={localeItems.length}
+        pageSize={LOCALE_PAGE_SIZE}
+        itemLabel="locales"
+        ariaLabel="Seeded locales pages"
+        hrefForPage={(p) => `?localePage=${p}#locales`}
+      />
+    </div>
+    <noscript>
+      <p class="mt-2 text-[12px] text-polis-muted">
+        Pagination needs JavaScript; without it, every seeded locale is listed above.
+      </p>
+    </noscript>
+  </section>
+
+  <section aria-label="Scoped posts feed">
+    <h2 class="text-[17px] font-semibold leading-tight tracking-[-0.01em]">Posts, scoped live</h2>
+    <p class="mb-3 mt-1 max-w-[68ch] text-[12.5px] leading-[1.55] text-polis-muted">
+      This feed respects the locale filter: scope to Duluth or Gwinnett above
+      and watch it narrow; clear the scope and the nation returns. Pages and
+      “load more” are manual — nothing auto-loads on scroll — and only the
+      cards near your viewport are kept in the DOM.
+    </p>
+    <VirtualFeed posts={posts} pageSize={5} client:load />
+  </section>
+</div>
+
+<style>
+  /* Current-page emphasis for the script-driven locale pagination. */
+  [data-locale-pagination] a[aria-current='page'] {
+    border-color: transparent;
+    background: linear-gradient(120deg, var(--polis-plum), #c94f83);
+    color: #fff;
+    font-weight: 700;
+  }
+  [data-locale-pagination] a[aria-disabled='true'] {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  // Progressive enhancement: paginate the server-rendered locale list.
+  // Without JS every locale stays visible; with JS, 12 per page, synced
+  // with the Pagination anchors (which carry data-page) and ?localePage=.
+  const browser = document.querySelector('[data-locale-browser]');
+  if (browser) {
+    const pageSize = Number(browser.getAttribute('data-page-size')) || 12;
+    const items = Array.from(browser.querySelectorAll('[data-locale-item]'));
+    const status = browser.querySelector('[data-locale-status]');
+    const links = Array.from(
+      browser.querySelectorAll('[data-locale-pagination] a[data-page]'),
+    );
+    const totalPages = Math.max(1, Math.ceil(items.length / pageSize));
+    let page = Math.min(
+      totalPages,
+      Math.max(1, Number(new URLSearchParams(location.search).get('localePage')) || 1),
+    );
+
+    const render = () => {
+      items.forEach((item, i) => {
+        item.toggleAttribute('hidden', i < (page - 1) * pageSize || i >= page * pageSize);
+      });
+      links.forEach((link) => {
+        const label = link.getAttribute('aria-label') || '';
+        let target = Number(link.getAttribute('data-page'));
+        if (label === 'First page') target = 1;
+        else if (label === 'Previous page') target = Math.max(1, page - 1);
+        else if (label === 'Next page') target = Math.min(totalPages, page + 1);
+        else if (label === 'Last page') target = totalPages;
+        link.setAttribute('data-page', String(target));
+        link.setAttribute('href', `?localePage=${target}#locales`);
+        if (label.startsWith('Page ')) {
+          if (target === page) link.setAttribute('aria-current', 'page');
+          else link.removeAttribute('aria-current');
+        }
+        const atEdge =
+          ((label === 'First page' || label === 'Previous page') && page <= 1) ||
+          ((label === 'Next page' || label === 'Last page') && page >= totalPages);
+        if (atEdge) link.setAttribute('aria-disabled', 'true');
+        else link.removeAttribute('aria-disabled');
+      });
+      if (status) {
+        const from = items.length === 0 ? 0 : (page - 1) * pageSize + 1;
+        const to = Math.min(items.length, page * pageSize);
+        status.textContent = `Showing ${from}–${to} of ${items.length} seeded locales · page ${page} of ${totalPages}.`;
+      }
+    };
+
+    links.forEach((link) => {
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        page = Math.min(totalPages, Math.max(1, Number(link.getAttribute('data-page')) || 1));
+        history.replaceState(null, '', `?localePage=${page}#locales`);
+        render();
+      });
+    });
+    render();
+  }
+</script>

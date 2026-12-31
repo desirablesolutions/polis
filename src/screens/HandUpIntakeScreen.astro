@@ -1,0 +1,656 @@
+---
+// Screen (v0.8.0): Hand-Up intake — consent-first, local-only case packet.
+// Route/title/Layout owned by src/routes/registry.ts + [...path].astro.
+// Data contract (Lane A): src/data/handup.ts exports HANDUP_SECTORS +
+// HANDUP_OFFICIALS.
+// This screen NEVER sends anything: it saves to localStorage
+// ('polis-handup-cases') and offers export/print for the person to use.
+import { HANDUP_SECTORS as SECTORS, HANDUP_OFFICIALS } from '../data/handup';
+import {
+  accent, body, btn, btnPrimary, card, chipGold, eyebrow, h1, h2, h3, hero,
+  lead, link, muted, small,
+} from '../components/tokens';
+
+type Any = Record<string, any>;
+const asArray = (v: any): Any[] =>
+  Array.isArray(v) ? v : v && typeof v === 'object'
+    ? Object.entries(v).map(([k, val]) =>
+        val && typeof val === 'object' ? { id: k, ...val } : { id: k, value: val })
+    : [];
+const pick = (o: Any, ...keys: string[]) => {
+  for (const k of keys) if (o?.[k] !== undefined && o?.[k] !== null && o?.[k] !== '') return o[k];
+  return undefined;
+};
+const sectors = asArray(SECTORS as any).map((s) => ({
+  id: String(pick(s, 'id', 'key', 'slug') ?? pick(s, 'label', 'name', 'title') ?? 'sector'),
+  label: String(pick(s, 'label', 'name', 'title') ?? 'Support'),
+  blurb: pick(s, 'plainNeed', 'blurb', 'description', 'note', 'detail'),
+  // Base requirements are obligations on the system — ideal specific asks.
+  asks: (Array.isArray(s.baseRequirements) ? s.baseRequirements.slice(0, 2).map((r: string) => `Please ensure: ${r.charAt(0).toLowerCase()}${r.slice(1)}`)
+    : asArray(pick(s, 'asks', 'specificAsks') ?? []).map((a) =>
+        typeof a === 'string' ? a : String(pick(a, 'label', 'text', 'title') ?? ''))),
+}));
+const officials = asArray(HANDUP_OFFICIALS as any).map((o) => ({
+  id: String(pick(o, 'id', 'key', 'slug') ?? pick(o, 'name', 'label', 'title') ?? 'official'),
+  name: String(pick(o, 'name', 'label', 'title') ?? 'Official'),
+  title: String(pick(o, 'title', 'office', 'role') ?? ''),
+  level: pick(o, 'level', 'jurisdiction', 'area'),
+  email: pick(o, 'email', 'contactEmail', 'publicRoute'),
+  url: pick(o, 'url', 'contactUrl', 'href', 'website'),
+  asks: typeof o.askFor === 'string' && o.askFor ? [`Use your office for what it can move: ${o.askFor}`]
+    : asArray(pick(o, 'asks', 'specificAsks') ?? []).map((a) =>
+        typeof a === 'string' ? a : String(pick(a, 'label', 'text', 'title') ?? '')),
+}));
+const nav = [
+  { href: '/handup', label: 'Hand-Up' },
+  { href: '/handup/intake', label: 'Intake' },
+  { href: '/handup/academy', label: 'Academy' },
+  { href: '/handup/phaneron', label: 'Phaneron' },
+  { href: '/handup/tracker', label: 'Tracker' },
+];
+const steps = ['Consent', 'Who & where (coarse)', 'Needs', 'Story, skills & goals', 'Contact you control', 'Official & asks', 'Packet'];
+const inputCls =
+  'bevel-input w-full rounded-xl border border-polis-border bg-polis-surface px-3 py-2 text-[13.5px] text-polis-text disabled:opacity-50';
+const labelCls = 'block text-[12.5px] font-semibold';
+---
+  <section class={hero}>
+    <p class={eyebrow}>Hand-Up intake · consent-first · never sends</p>
+    <h1 class={h1}>Tell it once, <em class={accent}>on your terms</em></h1>
+    <p class={lead}>
+      This builds a case packet <strong>on this device only</strong>, addressed to an
+      official you choose. Nothing is transmitted, submitted, or shared by this page —
+      ever. You review the packet, export or print it, and decide if, when, and how
+      it goes anywhere. In crisis tonight? Call <a class={link} href="tel:211">2-1-1</a>,
+      <a class={link} href="tel:988">9-8-8</a>, or the DV hotline
+      <a class={link} href="tel:+18007997233">1-800-799-7233</a> first — forms can wait.
+    </p>
+    <nav aria-label="Hand-Up sections" class="flex flex-wrap gap-1.5">
+      {nav.map((n) => (
+        <a href={n.href} aria-current={n.href === '/handup/intake' ? 'page' : undefined}
+           class={`${btn} bevel-btn ${n.href === '/handup/intake' ? 'border-polis-rose/60 text-polis-rose' : ''}`}>{n.label}</a>
+      ))}
+    </nav>
+  </section>
+
+  <ol id="hu-steps" class="mt-3 flex flex-wrap gap-1.5" aria-label="Intake progress">
+    {steps.map((s, i) => (
+      <li><button type="button" data-step-btn={i} class={`${btn} bevel-btn`} aria-current={i === 0 ? 'step' : undefined}>{i + 1}. {s}</button></li>
+    ))}
+  </ol>
+  <p id="hu-live" class={`${small} ${muted} mt-2`} role="status" aria-live="polite"></p>
+
+  <form id="hu-form" class="mt-2 flex flex-col gap-3" novalidate>
+    <!-- 0 · Consent -->
+    <section class={`${card} bevel-card`} data-step="0" aria-labelledby="hu-h0">
+      <h2 id="hu-h0" class={h2} tabindex="-1">Consent, section by section</h2>
+      <p class={`${body} ${muted} mt-1`}>
+        Check only what you are willing to include in the packet. Unchecked sections
+        are left out entirely — not hidden, not sent, not stored in the packet.
+        You can change your mind and delete the case at any time.
+      </p>
+      <fieldset class="mt-3 flex flex-col gap-2">
+        <legend class={labelCls}>Include in my packet:</legend>
+        {[
+          ['needs', 'My needs and urgency (sectors I pick)'],
+          ['locale', 'Coarse locale only — city/county, never an exact location'],
+          ['story', 'My story, in my words (always optional)'],
+          ['skills', 'My skills, goals, and work interests'],
+          ['contact', 'A contact route I control, with safe times'],
+        ].map(([k, label]) => (
+          <label class={`${body} flex items-start gap-2`}>
+            <input type="checkbox" name="consent" value={k} class="mt-0.5 h-4 w-4 shrink-0" />
+            <span>{label}</span>
+          </label>
+        ))}
+      </fieldset>
+      <label class={`${body} mt-4 flex items-start gap-2`}>
+        <input type="checkbox" id="hu-understand" class="mt-0.5 h-4 w-4 shrink-0" />
+        <span>I understand this page <strong>never sends anything</strong>. The packet is
+        saved only in this browser, and sending it — if I choose to — is my own act.</span>
+      </label>
+      <p class={`${small} ${muted} mt-3`}>
+        Rights: export (JSON / Markdown / print) and delete are built into the last
+        step and the <a class={link} href="/handup/tracker">tracker</a>. Clearing this
+        browser's site data also erases everything.
+      </p>
+    </section>
+
+    <!-- 1 · Who & coarse locale -->
+    <section class={`${card} bevel-card`} data-step="1" aria-labelledby="hu-h1" hidden>
+      <h2 id="hu-h1" class={h2} tabindex="-1">Who — alias by default</h2>
+      <div class="mt-3 grid gap-3 sm:grid-cols-2">
+        <div>
+          <label class={labelCls} for="hu-alias">Name to use (alias is fine)</label>
+          <input id="hu-alias" class={inputCls} autocomplete="off" />
+          <p class={`${small} ${muted} mt-1`}>Pre-filled with a generated alias. Change it to anything — or nothing real at all.</p>
+        </div>
+        <div>
+          <label class={labelCls} for="hu-pronouns">Pronouns (optional)</label>
+          <input id="hu-pronouns" class={inputCls} autocomplete="off" placeholder="e.g. she/her" />
+        </div>
+        <div>
+          <label class={labelCls} for="hu-household">Household size (optional)</label>
+          <input id="hu-household" class={inputCls} type="number" min="1" max="30" inputmode="numeric" />
+        </div>
+        <div>
+          <label class={labelCls} for="hu-situation">Current situation (optional)</label>
+          <select id="hu-situation" class={inputCls}>
+            <option value="">Prefer not to say</option>
+            <option>Unsheltered / outside</option><option>Emergency shelter</option>
+            <option>Transitional housing</option><option>Car / vehicle</option>
+            <option>Motel / hotel (self-pay)</option><option>Doubled up with others</option>
+            <option>Housed but at risk</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+      <fieldset class="mt-4" data-consent-gate="locale">
+        <legend class={labelCls}>Coarse locale — city/county only</legend>
+        <p class={`${small} ${muted} mt-1`}>
+          Enough for the right office to own your case. <strong>Never</strong> an exact
+          address, intersection, encampment, or where you sleep.
+        </p>
+        <div class="mt-2 grid gap-3 sm:grid-cols-3">
+          <div><label class={labelCls} for="hu-city">City / town</label>
+            <input id="hu-city" class={inputCls} autocomplete="off" placeholder="e.g. Duluth" /></div>
+          <div><label class={labelCls} for="hu-county">County</label>
+            <input id="hu-county" class={inputCls} autocomplete="off" placeholder="e.g. Gwinnett" /></div>
+          <div><label class={labelCls} for="hu-state">State</label>
+            <input id="hu-state" class={inputCls} autocomplete="off" placeholder="GA" maxlength="2" /></div>
+        </div>
+      </fieldset>
+    </section>
+
+    <!-- 2 · Needs -->
+    <section class={`${card} bevel-card`} data-step="2" aria-labelledby="hu-h2" hidden>
+      <h2 id="hu-h2" class={h2} tabindex="-1">Needs &amp; urgency</h2>
+      <label class={`${body} mt-2 flex items-start gap-2`}>
+        <input type="checkbox" id="hu-tonight" class="mt-0.5 h-4 w-4 shrink-0" />
+        <span><strong>I need a safe place tonight.</strong> (If so, please also call
+        <a class={link} href="tel:211">2-1-1</a> — this packet alone cannot dispatch a bed.)</span>
+      </label>
+      <div class="mt-3 flex flex-col gap-2" data-consent-gate="needs">
+        {sectors.map((s) => (
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-polis-border p-3">
+            <label class={`${body} flex min-w-[180px] flex-1 items-start gap-2`}>
+              <input type="checkbox" name="need" value={s.id} class="mt-0.5 h-4 w-4 shrink-0" />
+              <span><strong>{s.label}</strong>{s.blurb ? <span class={`${small} ${muted} block`}>{String(s.blurb)}</span> : null}</span>
+            </label>
+            <label class={small}>Urgency
+              <select name={`urgency-${s.id}`} class={`${inputCls} mt-1 w-auto`} disabled aria-label={`Urgency for ${s.label}`}>
+                <option value="soon">Soon</option>
+                <option value="urgent">Urgent (days)</option>
+                <option value="tonight">Tonight</option>
+                <option value="planning">Planning ahead</option>
+              </select>
+            </label>
+          </div>
+        ))}
+        {sectors.length === 0 ? <p class={`${body} ${muted}`}>Sector list is being seeded; use the custom ask in step 6 meanwhile.</p> : null}
+      </div>
+      <div class="mt-3">
+        <label class={labelCls} for="hu-need-note">Anything specific? (optional)</label>
+        <textarea id="hu-need-note" class={inputCls} rows="3" placeholder="e.g. wheelchair-accessible unit; service animal; near a bus line"></textarea>
+      </div>
+    </section>
+
+    <!-- 3 · Story, skills, goals -->
+    <section class={`${card} bevel-card`} data-step="3" aria-labelledby="hu-h3" hidden>
+      <h2 id="hu-h3" class={h2} tabindex="-1">Story, skills &amp; goals</h2>
+      <div data-consent-gate="story">
+        <label class={labelCls} for="hu-story">Your story — optional, your words</label>
+        <p class={`${small} ${muted}`}>Needs and asks stand without this. Share only what helps; skip anything that costs you to retell.</p>
+        <textarea id="hu-story" class={`${inputCls} mt-1`} rows="5"></textarea>
+      </div>
+      <div class="mt-4 grid gap-3 sm:grid-cols-2" data-consent-gate="skills">
+        <div>
+          <label class={labelCls} for="hu-skills">Skills &amp; experience</label>
+          <textarea id="hu-skills" class={inputCls} rows="3" placeholder="Trades, care work, languages, licenses, anything you can do"></textarea>
+        </div>
+        <div>
+          <label class={labelCls} for="hu-goals">Goals</label>
+          <textarea id="hu-goals" class={inputCls} rows="3" placeholder="Housing, work, school, health — in your order"></textarea>
+        </div>
+        <div>
+          <label class={labelCls} for="hu-work">Work interest</label>
+          <select id="hu-work" class={inputCls}>
+            <option value="">Not right now / housing first</option>
+            <option>Full-time</option><option>Part-time</option>
+            <option>Gig / day work</option><option>Training first (Academy)</option>
+            <option>Remote only</option>
+          </select>
+        </div>
+        <label class={`${body} flex items-end gap-2 pb-2`}>
+          <input type="checkbox" id="hu-academy" class="h-4 w-4 shrink-0" />
+          <span>Interested in the <a class={link} href="/handup/academy">Hand-Up Academy</a></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 4 · Contact -->
+    <section class={`${card} bevel-card`} data-step="4" aria-labelledby="hu-h4" hidden>
+      <h2 id="hu-h4" class={h2} tabindex="-1">Contact you control</h2>
+      <p class={`${body} ${muted} mt-1`}>
+        Only a route you can safely receive on. Leave blank to stay unreachable —
+        the packet still works as a printed hand-carry.
+      </p>
+      <div data-consent-gate="contact">
+        <div class="mt-3 grid gap-3 sm:grid-cols-2">
+          <div>
+            <label class={labelCls} for="hu-contact-method">Method</label>
+            <select id="hu-contact-method" class={inputCls}>
+              <option value="">Do not contact me</option>
+              <option value="phone">Phone call</option><option value="text">Text message</option>
+              <option value="email">Email</option><option value="voicemail">Voicemail only</option>
+              <option value="via-org">Via an organization I name below</option>
+            </select>
+          </div>
+          <div>
+            <label class={labelCls} for="hu-contact-value">Number / address / org</label>
+            <input id="hu-contact-value" class={inputCls} autocomplete="off" />
+          </div>
+          <div>
+            <label class={labelCls} for="hu-safe-name">Name to ask for</label>
+            <input id="hu-safe-name" class={inputCls} autocomplete="off" placeholder="Defaults to your alias" />
+          </div>
+          <div>
+            <label class={labelCls} for="hu-language">Preferred language</label>
+            <input id="hu-language" class={inputCls} autocomplete="off" placeholder="e.g. English, Español" />
+          </div>
+        </div>
+        <fieldset class="mt-3">
+          <legend class={labelCls}>Safe times to reach me</legend>
+          <div class="mt-1 flex flex-wrap gap-x-4 gap-y-1">
+            {['Morning', 'Afternoon', 'Evening', 'Weekends', 'Any time'].map((t) => (
+              <label class={`${body} flex items-center gap-1.5`}>
+                <input type="checkbox" name="safe-time" value={t} class="h-4 w-4" /> {t}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <div class="mt-3">
+          <label class={labelCls} for="hu-contact-note">Safety notes (optional)</label>
+          <textarea id="hu-contact-note" class={inputCls} rows="2" placeholder="e.g. do not leave voicemail; text first; shared phone"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · Official & asks -->
+    <section class={`${card} bevel-card`} data-step="5" aria-labelledby="hu-h5" hidden>
+      <h2 id="hu-h5" class={h2} tabindex="-1">Address it to someone who can act</h2>
+      <div class="mt-3">
+        <label class={labelCls} for="hu-official">Chosen official / office</label>
+        <select id="hu-official" class={inputCls}>
+          <option value="">General — to whom it may concern</option>
+          {officials.map((o) => (
+            <option value={o.id}>{o.name}{o.title ? ` — ${o.title}` : ''}{o.level ? ` (${String(o.level)})` : ''}</option>
+          ))}
+        </select>
+        <p id="hu-official-route" class={`${small} ${muted} mt-1`}></p>
+      </div>
+      <fieldset class="mt-4">
+        <legend class={labelCls}>Specific asks (check what you are asking for)</legend>
+        <div id="hu-asks" class="mt-2 flex flex-col gap-2"></div>
+        <p class={`${small} ${muted} mt-1`}>Asks are suggested from your needs and the chosen office; edit freely below.</p>
+      </fieldset>
+      <div class="mt-3 grid gap-3 sm:grid-cols-2">
+        <div>
+          <label class={labelCls} for="hu-custom-ask">Custom ask (optional)</label>
+          <input id="hu-custom-ask" class={inputCls} placeholder="e.g. a named caseworker within 5 business days" />
+        </div>
+        <div>
+          <label class={labelCls} for="hu-timeline">Requested response by</label>
+          <input id="hu-timeline" class={inputCls} type="date" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · Packet -->
+    <section class={`${card} bevel-card`} data-step="6" aria-labelledby="hu-h6" hidden>
+      <h2 id="hu-h6" class={h2} tabindex="-1">Your case packet</h2>
+      <p class={`${body} ${muted} mt-1`}>
+        Preview below — only consented sections appear. Save it to this device,
+        export it, print it, then send or hand-carry it yourself if you choose.
+        <span class={chipGold}>never sent by POLIS</span>
+      </p>
+      <pre id="hu-packet" class="bevel-inset mt-3 max-h-[55vh] overflow-auto whitespace-pre-wrap rounded-xl border border-polis-border bg-polis-surface p-3 text-[12.5px] leading-[1.55]" tabindex="0" aria-label="Case packet preview"></pre>
+      <div class="mt-3 flex flex-wrap gap-2" data-hu-actions>
+        <button type="button" id="hu-save" class={`${btnPrimary} bevel-btn`}>Save case on this device</button>
+        <button type="button" id="hu-copy" class={`${btn} bevel-btn`}>Copy packet</button>
+        <button type="button" id="hu-dl-md" class={`${btn} bevel-btn`}>Download Markdown</button>
+        <button type="button" id="hu-dl-json" class={`${btn} bevel-btn`}>Download JSON</button>
+        <button type="button" id="hu-print" class={`${btn} bevel-btn`}>Print packet</button>
+        <a class={`${btn} bevel-btn`} href="/handup/tracker">Open tracker</a>
+      </div>
+      <div class="mt-4 border-t border-polis-border pt-3" data-hu-actions>
+        <h3 class={h3}>Your rights, concretely</h3>
+        <p class={`${small} ${muted} mt-1`}>
+          Export: the downloads above are complete copies. Delete: the button below
+          erases this case from this browser; the tracker can erase any case.
+          Nothing exists anywhere else to request deletion from.
+        </p>
+        <button type="button" id="hu-delete" class={`${btn} bevel-btn mt-2 text-polis-rose`}>Delete this case from this device</button>
+      </div>
+    </section>
+
+    <div class="flex flex-wrap items-center justify-between gap-2" data-hu-actions>
+      <button type="button" id="hu-back" class={`${btn} bevel-btn`} disabled>← Back</button>
+      <button type="button" id="hu-next" class={`${btnPrimary} bevel-btn`}>Continue →</button>
+    </div>
+  </form>
+
+  <style>
+    @media print {
+      #hu-steps, #hu-live, [data-hu-actions], nav { display: none !important; }
+      #hu-form section[data-step] { display: none !important; }
+      #hu-form section[data-step="6"] { display: block !important; border: none !important; box-shadow: none !important; }
+      #hu-packet { max-height: none !important; overflow: visible !important; }
+    }
+  </style>
+
+<script define:vars={{ sectors, officials }}>
+  const KEY = 'polis-handup-cases';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const live = $('#hu-live');
+  const say = (m) => { live.textContent = m; };
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
+  const store = (cases) => localStorage.setItem(KEY, JSON.stringify(cases));
+  const uid = () => 'hu-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+  const params = new URLSearchParams(location.search);
+  let caseId = params.get('case') || null;
+  let step = 0;
+  const LAST = 6;
+
+  // Alias by default.
+  const aliasEl = $('#hu-alias');
+  if (!aliasEl.value) aliasEl.value = 'Neighbor-' + Math.floor(1000 + Math.random() * 9000);
+
+  // Preselect sector from /handup sector cards.
+  const preSector = params.get('sector');
+  if (preSector) {
+    const box = $(`input[name="need"][value="${CSS.escape(preSector)}"]`);
+    if (box) { box.checked = true; box.dispatchEvent(new Event('change', { bubbles: true })); }
+    const consentNeeds = $('input[name="consent"][value="needs"]');
+    if (consentNeeds) consentNeeds.checked = true;
+  }
+
+  // Urgency selects follow their checkbox.
+  $$('input[name="need"]').forEach((box) => {
+    const sel = $(`select[name="urgency-${CSS.escape(box.value)}"]`);
+    const sync = () => { if (sel) sel.disabled = !box.checked; };
+    box.addEventListener('change', sync); sync();
+  });
+
+  // Consent gates: unconsented sections are disabled and excluded.
+  function applyConsent() {
+    const consented = new Set($$('input[name="consent"]:checked').map((c) => c.value));
+    $$('[data-consent-gate]').forEach((gate) => {
+      const on = consented.has(gate.dataset.consentGate);
+      gate.setAttribute('aria-disabled', String(!on));
+      $$('input, select, textarea', gate).forEach((el) => { el.disabled = !on; });
+      gate.style.opacity = on ? '' : '0.55';
+    });
+    // Urgency selects stay tied to their need checkbox even when consented.
+    if (consented.has('needs')) {
+      $$('input[name="need"]').forEach((box) => {
+        const sel = $(`select[name="urgency-${CSS.escape(box.value)}"]`);
+        if (sel) sel.disabled = !box.checked;
+      });
+    }
+    return consented;
+  }
+  $$('input[name="consent"]').forEach((c) => c.addEventListener('change', applyConsent));
+
+  const sectorLabel = (id) => (sectors.find((s) => s.id === id) || {}).label || id;
+  const chosenOfficial = () => officials.find((o) => o.id === $('#hu-official').value) || null;
+
+  function suggestedAsks() {
+    const asks = [];
+    const off = chosenOfficial();
+    (off?.asks || []).forEach((a) => a && asks.push(a));
+    $$('input[name="need"]:checked').forEach((box) => {
+      const s = sectors.find((x) => x.id === box.value);
+      const list = (s?.asks || []).filter(Boolean);
+      if (list.length) list.forEach((a) => asks.push(a));
+      else asks.push(`A concrete referral and next step for ${sectorLabel(box.value).toLowerCase()} support`);
+    });
+    asks.push('A named point of contact and a written response by the date requested');
+    asks.push('Confirmation of receipt, and what happens if I miss a call or appointment');
+    return [...new Set(asks)];
+  }
+  function renderAsks(keepChecked) {
+    const wrap = $('#hu-asks');
+    const prev = keepChecked ? new Set($$('input[name="ask"]:checked').map((c) => c.value)) : null;
+    wrap.textContent = '';
+    suggestedAsks().forEach((a) => {
+      const label = document.createElement('label');
+      label.className = 'flex items-start gap-2 text-[13px] leading-[1.5]';
+      const box = document.createElement('input');
+      box.type = 'checkbox'; box.name = 'ask'; box.value = a;
+      box.className = 'mt-0.5 h-4 w-4 shrink-0';
+      box.checked = prev ? prev.has(a) : true;
+      const span = document.createElement('span'); span.textContent = a;
+      label.append(box, span); wrap.append(label);
+    });
+    const off = chosenOfficial();
+    $('#hu-official-route').textContent = off
+      ? [off.title, off.level, off.email ? `public contact: ${off.email}` : '', off.url ? `public page: ${off.url}` : '']
+          .filter(Boolean).join(' · ') + ' — you send it yourself; this page does not.'
+      : 'Addressed generally. Picking a named office usually gets a faster, owned response.';
+  }
+  $('#hu-official').addEventListener('change', () => renderAsks(true));
+  $$('input[name="need"]').forEach((b) => b.addEventListener('change', () => renderAsks(true)));
+
+  function collect() {
+    const consented = applyConsent();
+    const off = chosenOfficial();
+    const val = (id) => ($(id)?.value || '').trim();
+    const needs = consented.has('needs')
+      ? $$('input[name="need"]:checked').map((b) => ({
+          sector: b.value, label: sectorLabel(b.value),
+          urgency: $(`select[name="urgency-${CSS.escape(b.value)}"]`)?.value || 'soon',
+        }))
+      : [];
+    return {
+      id: caseId || uid(),
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+      status: 'draft',
+      alias: val('#hu-alias') || 'Neighbor',
+      pronouns: val('#hu-pronouns'),
+      household: val('#hu-household'),
+      situation: val('#hu-situation'),
+      consent: Object.fromEntries([...consented].map((k) => [k, true])),
+      locale: consented.has('locale')
+        ? { city: val('#hu-city'), county: val('#hu-county'), state: val('#hu-state') } : null,
+      needs,
+      needTonight: $('#hu-tonight').checked,
+      needNote: consented.has('needs') ? val('#hu-need-note') : '',
+      story: consented.has('story') ? val('#hu-story') : '',
+      skills: consented.has('skills') ? val('#hu-skills') : '',
+      goals: consented.has('skills') ? val('#hu-goals') : '',
+      workInterest: consented.has('skills') ? val('#hu-work') : '',
+      academyInterest: consented.has('skills') && $('#hu-academy').checked,
+      contact: consented.has('contact') ? {
+        method: val('#hu-contact-method'), value: val('#hu-contact-value'),
+        safeName: val('#hu-safe-name'), language: val('#hu-language'),
+        safeTimes: $$('input[name="safe-time"]:checked').map((c) => c.value),
+        note: val('#hu-contact-note'),
+      } : null,
+      official: off ? { id: off.id, name: off.name, title: off.title, email: off.email || '', url: off.url || '' } : null,
+      asks: [...$$('input[name="ask"]:checked').map((c) => c.value),
+             ...(val('#hu-custom-ask') ? [val('#hu-custom-ask')] : [])],
+      responseBy: val('#hu-timeline'),
+      followUpDate: '',
+      outcomeLog: [],
+    };
+  }
+
+  function packetMarkdown(c) {
+    const L = [];
+    const date = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    L.push(`# Hand-Up case packet — ${c.alias}`, '', date, '');
+    L.push(c.official
+      ? `To: ${c.official.name}${c.official.title ? `, ${c.official.title}` : ''}`
+      : 'To: Whom it may concern', '');
+    L.push(`Dear ${c.official ? c.official.name : 'neighbor'},`, '');
+    L.push(`I am writing as ${c.alias}${c.pronouns ? ` (${c.pronouns})` : ''} to ask for a hand up — housing first, with support around it. I prepared this packet myself and chose what to include. Please treat the contact and safety details below exactly as written.`, '');
+    if (c.needTonight) L.push('**I need a safe place tonight.**', '');
+    if (c.situation || c.household) L.push(`Situation: ${[c.situation, c.household ? `household of ${c.household}` : ''].filter(Boolean).join('; ')}.`, '');
+    if (c.locale && (c.locale.city || c.locale.county))
+      L.push(`Coarse locale: ${[c.locale.city, c.locale.county && `${c.locale.county} County`, c.locale.state].filter(Boolean).join(', ')} (exact location intentionally not shared).`, '');
+    if (c.needs.length) {
+      L.push('## What I need', '');
+      c.needs.forEach((n) => L.push(`- ${n.label} — urgency: ${n.urgency}`));
+      if (c.needNote) L.push('', c.needNote);
+      L.push('');
+    }
+    if (c.story) L.push('## My story, in my words', '', c.story, '');
+    if (c.skills || c.goals || c.workInterest || c.academyInterest) {
+      L.push('## Skills & goals', '');
+      if (c.skills) L.push(`Skills: ${c.skills}`, '');
+      if (c.goals) L.push(`Goals: ${c.goals}`, '');
+      if (c.workInterest) L.push(`Work interest: ${c.workInterest}.`, '');
+      if (c.academyInterest) L.push('Interested in the Hand-Up Academy.', '');
+    }
+    if (c.asks.length) {
+      L.push('## Specific asks', '');
+      c.asks.forEach((a, i) => L.push(`${i + 1}. ${a}`));
+      L.push('');
+    }
+    if (c.responseBy) L.push(`Please respond by ${c.responseBy}.`, '');
+    if (c.contact && c.contact.method) {
+      L.push('## How to reach me (my terms)', '');
+      L.push(`- Method: ${c.contact.method}${c.contact.value ? ` — ${c.contact.value}` : ''}`);
+      if (c.contact.safeName) L.push(`- Ask for: ${c.contact.safeName}`);
+      if (c.contact.safeTimes.length) L.push(`- Safe times: ${c.contact.safeTimes.join(', ')}`);
+      if (c.contact.language) L.push(`- Preferred language: ${c.contact.language}`);
+      if (c.contact.note) L.push(`- Safety note: ${c.contact.note}`);
+      L.push('');
+    } else {
+      L.push('## Contact', '', 'I have not provided a contact route. Please respond through the channel by which you received this packet.', '');
+    }
+    L.push('Thank you for reading this as a neighbor, not a case number.', '', `— ${c.alias}`, '',
+      '---', 'Prepared with POLIS Hand-Up intake. Consent-scoped by the author; coarse locale only; sent (if at all) by the author personally.');
+    return L.join('\n');
+  }
+
+  function refreshPacket() {
+    const c = collect();
+    $('#hu-packet').textContent = packetMarkdown(c);
+    return c;
+  }
+
+  function showStep(n, focus = true) {
+    step = Math.max(0, Math.min(LAST, n));
+    $$('section[data-step]').forEach((s) => { s.hidden = Number(s.dataset.step) !== step; });
+    $$('[data-step-btn]').forEach((b, i) => {
+      b.setAttribute('aria-current', i === step ? 'step' : 'false');
+      b.classList.toggle('text-polis-rose', i === step);
+      b.classList.toggle('border-polis-rose/60', i === step);
+    });
+    $('#hu-back').disabled = step === 0;
+    $('#hu-next').textContent = step === LAST ? 'Review complete ✓' : 'Continue →';
+    if (step === 5) renderAsks(true);
+    if (step === LAST) refreshPacket();
+    if (focus) $(`#hu-h${step}`)?.focus({ preventScroll: false });
+    say(`Step ${step + 1} of ${LAST + 1}.`);
+  }
+  function gate() {
+    if (step === 0) {
+      if (!$('#hu-understand').checked) { say('Please confirm you understand this page never sends anything.'); $('#hu-understand').focus(); return false; }
+      if (!$$('input[name="consent"]:checked').length) { say('Check at least one section to include — needs is a good start.'); return false; }
+    }
+    return true;
+  }
+  $('#hu-next').addEventListener('click', () => { if (step < LAST && gate()) showStep(step + 1); });
+  $('#hu-back').addEventListener('click', () => showStep(step - 1));
+  $$('[data-step-btn]').forEach((b) => b.addEventListener('click', () => {
+    const target = Number(b.dataset.stepBtn);
+    if (target > step && !gate()) return;
+    showStep(target);
+  }));
+
+  function saveCase() {
+    const c = refreshPacket();
+    c.packetMarkdown = packetMarkdown(c);
+    const cases = load();
+    const i = cases.findIndex((x) => x.id === c.id);
+    if (i >= 0) {
+      c.createdAt = cases[i].createdAt || c.createdAt;
+      c.status = cases[i].status === 'draft' ? 'consented' : cases[i].status;
+      c.followUpDate = cases[i].followUpDate || '';
+      c.outcomeLog = cases[i].outcomeLog || [];
+      cases[i] = c;
+    } else {
+      c.status = 'consented';
+      cases.unshift(c);
+    }
+    caseId = c.id;
+    store(cases);
+    say('Case saved on this device only. Track it any time in the tracker.');
+    return c;
+  }
+  const download = (name, text, type) => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type }));
+    a.download = name; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  };
+  $('#hu-save').addEventListener('click', saveCase);
+  $('#hu-copy').addEventListener('click', async () => {
+    const c = refreshPacket();
+    try { await navigator.clipboard.writeText(packetMarkdown(c)); say('Packet copied. Paste it wherever you choose to send it.'); }
+    catch { say('Copy was blocked by the browser — use Download Markdown instead.'); }
+  });
+  $('#hu-dl-md').addEventListener('click', () => {
+    const c = saveCase();
+    download(`handup-${c.alias.replace(/[^\w-]+/g, '-')}.md`, c.packetMarkdown, 'text/markdown');
+  });
+  $('#hu-dl-json').addEventListener('click', () => {
+    const c = saveCase();
+    download(`handup-${c.alias.replace(/[^\w-]+/g, '-')}.json`, JSON.stringify(c, null, 2), 'application/json');
+  });
+  $('#hu-print').addEventListener('click', () => { saveCase(); window.print(); });
+  $('#hu-delete').addEventListener('click', () => {
+    if (!caseId) { say('Nothing saved yet — there is nothing to delete.'); return; }
+    if (!confirm('Delete this case from this device? This cannot be undone.')) return;
+    store(load().filter((x) => x.id !== caseId));
+    caseId = null;
+    say('Case deleted from this device.');
+  });
+
+  // Reopen an existing case from the tracker (?case=id).
+  if (caseId) {
+    const c = load().find((x) => x.id === caseId);
+    if (c) {
+      const set = (id, v) => { const el = $(id); if (el && v != null) el.value = v; };
+      set('#hu-alias', c.alias); set('#hu-pronouns', c.pronouns);
+      set('#hu-household', c.household); set('#hu-situation', c.situation);
+      $$('input[name="consent"]').forEach((b) => { b.checked = !!(c.consent || {})[b.value]; });
+      $('#hu-understand').checked = true;
+      if (c.locale) { set('#hu-city', c.locale.city); set('#hu-county', c.locale.county); set('#hu-state', c.locale.state); }
+      (c.needs || []).forEach((n) => {
+        const box = $(`input[name="need"][value="${CSS.escape(n.sector)}"]`);
+        if (box) { box.checked = true; const sel = $(`select[name="urgency-${CSS.escape(n.sector)}"]`); if (sel) sel.value = n.urgency || 'soon'; }
+      });
+      $('#hu-tonight').checked = !!c.needTonight;
+      set('#hu-need-note', c.needNote); set('#hu-story', c.story);
+      set('#hu-skills', c.skills); set('#hu-goals', c.goals); set('#hu-work', c.workInterest);
+      $('#hu-academy').checked = !!c.academyInterest;
+      if (c.contact) {
+        set('#hu-contact-method', c.contact.method); set('#hu-contact-value', c.contact.value);
+        set('#hu-safe-name', c.contact.safeName); set('#hu-language', c.contact.language);
+        set('#hu-contact-note', c.contact.note);
+        $$('input[name="safe-time"]').forEach((b) => { b.checked = (c.contact.safeTimes || []).includes(b.value); });
+      }
+      if (c.official) set('#hu-official', c.official.id);
+      set('#hu-timeline', c.responseBy);
+      say(`Reopened case for ${c.alias}. Editing and saving updates it in place.`);
+    }
+  }
+
+  applyConsent();
+  renderAsks(false);
+  showStep(0, false);
+</script>

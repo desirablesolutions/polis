@@ -1,0 +1,308 @@
+---
+import '../styles/global.css';
+import { Home, Compass, Bell, UserPlus, MessagesSquare, PhoneCall, ScanSearch, Bookmark, CircleUserRound, Ellipsis, PenLine, Landmark, Wallet, TrendingUp, Eye, HeartHandshake, Flame, Globe2, BookOpen, GraduationCap, Orbit, Map as MapIcon, ListTree, Newspaper, Network, Scale, Sparkles, Info } from 'lucide-react';
+import { FloatingHeader, FloatingFooter, ResizeHandle, NodeCard, Countdown } from '../components/Chrome';
+import { NavEnhancements } from '../components/shell/NavEnhancements';
+import { LocaleSwitcher } from '../components/LocaleSwitcher';
+import { states, counties, cities, officialsNational, entities, users, posts, stateHref, countyHref, cityHref, POLIS_VERSION } from '../services/repository';
+import { issues, people, sources } from '../services/data';
+import { canonicalLivingCostPath, enemyCases, livingCostLocales } from '../routes/generate';
+import RailShowcase from '../components/RailShowcase';
+
+const {
+  title = 'POLIS — People’s Oversight & Local Intelligence System',
+  description = 'POLIS: People’s Oversight & Local Intelligence System. A citizen townhall and auditing instrument — nation to neighborhood, seeded in Gwinnett County.',
+} = Astro.props;
+const path = Astro.url.pathname;
+// Enemies of the People (v0.7.0): Lincoln icon from the parallel components
+// lane, glob-loaded so this shell builds before it lands and picks it up the
+// moment it does (named `LincolnIcon`, default, or `Lincoln` export; props
+// size/strokeWidth like the lucide rail icons). Fallback until then: Landmark.
+const lincolnMods = import.meta.glob('../components/enemies/LincolnIcon.tsx', { eager: true }) as Record<string, any>;
+const lincolnMod: any = Object.values(lincolnMods)[0] ?? {};
+const LincolnIcon: any = lincolnMod.LincolnIcon ?? lincolnMod.default ?? lincolnMod.Lincoln ?? Landmark;
+const nav: Array<[any, string, string, string?]> = [
+  [Home, 'Agora', '/'],
+  [Globe2, 'Nation', '/nation'],
+  [MapIcon, 'Map', '/map'],
+  [BookOpen, 'Directory', '/directory'],
+  [Newspaper, 'News', '/news'],
+  [Wallet, 'Ledger', '/ledger'],
+  [LincolnIcon, 'Enemies', '/enemies'],
+  [Scale, 'Living Cost', '/living-cost'],
+  [HeartHandshake, 'Hand-Up', '/handup'],
+  [Network, 'Infrastructure', '/infrastructure'],
+  [Sparkles, 'Additions', '/additions'],
+  [Info, 'Meta', '/meta'],
+  [Orbit, 'Plane', '/plane'],
+  [GraduationCap, 'Education', '/education'],
+  [PenLine, 'Raise', '/raise'],
+  [Compass, 'Structure', '/structure'],
+  [Bell, 'Deadlines', '/events', '3'],
+  [UserPlus, 'People', '/people'],
+  [MessagesSquare, 'Orgs', '/orgs'],
+  [PhoneCall, 'Meetings', '/meetings'],
+  [ScanSearch, 'Budget', '/budget'],
+  [Flame, 'Issues', '/issues'],
+  [Bookmark, 'Playbook', '/playbook'],
+  [CircleUserRound, 'Your Node', '/about'],
+  [Ellipsis, 'Sources', '/sources'],
+  [ListTree, 'Sitemap', '/sitemap'],
+];
+const active = (h: string) => (h === '/' ? path === '/' : path === h || path.startsWith(`${h}/`));
+const pageItems: Array<[string, string]> = [
+  ['Agora (feed)', '/'], ['Nation', '/nation'], ['Map', '/map'], ['Directory', '/directory'],
+  ['News', '/news'], ['Ledger', '/ledger'], ['Infrastructure', '/infrastructure'], ['Additions', '/additions'],
+  ['Plane', '/plane'],
+  ['Education', '/education'], ['Raise', '/raise'], ['Sitemap', '/sitemap'], ['Structure', '/structure'],
+  ['Issues', '/issues'], ['Meetings', '/meetings'], ['Deadlines / events', '/events'], ['People', '/people'],
+  ['Orgs', '/orgs'], ['Playbook', '/playbook'], ['Budget audit', '/budget'], ['Sources', '/sources'], ['About POLIS', '/about'],
+];
+// Living-Cost Observatory search (v0.6.0): pages + seeded locales carry
+// status terms (green/yellow/red, cost-*) so "gwinnett red" finds the gap.
+const lcLocales = livingCostLocales();
+const lcByPath = new Map(lcLocales.map((l) => [canonicalLivingCostPath(l.path), l]));
+const lcTerms = (href: string) => {
+  const lc = lcByPath.get(canonicalLivingCostPath(href));
+  return lc
+    ? { tags: ['living-cost', `cost-${lc.status}`, lc.status], text: `living cost ${lc.status} ${lc.statusLabel} ${lc.summary ?? ''}` }
+    : { tags: [] as string[], text: '' };
+};
+const knownLocaleHrefs = new Set([
+  '/nation',
+  ...states.map((s) => stateHref(s.code)),
+  ...counties.filter((c) => c.seeded).map((c) => countyHref(c)),
+  ...cities.filter((c) => c.seeded).map((c) => cityHref(c)),
+]);
+const lcPageItems = [
+  ['Living-Cost Observatory', '/living-cost', 'affordability green yellow red gap minimal flourishing basket'],
+  ['Living cost — methodology', '/living-cost/methodology', 'sources assumptions baskets wages status'],
+  ['Living cost — equations', '/living-cost/equations', 'gap living wage hours debt integral derivative math'],
+  ['Living cost — compare locales', '/living-cost/compare', 'compare places baskets gaps status'],
+  ['Living cost — detector', '/living-cost/detector', 'detector locale household wage afford'],
+  ['Living cost — data', '/living-cost/data', 'dataset locales sources tabular download'],
+].map(([label, href, text]) => ({ label, href, kind: 'Page', tags: ['living-cost'], locale: undefined as string | undefined, text }));
+const lcLocaleItems = lcLocales.map((l) => ({
+  label: `${l.name} — living cost: ${l.status}`,
+  href: knownLocaleHrefs.has(l.path) ? l.path : '/living-cost',
+  kind: 'Locale',
+  tags: ['living-cost', `cost-${l.status}`, l.status],
+  locale: undefined as string | undefined,
+  text: `living cost ${l.status} ${l.statusLabel} ${l.summary ?? ''} ${l.facts.map(([k, v]) => `${k} ${v}`).join(' ')}`,
+}));
+// Enemies of the People search (v0.7.0): the seven pages always index;
+// seeded case files join from the data lane via enemyCases() (glob-tolerant,
+// [] until src/data/enemies.* lands) with status/tag terms attached.
+const handupPageItems = [
+  ['Hand-Up — neighbors, housed', '/handup', 'hand-up homelessness unhoused neighbors housing first intake dignity phaneron'],
+  ['Hand-Up intake', '/handup/intake', 'intake consent alias case packet needs sectors official'],
+  ['Hand-Up academy', '/handup/academy', 'training dignity approach consent listening quests badges'],
+  ['Phaneron board', '/handup/phaneron', 'phaneron aggregate needs matching offers dignity wallet runway'],
+  ['Hand-Up tracker', '/handup/tracker', 'case pipeline follow-up housed working outcome'],
+].map(([label, href, text]) => ({ label, href, kind: 'Page', tags: ['handup'], locale: undefined as string | undefined, text }));
+const enemiesPageItems = [
+  ['Enemies of the People', '/enemies', 'enemies of the people case files accountability allegation charge finding receipts'],
+  ['Enemies — relationship graph', '/enemies/graph', 'enemies graph relationships connections network edges'],
+  ['Enemies — influence map', '/enemies/influence', 'enemies influence donors boards appointments revolving door'],
+  ['Enemies — methodology', '/enemies/methodology', 'enemies methodology evidence standards labels inclusion removal right of reply'],
+  ['Enemies — submit evidence', '/enemies/submit-evidence', 'enemies submit evidence documents recordings public records source protection'],
+  ['Enemies — theory', '/enemies/theory', 'enemies theory why naming public power accountability'],
+].map(([label, href, text]) => ({ label, href, kind: 'Page', tags: ['enemies'], locale: undefined as string | undefined, text }));
+const enemyCaseItems = enemyCases().map((c) => ({
+  label: `${c.name} — enemy case file`,
+  href: c.href,
+  kind: 'Enemy case',
+  tags: c.tags,
+  locale: undefined as string | undefined,
+  text: c.text,
+}));
+const searchItems = [
+  ...enemiesPageItems,
+  ...handupPageItems,
+  ...enemyCaseItems,
+  ...lcPageItems,
+  ...lcLocaleItems,
+  ...pageItems.map(([label, href]) => ({ label, href, kind: 'Page', tags: [] as string[], locale: undefined as string | undefined, text: '' })),
+  ...officialsNational.map((o) => ({ label: o.role ? `${o.name} — ${o.role}` : o.name, href: o.href, kind: 'Official', tags: o.tags, locale: o.state || o.locale, text: [o.level, o.party, o.summary].filter(Boolean).join(' ') })),
+  ...people.map((p: any) => ({ label: `${p.name} — ${p.role}`, href: `/people/${p.slug}`, kind: 'Person', tags: [] as string[], locale: 'GA', text: `${p.district || ''} ${p.stance_signals || ''}` })),
+  ...entities.map((e) => ({ label: e.name, href: e.href, kind: 'Entity', tags: e.tags, locale: e.state || e.locale, text: [e.type, e.summary].filter(Boolean).join(' ') })),
+  ...users.map((u) => ({ label: `${u.name} (@${u.handle})`, href: u.href, kind: 'User', tags: u.tags, locale: u.state || u.locale, text: [u.type, u.summary].filter(Boolean).join(' ') })),
+  ...posts.map((p) => ({ label: p.title, href: p.href, kind: 'Post', tags: p.tags, locale: p.state || p.locale, text: [p.kind, p.author, p.summary].filter(Boolean).join(' ') })),
+  ...issues.map((i: any) => ({ label: i.name, href: `/issues/${i.slug}`, kind: 'Issue', tags: [] as string[], locale: 'GA', text: `${i.level || ''} ${i.decider || ''} ${i.objective || ''}` })),
+  ...states.map((s) => { const lc = lcTerms(stateHref(s.code)); return { label: `${s.name} (${s.code}) — ${s.seeded ? 'seeded' : 'scaffold'}`, href: stateHref(s.code), kind: 'Locale', tags: [s.seeded ? 'seeded' : 'scaffold', ...lc.tags], locale: s.code, text: `${s.capital || ''} ${s.region || ''} ${lc.text}` }; }),
+  ...counties.filter((c) => c.seeded).map((c) => { const lc = lcTerms(countyHref(c)); return { label: `${c.name}, ${c.state}`, href: countyHref(c), kind: 'Locale', tags: ['seeded', 'county', ...lc.tags], locale: c.state, text: `${c.seat || ''} ${lc.text}` }; }),
+  ...cities.filter((c) => c.seeded).map((c) => { const lc = lcTerms(cityHref(c)); return { label: `${c.name}, ${c.state}`, href: cityHref(c), kind: 'Locale', tags: ['seeded', 'city', ...lc.tags], locale: c.state, text: `${c.county || ''} ${lc.text}` }; }),
+];
+const localeData = {
+  states: states.map((s) => ({ value: s.code, label: s.name, seeded: s.seeded, href: stateHref(s.code) })),
+  counties: counties.map((c) => ({ value: c.slug, label: c.name, seeded: c.seeded, href: countyHref(c), state: c.state })),
+  cities: cities.map((c) => ({ value: c.slug, label: c.name, seeded: c.seeded, href: cityHref(c), state: c.state, county: c.county })),
+};
+const trending = [...(issues as any[])].sort((a, b) => b.score - a.score).slice(0, 5);
+const watch = people.filter((p: any) => p.ally_score_1_5 >= 5).slice(0, 5);
+const goals = [
+  ['Community-centered government', 'Budgets, boards, microtransit'],
+  ['Queer rights, defended', 'Libraries, schools, state preemption repeal'],
+  ['Ameliorate fascism', 'Transparency, legal defense, mutual aid'],
+  ['DSA-style change', 'Branch seats, dues, durable organization'],
+];
+const logoSvg = `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M2 10l10-6 10 6z"/><circle cx="12" cy="14" r="2.2"/></svg>`;
+---
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a1128" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff8e7" />
+  <meta name="generator" content={`POLIS v${POLIS_VERSION}`} />
+  <meta name="polis-version" content={POLIS_VERSION} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  {/* Pre-paint: theme + resizable pane widths (keep in sync with shell/ResizeHandle.tsx) */}
+  <script is:inline>
+    try {
+      var root = document.documentElement;
+      root.dataset.theme = localStorage.getItem('polis-theme') || 'dark';
+      var w = JSON.parse(localStorage.getItem('polis-shell-v3') || 'null');
+      if (w) {
+        var clamp = function (v, lo, hi, dflt) { v = +v || dflt; return Math.min(hi, Math.max(lo, v)); };
+        root.style.setProperty('--polis-left-w', clamp(w.left, 200, 340, 248) + 'px');
+        root.style.setProperty('--polis-center-w', clamp(w.center, 560, 980, 800) + 'px');
+        root.style.setProperty('--polis-right-w', clamp(w.right, 260, 440, 352) + 'px');
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+<a class="polis-skip-link" href="#main">Skip to main content</a>
+<div class="polis-shell">
+  <aside class="side side-left" aria-label="Primary">
+    <a class="logo" href="/" aria-label="POLIS home">
+      <span class="logo-mark" set:html={logoSvg} />
+      <span>
+        <span class="wordmark">POLIS</span>
+        <span class="tagline">People's Oversight &amp; Local Intelligence System</span>
+      </span>
+    </a>
+    <div class="side-left-scroll noscroll">
+      <nav class="nav" aria-label="POLIS sections">
+        {nav.map(([Icon, label, href, badge]) => (
+          <a href={href} data-nav-sync={href} class={active(href) ? 'active' : ''} aria-current={active(href) ? 'page' : undefined} title={label}>
+            <span style="position:relative;display:inline-flex">
+              <Icon size={19} strokeWidth={1.75} aria-hidden="true" />
+              {badge && <span class="navbadge">{badge}</span>}
+            </span>
+            <span class="lbl">{label}</span>
+          </a>
+        ))}
+      </nav>
+      <a href="/raise" class="cta-raise" title="Raise / draft an action">
+        <PenLine size={17} strokeWidth={1.75} />
+        <span>Raise an action</span>
+      </a>
+      <LocaleSwitcher client:load data={localeData} />
+      <section class="card widget goalcard" aria-label="Goals">
+        <h3><HeartHandshake size={16} strokeWidth={1.75} /> Our goals</h3>
+        {goals.map(([g, s]) => (
+          <div class="goal"><b>{g}</b><span>{s}</span></div>
+        ))}
+      </section>
+      <p class="ethos">No ads. No outrage ranking. Every card sourced, dated, actionable — ranked by leverage × feasibility.</p>
+      <p class="ethos">Public officials, meetings &amp; issues only. Researched 2026-12-29; UNVERIFIED flags stay visible.</p>
+      <p class="ethos">POLIS v{POLIS_VERSION} · <a href="/sitemap" data-nav-sync="/sitemap">Sitemap</a> · <a href="/nation" data-nav-sync="/nation">Nation</a></p>
+    </div>
+    <div class="node-profile">
+      <NodeCard client:load />
+    </div>
+  </aside>
+
+  <ResizeHandle client:load side="left" />
+
+  <main class="polis-main" id="main" tabindex="-1">
+    <FloatingHeader client:load pathname={path} searchItems={searchItems} localeData={localeData} />
+    <slot />
+    <footer class="polis-footer">
+      <span><strong>POLIS</strong> v{POLIS_VERSION} — People's Oversight &amp; Local Intelligence System</span>
+      <nav aria-label="Footer">
+        <a href="/nation" data-nav-sync="/nation">Nation</a><a href="/map" data-nav-sync="/map">Map</a><a href="/directory" data-nav-sync="/directory">Directory</a>
+        <a href="/news" data-nav-sync="/news">News</a><a href="/ledger" data-nav-sync="/ledger">Ledger</a><a href="/enemies" data-nav-sync="/enemies">Enemies</a><a href="/living-cost" data-nav-sync="/living-cost">Living Cost</a><a href="/handup" data-nav-sync="/handup">Hand-Up</a><a href="/infrastructure" data-nav-sync="/infrastructure">Infrastructure</a><a href="/meta" data-nav-sync="/meta">Meta</a>
+        <a href="/additions" data-nav-sync="/additions">Additions</a><a href="/plane" data-nav-sync="/plane">Plane</a>
+        <a href="/education" data-nav-sync="/education">Education</a><a href="/raise" data-nav-sync="/raise">Raise</a><a href="/sitemap" data-nav-sync="/sitemap">Sitemap</a>
+        <a href="/about" data-nav-sync="/about">About</a>
+      </nav>
+      <span class="muted">No ads. No outrage ranking. Sourced, dated, actionable.</span>
+    </footer>
+  </main>
+
+  <ResizeHandle client:load side="right" />
+
+  <aside class="side side-right noscroll" aria-label="Widgets">
+    <slot name="rail">
+      <RailShowcase client:load />
+      <div class="row" style="margin:14px 0"><span class="eyebrow">Citizen audit desk</span></div>
+      <section class="card widget">
+        <h3><Wallet size={16} strokeWidth={1.75} /> Budget adoption</h3>
+        <Countdown client:load />
+        <div class="stack small">
+          <div><div class="row"><span>Sheriff + Police</span><span class="mono">$421.8M</span></div><div class="bar"><i style="width:92%"></i></div></div>
+          <div><div class="row"><span>Local transit</span><span class="mono">$25.8M</span></div><div class="bar"><i style="width:18%"></i></div></div>
+          <div><div class="row"><span>Homelessness prevention</span><span class="mono">$1.01M</span></div><div class="bar"><i style="width:4%"></i></div></div>
+        </div>
+        <p class="small muted">Of the proposed $2.65B. Line items, not vibes.</p>
+        <a class="btn" href="/budget">Audit the budget</a>
+      </section>
+      <section class="card widget">
+        <h3><TrendingUp size={16} strokeWidth={1.75} /> Happening in Gwinnett</h3>
+        {trending.map((i: any, n: number) => (
+          <div class="goal">
+            <b><span class="mono" style="color:var(--polis-gold)">{n + 1}</span> <a href={`/issues/${i.slug}`}>{i.name}</a></b>
+            <span>Leverage {i.score}/25 · {i.level}</span>
+            <div class="bar" style="margin-top:6px"><i style={`width:${i.score * 4}%`}></i></div>
+          </div>
+        ))}
+      </section>
+      <section class="card widget">
+        <h3><Eye size={16} strokeWidth={1.75} /> Who to watch — allies</h3>
+        {watch.map((p: any) => (
+          <div class="goal"><b><a href={`/people/${p.slug}`}>{p.name}</a></b><span>{p.role} · {p.district} · ally {p.ally_score_1_5}/5</span></div>
+        ))}
+        <a href="/issues" style="color:var(--polis-rose);font-weight:650" class="small">Show more</a><br />
+        <a class="btn" href="/people" style="margin-top:10px">All 47 dossiers</a>
+      </section>
+      <section class="card widget">
+        <h3><Landmark size={16} strokeWidth={1.75} /> Power flow</h3>
+        <svg viewBox="0 0 300 150" width="100%" role="img" aria-label="Power flows from Duluth city to Gwinnett County to Georgia to federal government">
+          {['Duluth', 'Gwinnett', 'Georgia', 'Federal'].map((l, n) => (
+            <g>
+              <rect x={8 + n * 74} y={55 - (n % 2) * 22} width="64" height="38" rx="12" fill="rgba(242,167,195,.14)" stroke="rgba(232,196,118,.6)" />
+              <text x={40 + n * 74} y={79 - (n % 2) * 22} text-anchor="middle" fill="currentColor" font-size="11" font-weight="650">{l}</text>
+              {n < 3 && <path d={`M${74 + n * 74} ${70 - (n % 2) * 10} q10 -14 22 -6`} stroke="currentColor" fill="none" stroke-width="1.5" />}
+            </g>
+          ))}
+        </svg>
+        <p class="small muted">City → county → state → federal. Audit at the level that actually decides.</p>
+        <a class="btn" href="/structure">Structure atlas</a>
+      </section>
+      <section class="card widget">
+        <h3>County at a glance</h3>
+        <div class="stack small">
+          <div class="row"><span class="muted">Population</span><strong>{sources.population}</strong></div>
+          <div class="row"><span class="muted">Foreign-born</span><strong>{sources.foreignBorn}</strong></div>
+          <div class="row"><span class="muted">Median rent</span><strong>{sources.medianRent}</strong></div>
+          <div class="row"><span class="muted">County budget</span><strong>{sources.countyBudget}</strong></div>
+          <div class="row"><span class="muted">Schools budget</span><strong>{sources.gcpsBudget}</strong></div>
+          <div class="row"><span class="muted">Sales tax</span><strong>{sources.salesTax}</strong></div>
+        </div>
+      </section>
+    </slot>
+  </aside>
+</div>
+
+<FloatingFooter client:load pathname={path} />
+<NavEnhancements client:load />
+</body>
+</html>

@@ -1,0 +1,792 @@
+{
+ "version": "0.5.0",
+ "updated": "2026-12-30",
+ "criteria": [
+  {
+   "id": "factuality",
+   "label": "Factuality",
+   "weight": 30,
+   "description": "Accuracy record: failed fact-checks, retractions, court findings of falsity, headline/body match."
+  },
+  {
+   "id": "bias",
+   "label": "Bias (distance from center)",
+   "weight": 20,
+   "description": "Story selection, framing and language lean, news vs opinion separated. Scored as distance, not direction."
+  },
+  {
+   "id": "ownership",
+   "label": "Ownership & transparency",
+   "weight": 15,
+   "description": "Who owns/funds it, conflicts disclosed, donor/advertiser firewall."
+  },
+  {
+   "id": "corrections",
+   "label": "Corrections practice",
+   "weight": 15,
+   "description": "Visible corrections policy, speed and prominence of fixes, editor's notes."
+  },
+  {
+   "id": "sourcing",
+   "label": "Sourcing standards",
+   "weight": 20,
+   "description": "Named sources, primary documents linked, anonymous-source discipline, separation of news/opinion."
+  }
+ ],
+ "method": "POLIS editorial scores (0–5 per criterion, weighted to 100) applying the published criteria uniformly; bias direction from AllSides/Ad Fontes summaries cited per source. Scores are POLIS's assessment, not the raters' — disagreement between raters is shown in biasLabel. Review cycle: quarterly or on major court/retraction events.",
+ "blindspotTopics": [
+  {
+   "topic": "Local Gwinnett budget & SPLOST",
+   "coveredBy": [
+    "gpb",
+    "ap"
+   ],
+   "note": "National cable barely covers county government — the level that taxes Duluth residents directly. Blindspot = local."
+  },
+  {
+   "topic": "Immigration enforcement in Gwinnett",
+   "coveredBy": [
+    "ap",
+    "guardian",
+    "fox-news"
+   ],
+   "note": "Framing diverges sharply; compare sourcing before sharing."
+  },
+  {
+   "topic": "Trans healthcare policy (Georgia)",
+   "coveredBy": [
+    "npr",
+    "guardian",
+    "mother-jones"
+   ],
+   "note": "Right-leaning outlets cover as culture-war; left/public as healthcare access. Check primary bill text."
+  },
+  {
+   "topic": "Corporate landlord / housing costs",
+   "coveredBy": [
+    "propublica",
+    "mother-jones",
+    "wsj"
+   ],
+   "note": "Business press covers as investment; investigative nonprofits as tenant impact."
+  },
+  {
+   "topic": "Election administration mechanics",
+   "coveredBy": [
+    "ap",
+    "reuters",
+    "gpb"
+   ],
+   "note": "Wire/public sources stick to procedure; opinion cable litigates motives."
+  }
+ ],
+ "sources": [
+  {
+   "slug": "ap",
+   "name": "Associated Press",
+   "type": "Wire service",
+   "owner": "Nonprofit cooperative of member news orgs",
+   "bias": -1,
+   "biasLabel": "Lean Left (AllSides) / Middle (Ad Fontes)",
+   "scores": {
+    "factuality": 5,
+    "bias": 4,
+    "ownership": 5,
+    "corrections": 4,
+    "sourcing": 5
+   },
+   "totalScore": 93,
+   "evidenceNote": "Wire copy used across the spectrum; stylebook + corrections wire. Raters disagree lean-left vs middle — shown, not hidden.",
+   "evidenceLinks": [
+    {
+     "label": "AllSides/Ad Fontes comparison (ratings summary)",
+     "url": "https://infographicsite.com/infographic/media-bias-chart/"
+    },
+    {
+     "label": "AllSides ratings list (Dec 2026)",
+     "url": "https://muckscraper.news/sources/index.html"
+    }
+   ],
+   "classification": "standard",
+   "lastReviewed": "2026-12-30"
+  },
+  {
+   "slug": "reuters",
+   "name": "Reuters",
+   "type": "Wire service",
+   "owner": "Thomson Reuters (public)",
+   "bias": 0,
+   "biasLabel": "Center / Middle",
+   "scores": {
+    "factuality": 5,
+    "bias": 5,
+    "ownership": 4,
+    "corrections": 4,
+    "sourcing": 5
+   },
+   "totalScore": 94,
+   "evidenceNote": "Highest reliability of 15 outlets in Ad Fontes comparison cited; Trust Principles firewall.",
+   "evidenceLinks": [
+    {
+     "label": "AllSides/Ad Fontes comparison (ratings summary)",
+     "url": "https://infographicsite.com/infographic/media-bias-chart/"
+    },
+    {
+     "label": "AllSides ratings list (Dec 2026)",
+     "url": "https://muckscraper.news/sources/index.html"
+    }
+   ],
+   "classification": "standard",
+   "lastReviewed": "2026-12-30"
+  },
+  {
+   "slug": "bbc",
+   "name": "BBC News",
+   "type": "Public broadcaster",
+   "owner": "UK public service (licence fee)",
+   "bias": 0,
+   "biasLabel": "Center",
+   "scores": {
+    "factuality": 4,
+    "bias": 4,
+    "ownership": 5,
+    "corrections": 4,
+    "sourcing": 4
+   },
+   "totalScore": 83,
+   "evidenceNote": "Editorial guidelines + complaints process public; UK-government pressure is the known conflict to watch.",
+   "evidenceLinks": [
+    {
+     "label": "AllSides/Ad Fontes comparison (ratings summary)",
+     "url": "https://infographicsite.com/infographic/media-bias-chart/"
+    },
+    {
+     "label": "AllSides ratings list (Dec 2026)",
+     "url": "https://muckscraper.news/sources/index.html"
+    }
+   ],
+   "classification": "standard",
+   "lastReviewed": "2026-12-30"
+  },
+  {
+   "slug": "npr",
+   "name": "NPR",
+   "type": "Public radio",
+   "owner": "Nonprofit; member stations + donors/underwriters",
+   "bias": -1,
+   "biasLabel": "Lean Left / Middle",
+   "scores": {
+    "factuality": 4,
+    "bias": 4,
+    "ownership": 4,
+    "corrections": 4,
+    "sourcing": 4
+   },
+   "totalScore": 80,
+   "evidenceNote": "Public editor history, ethics handbook public; donor/underwriter influence disclosed.",
+   "evidenceLinks": [
+    {
+     "label": "AllSides/Ad Fontes comparison (ratings summary)",
+     "url": "https://infographicsite.com/infographic/media-bias-chart/"
+    },
+    {
+     "label": "AllSides ratings list (Dec 2026)",
+     "url": "https://muckscraper.news/sources/index.html"
+    }
+   ],
+   "classification": "standard",
+   "lastReviewed": "2026-12-30"
+  },
+  {
+   "slug": "pbs",
+   "name": "PBS NewsHour",
+   "type": "Public TV",
+   "owner": "Nonprofit public broadcasting",
+   "bias": -1,
+   "biasLabel": "Lean Left",
+   "scores": {
+    "factuality": 4,
+    "bias": 4,
+    "ownership": 5,
+    "corrections": 4,
+    "sourcing": 4
+   },
+   "totalScore": 83,
+   "evidenceNote": "Long-form sourcing, ombudsman; funding mix disclosed.",
+   "evidenceLinks": [
+    {
+     "label": "AllSides/Ad Fontes comparison (ratings summary)",
+     "url": "https://infographicsite.com/infographic/media-bias-chart/"
+    },
+    {
+     "label": "AllSides ratings list (Dec 2026)",
+     "url": "https://muckscraper.news/sources/index.html"
+    }
+   ],
+   "classification": "standard",
+   "lastReviewed": "2026-12-30"
+  },
+  {
+   "slug": "nyt",
+   "name": "The New York Times (news)",
+   "type": "Newspaper",
+   "owner": "NYT Company (Sulzberger family trust control)",
+   "bias": -1,
+   "biasLabel": "Lean Left (news) / Left (opinion)",
+   "scores": {
+    "factuality": 4,
+    "bias": 3,
+    "ownership": 3,
+    "corrections": 4,
+    "sourcing": 4
+   },
+   "totalScore": 73,
+   "evidenceNote": "News/opinion rated separately by AllSides; corrections box daily; subscription model = audience-capture risk noted.",
+   "evidenceLinks": [
+    {
+     "label": "AllSides/Ad Fontes comparison (ratings summary)",
+     "url": "https://infographicsite.com/infographic/media-bias-chart/"
+    },
+    {
+     "label": "AllSides ratings list (Dec 2026)",
+     "url": "https://muckscraper.news/sources/index.html"
+    }
+   ],
+   "classification": "standard",
+   "lastReviewed": "2026-12-30"
+  },
+  {
+   "slug": "wapo",
+   "name": "The Washington Post",
+   "type": "Newspaper",
+   "owner": "Jeff Bezos (private)",
+   "bias": -1,
+   "biasLabel": "Lean Left",
+   "scores": {
+    "factuality": 4,
+    "bias": 3,
+    "ownership": 3,
+    "corrections": 4,
+    "sourcing": 4
+   },
+   "totalScore": 73,
+   "evidenceNote": "Single-owner risk scored under ownership; corrections policy public.",
+   "evidenceLinks": [
+    {
+     "label": "AllSides/Ad Fontes comparison (ratings summary)",
+     "url": "https://infographicsite.com/infographic/media-bias-chart/"
+    },
+    {
+     "label": "AllSides ratings list (Dec 2026)",
+     "url": "https://muckscraper.news/sources/index.html"
+    }
+   ],
+   "classification": "standard",
+   "lastReviewed": "2026-12-30"
+  },
+  {
+   "slug": "guardian",
+   "name": "The Guardian",
+   "type": "Newspaper",
+   "owner": "Scott Trust (nonprofit trust)",
+   "bias": -2,
+   "biasLabel": "Left / Lean Left",
+   "scores": {
+    "factuality": 4,
+    "bias": 3,
+    "ownership": 5,
+    "corrections": 4,
+    "sourcing": 4
+   },
+   "totalScore": 79,
+   "evidenceNote": "Trust ownership + open corrections/readers' editor tradition; openly progressive mission = declared bias.",
+   "evidenceLinks": [
+    {
+     "label": "AllSides/Ad Fontes comparison (ratings summary)",
+     "url": "https://infographicsite.com/infographic/media-bias-chart/"
+    },
+    {
+     "label": "AllSides ratings list (Dec 2026)",
+     "url": "https://muckscraper.news/sources/index.html"
+    }
+   ],
+   "classification": "standard",
+   "lastReviewed": "2026-12-30"
+  },
+  {
+   "slug": "propublica",
+   "name": "ProPublica",
+   "type": "Nonprofit investigative",
+   "owner": "Nonprofit, donor-funded",
+   "bias": -1,
+   "biasLabel": "Lean Left",
+   "scores": {
+    "factuality": 5,
+    "bias": 4,
+    "ownership": 4,
+    "corrections": 5,
+    "sourcing": 5
+   },
+   "totalScore": 93,
+   "evidenceNote": "Publishes methods/data, corrections prominent; donor list disclosed.",
+   "evidenceLinks": [
+    {
+     "label": "AllSides/Ad Fontes comparison (ratings summary)",
+     "url": "https://infographicsite.com/infographic/media-bias-chart/"
+    },
+    {
+     "label": "AllSides ratings list (Dec 2026)",
+     "url": "https://muckscraper.news/sources/index.html"
+    }
+   ],
+   "classification": "standard",
+   "lastReviewed": "2026-12-30"
+  },
+  {
+   "slug": "cnn",
+   "name": "CNN",
+   "type": "Cable / digital",
+   "owner": "Warner Bros. Discovery (public)",
+   "bias": -1,
+   "biasLabel": "Lean Left",
+   "scores": {
+    "factuality": 3,
+    "bias": 3,
+    "ownership": 3,
+    "corrections": 3,
+    "sourcing": 3
+   },
+   "totalScore": 60,
+   "evidenceNote": "Mixed factual record; opinion/news blur in prime time scored down on sourcing separation.",
+   "evidenceLinks": [
+    {
+     "label": "AllSides/Ad Fontes comparison (ratings summary)",
+     "url": "https://infographicsite.com/infographic/media-bias-chart/"
+    },
+    {
+     "label": "AllSides ratings list (Dec 2026)",
+     "url": "https://muckscraper.news/sources/index.html"
+    }
+   ],
+   "classification": "standard",
+   "lastReviewed": "2026-12-30"
+  },
+  {
+   "slug": "msnbc",
+   "name": "MSNBC",
+   "type": "Cable opinion-led",
+   "owner": "NBCUniversal / Comcast",
+   "bias": -3,
+   "biasLabel": "Left",
+   "scores": {
+    "factuality": 3,
+    "bias": 2,
+    "ownership": 3,
+    "corrections": 3,
+    "sourcing": 3
+   },
+   "totalScore": 56,
+   "evidenceNote": "Opinion-led prime time; same criteria as Fox applied — distance-from-center and news/opinion blur cost points.",
+   "evidenceLinks": [
+    {
+     "label": "AllSides/Ad Fontes comparison (ratings summary)",
+     "url": "https://infographicsite.com/infographic/media-bias-chart/"
+    },
+    {
+     "label": "AllSides ratings list (Dec 2026)",
+     "url": "https://muckscraper.news/sources/index.html"
+    }
+   ],
+   "classification": "standard",
+   "lastReviewed": "2026-12-30"
+  },
+  {
+   "slug": "vox",
+   "name": "Vox",
+   "type": "Digital explainer",
+   "owner": "Vox Media",
+   "bias": -2,
+   "biasLabel": "Left",
+   "scores": {
+    "factuality": 3,
+    "bias": 2,
+    "ownership": 3,
+    "corrections": 3,
+    "sourcing": 3
+   },
+   "totalScore": 56,
+   "evidenceNote": "Explainer framing openly progressive; corrections appended in-line.",
+   "evidenceLinks": [
+    {
+     "label": "AllSides/Ad Fontes comparison (ratings summary)",
+     "url": "https://infographicsite.com/infographic/media-bias-chart/"
+    },
+    {
+     "label": "AllSides ratings list (Dec 2026)",
+     "url": "https://muckscraper.news/sources/index.html"
+    }
+   ],
+   "classification": "standard",
+   "lastReviewed": "2026-12-30"
+  },
+  {
+   "slug": "mother-jones",
+   "name": "Mother Jones",
+   "type": "Magazine / nonprofit",
+   "owner": "Foundation for National Progress (nonprofit)",
+   "bias": -3,
+   "biasLabel": "Left",
+   "scores": {
+    "factuality": 4,
+    "bias": 2,
+    "ownership": 4,
+    "corrections": 4,
+    "sourcing": 4
+   },
+   "totalScore": 72,
+   "evidenceNote": "Investigative record strong; declared progressive mission; nonprofit transparency.",
+   "evidenceLinks": [
+    {
+     "label": "AllSides/Ad Fontes comparison (ratings summary)",
+     "url": "https://infographicsite.com/infographic/media-bias-chart/"
+    },
+    {
+     "label": "AllSides ratings list (Dec 2026)",
+     "url": "https://muckscraper.news/sources/index.html"
+    }
+   ],
+   "classification": "standard",
+   "lastReviewed": "2026-12-30"
+  },
+  {
+   "slug": "wsj",
+   "name": "The Wall Street Journal (news)",
+   "type": "Newspaper",
+   "owner": "Dow Jones / News Corp (Murdoch)",
+   "bias": 1,
+   "biasLabel": "Center–Lean Right (news); Right (opinion)",
+   "scores": {
+    "factuality": 4,
+    "bias": 4,
+    "ownership": 3,
+    "corrections": 4,
+    "sourcing": 4
+   },
+   "totalScore": 77,
+   "evidenceNote": "Newsroom rated near center, opinion page right — rated separately, like NYT.",
+   "evidenceLinks": [
+    {
+     "label": "AllSides/Ad Fontes comparison (ratings summary)",
+     "url": "https://infographicsite.com/infographic/media-bias-chart/"
+    },
+    {
+     "label": "AllSides ratings list (Dec 2026)",
+     "url": "https://muckscraper.news/sources/index.html"
+    }
+   ],
+   "classification": "standard",
+   "lastReviewed": "2026-12-30"
+  },
+  {
+   "slug": "the-hill",
+   "name": "The Hill",
+   "type": "Digital / newspaper",
+   "owner": "Nexstar Media",
+   "bias": 0,
+   "biasLabel": "Center",
+   "scores": {
+    "factuality": 3,
+    "bias": 4,
+    "ownership": 3,
+    "corrections": 3,
+    "sourcing": 3
+   },
+   "totalScore": 64,
+   "evidenceNote": "Insider/process focus; aggregation speed costs factuality points.",
+   "evidenceLinks": [
+    {
+     "label": "AllSides/Ad Fontes comparison (ratings summary)",
+     "url": "https://infographicsite.com/infographic/media-bias-chart/"
+    },
+    {
+     "label": "AllSides ratings list (Dec 2026)",
+     "url": "https://muckscraper.news/sources/index.html"
+    }
+   ],
+   "classification": "standard",
+   "lastReviewed": "2026-12-30"
+  },
+  {
+   "slug": "reason",
+   "name": "Reason",
+   "type": "Magazine",
+   "owner": "Reason Foundation (nonprofit, libertarian)",
+   "bias": 2,
+   "biasLabel": "Lean Right",
+   "scores": {
+    "factuality": 4,
+    "bias": 3,
+    "ownership": 4,
+    "corrections": 4,
+    "sourcing": 4
+   },
+   "totalScore": 76,
+   "evidenceNote": "Declared libertarian mission; strong corrections practice for its size.",
+   "evidenceLinks": [
+    {
+     "label": "AllSides/Ad Fontes comparison (ratings summary)",
+     "url": "https://infographicsite.com/infographic/media-bias-chart/"
+    },
+    {
+     "label": "AllSides ratings list (Dec 2026)",
+     "url": "https://muckscraper.news/sources/index.html"
+    }
+   ],
+   "classification": "standard",
+   "lastReviewed": "2026-12-30"
+  },
+  {
+   "slug": "national-review",
+   "name": "National Review",
+   "type": "Magazine",
+   "owner": "National Review Institute (nonprofit)",
+   "bias": 2,
+   "biasLabel": "Lean Right (news) / Right (opinion)",
+   "scores": {
+    "factuality": 3,
+    "bias": 2,
+    "ownership": 4,
+    "corrections": 3,
+    "sourcing": 3
+   },
+   "totalScore": 59,
+   "evidenceNote": "Conservative flagship; opinion-led, scored as such.",
+   "evidenceLinks": [
+    {
+     "label": "AllSides/Ad Fontes comparison (ratings summary)",
+     "url": "https://infographicsite.com/infographic/media-bias-chart/"
+    },
+    {
+     "label": "AllSides ratings list (Dec 2026)",
+     "url": "https://muckscraper.news/sources/index.html"
+    }
+   ],
+   "classification": "standard",
+   "lastReviewed": "2026-12-30"
+  },
+  {
+   "slug": "nypost",
+   "name": "New York Post",
+   "type": "Tabloid newspaper",
+   "owner": "News Corp (Murdoch)",
+   "bias": 3,
+   "biasLabel": "Right",
+   "scores": {
+    "factuality": 2,
+    "bias": 2,
+    "ownership": 3,
+    "corrections": 2,
+    "sourcing": 2
+   },
+   "totalScore": 43,
+   "evidenceNote": "Lowest reliability of 15 in Ad Fontes comparison cited; tabloid sourcing standards.",
+   "evidenceLinks": [
+    {
+     "label": "AllSides/Ad Fontes comparison (ratings summary)",
+     "url": "https://infographicsite.com/infographic/media-bias-chart/"
+    },
+    {
+     "label": "AllSides ratings list (Dec 2026)",
+     "url": "https://muckscraper.news/sources/index.html"
+    }
+   ],
+   "classification": "standard",
+   "lastReviewed": "2026-12-30"
+  },
+  {
+   "slug": "fox-news",
+   "name": "Fox News",
+   "type": "Cable / digital",
+   "owner": "Fox Corporation (Murdoch family control)",
+   "bias": 3,
+   "biasLabel": "Right",
+   "scores": {
+    "factuality": 1,
+    "bias": 1,
+    "ownership": 2,
+    "corrections": 1,
+    "sourcing": 2
+   },
+   "totalScore": 27,
+   "evidenceNote": "See editorial classification + evidence: Dominion settlement, MBFC Low factuality/Questionable (downgraded Sep 2025 per cited summary).",
+   "evidenceLinks": [
+    {
+     "label": "MBFC/AllSides/Ad Fontes ratings for Fox News",
+     "url": "https://mediabias.news/sources/fox-news"
+    },
+    {
+     "label": "Dominion v. Fox — falsity ruling + $787.5M settlement",
+     "url": "https://en.wikipedia.org/wiki/Dominion_Voting_Systems_v._Fox_News_Network"
+    },
+    {
+     "label": "Media track record: settlements on record",
+     "url": "https://candiddragon.com/media-track-record/"
+    }
+   ],
+   "classification": "red-black-listed-propaganda",
+   "lastReviewed": "2026-12-30",
+   "classificationLabel": "RED / BLACK-LISTED — PROPAGANDA (POLIS editorial classification)",
+   "classificationBasis": [
+    "Court finding: Delaware judge ruled statements Fox broadcast about Dominion were false ('CRYSTAL clear' none were true); Fox settled for $787.5M and acknowledged the court's falsity rulings (Apr 2023).",
+    "Rater record: Media Bias/Fact Check Right bias, Low factual reporting, 'Questionable' (downgraded Sep 2025, per cited summaries); AllSides Right; Ad Fontes opinion programming 'Hyper-Partisan Right' / mixed reliability.",
+    "Pattern criterion: repeated promotion of claims the network's own internal communications doubted, per Dominion litigation record — POLIS's published propaganda test is knowing/reckless falsehood in service of a political line, not mere conservatism.",
+    "Same five criteria applied to every source on this page, including left-leaning outlets (MSNBC, Vox, Mother Jones scored down for distance/blur). Fox's score is computed by the same formula; the red/black label is an editorial classification layered on top, labeled as such, and removable if the factuality record changes."
+   ]
+  },
+  {
+   "slug": "newsmax",
+   "name": "Newsmax",
+   "type": "Cable / digital",
+   "owner": "Newsmax Media (Ruddy)",
+   "bias": 3,
+   "biasLabel": "Right",
+   "scores": {
+    "factuality": 1,
+    "bias": 1,
+    "ownership": 2,
+    "corrections": 1,
+    "sourcing": 2
+   },
+   "totalScore": 27,
+   "evidenceNote": "Election-claims settlements/retractions on record; opinion presented as news.",
+   "evidenceLinks": [
+    {
+     "label": "AllSides/Ad Fontes comparison (ratings summary)",
+     "url": "https://infographicsite.com/infographic/media-bias-chart/"
+    },
+    {
+     "label": "AllSides ratings list (Dec 2026)",
+     "url": "https://muckscraper.news/sources/index.html"
+    }
+   ],
+   "classification": "standard",
+   "lastReviewed": "2026-12-30"
+  },
+  {
+   "slug": "breitbart",
+   "name": "Breitbart",
+   "type": "Digital",
+   "owner": "Breitbart News Network (private)",
+   "bias": 3,
+   "biasLabel": "Right",
+   "scores": {
+    "factuality": 1,
+    "bias": 1,
+    "ownership": 2,
+    "corrections": 1,
+    "sourcing": 2
+   },
+   "totalScore": 27,
+   "evidenceNote": "Activist model declared by founders; failed fact-checks frequent per raters.",
+   "evidenceLinks": [
+    {
+     "label": "AllSides/Ad Fontes comparison (ratings summary)",
+     "url": "https://infographicsite.com/infographic/media-bias-chart/"
+    },
+    {
+     "label": "AllSides ratings list (Dec 2026)",
+     "url": "https://muckscraper.news/sources/index.html"
+    }
+   ],
+   "classification": "standard",
+   "lastReviewed": "2026-12-30"
+  },
+  {
+   "slug": "daily-wire",
+   "name": "Daily Wire",
+   "type": "Digital / podcast network",
+   "owner": "Bentkey Ventures (private)",
+   "bias": 3,
+   "biasLabel": "Right",
+   "scores": {
+    "factuality": 2,
+    "bias": 1,
+    "ownership": 2,
+    "corrections": 2,
+    "sourcing": 2
+   },
+   "totalScore": 36,
+   "evidenceNote": "Opinion/commentary network; news/opinion separation weak.",
+   "evidenceLinks": [
+    {
+     "label": "AllSides/Ad Fontes comparison (ratings summary)",
+     "url": "https://infographicsite.com/infographic/media-bias-chart/"
+    },
+    {
+     "label": "AllSides ratings list (Dec 2026)",
+     "url": "https://muckscraper.news/sources/index.html"
+    }
+   ],
+   "classification": "standard",
+   "lastReviewed": "2026-12-30"
+  },
+  {
+   "slug": "epoch-times",
+   "name": "The Epoch Times",
+   "type": "Newspaper / digital",
+   "owner": "Epoch Media Group (Falun Gong-affiliated)",
+   "bias": 2,
+   "biasLabel": "Lean Right / Right",
+   "scores": {
+    "factuality": 1,
+    "bias": 2,
+    "ownership": 1,
+    "corrections": 1,
+    "sourcing": 2
+   },
+   "totalScore": 28,
+   "evidenceNote": "Ownership/affiliation opacity + conspiracy promotion scored under ownership/factuality.",
+   "evidenceLinks": [
+    {
+     "label": "AllSides/Ad Fontes comparison (ratings summary)",
+     "url": "https://infographicsite.com/infographic/media-bias-chart/"
+    },
+    {
+     "label": "AllSides ratings list (Dec 2026)",
+     "url": "https://muckscraper.news/sources/index.html"
+    }
+   ],
+   "classification": "standard",
+   "lastReviewed": "2026-12-30"
+  },
+  {
+   "slug": "gpb",
+   "name": "Georgia Public Broadcasting",
+   "type": "State public broadcaster",
+   "owner": "State of Georgia / GPB Foundation",
+   "bias": 0,
+   "biasLabel": "Center (state)",
+   "scores": {
+    "factuality": 4,
+    "bias": 4,
+    "ownership": 4,
+    "corrections": 3,
+    "sourcing": 4
+   },
+   "totalScore": 77,
+   "evidenceNote": "Local relevance: Georgia legislature coverage; state-funding conflict disclosed and scored.",
+   "evidenceLinks": [
+    {
+     "label": "AllSides/Ad Fontes comparison (ratings summary)",
+     "url": "https://infographicsite.com/infographic/media-bias-chart/"
+    },
+    {
+     "label": "AllSides ratings list (Dec 2026)",
+     "url": "https://muckscraper.news/sources/index.html"
+    }
+   ],
+   "classification": "standard",
+   "lastReviewed": "2026-12-30"
+  }
+ ]
+}

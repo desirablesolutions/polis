@@ -1,0 +1,22 @@
+---
+/**
+ * OfflineScreen.astro — v0.5.0 addenda route surface.
+ * Route, title, and Layout are owned by src/routes/registry.ts +
+ * src/pages/[...path].astro (see docs/ROUTING.md). The owning lane replaces
+ * this body in place at this path; do not add <Layout> here.
+ */
+import { accent, btnPrimary, card, eyebrow, h1, hero, lead } from '../components/tokens';
+---
+<section class={hero}>
+  <p class={eyebrow}>Offline</p>
+  <h1 class={h1}>Still a node, <em class={accent}>even offline.</em></h1>
+  <p class={lead}>What POLIS keeps on your device — drafts, bookmarks, progress — works without a connection. Nothing is posted until you are back.</p>
+</section>
+<section class={`${card} mt-3 flex flex-col items-start gap-3 p-6`}>
+  <p class={lead}>This surface is routed and seeded in v0.5.0; its full instrument lands with its owning lane. The route, data contract, and links below are live now — nothing here is a dead end.</p>
+  <span class="flex flex-wrap gap-2">
+      <a class={btnPrimary} href="/">Back to POLIS</a>
+      <a class={btnPrimary} href="/education">Education</a>
+      <a class={btnPrimary} href="/playbook">Playbook</a>
+  </span>
+</section>

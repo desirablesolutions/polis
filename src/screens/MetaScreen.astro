@@ -1,0 +1,67 @@
+---
+// Screen (v0.9.0, Lane B): /meta index. Route/title/Layout owned by registry.
+import { META_CHANGELOG, META_NAV, META_OVERALL, META_README_SUMMARY, META_VERSION } from '../data/meta';
+import { accent, body, btn, card, chipGold, chipTeal, eyebrow, grid2, grid3, h1, h2, h3, hero, lead, link, mono, muted, small } from '../components/tokens';
+const sections = [
+  { href: '/meta/architecture', title: 'Architecture', body: 'Module typology, import boundaries, request flow — with Lane C diagrams + schema catalog slot.' },
+  { href: '/meta/stack', title: 'Stack', body: 'Every dependency, its version from package.json, and why it earned its place.' },
+  { href: '/meta/versioning', title: 'Versioning', body: 'v0.3.0 → v0.9.0 from git tags and log. One commit per release, linear history.' },
+  { href: '/meta/issues', title: 'Issues', body: 'Known issues, stated plainly, severity-ranked. A receipts system receipts itself.' },
+  { href: '/meta/costs', title: 'Costs ledger', body: 'What POLIS costs to run: ~$0 actual today, $46/mo honest production, modeled to 1M users.' },
+  { href: '/meta/onboarding', title: 'Onboarding', body: 'Programmer path, module boundaries, PR gates, data-honesty rules.' },
+  { href: '/meta/novelty', title: 'Novelty', body: 'What is actually new here vs civic-tech and social incumbents — and what is not.' },
+  { href: '/meta/analysis', title: 'Analysis', body: 'Critical senior-dev report: fulfills / falls short / fails, scored, with the generative grammar reverse-engineered.' },
+];
+---
+<section class={hero}>
+  <p class={eyebrow}>Meta · the system describing itself</p>
+  <h1 class={h1}>POLIS, <em class={accent}>in the open</em></h1>
+  <p class={lead}>
+    Current version <strong class={`${mono} text-polis-gold`}>v{META_VERSION}</strong> (in progress).
+    {META_README_SUMMARY.title}. This section is the public record of the instrument itself:
+    how it is built, what it costs, where it falls short, and how to augment it without breaking its rules.
+  </p>
+  <nav aria-label="Meta sections" class="flex flex-wrap gap-1.5">
+    {META_NAV.map((n) => <a href={n.href} aria-current={n.href === '/meta' ? 'page' : undefined} class={`${btn} bevel-btn ${n.href === '/meta' ? 'border-polis-rose/60 text-polis-rose' : ''}`}>{n.label}</a>)}
+  </nav>
+</section>
+
+<section class={`${card} bevel-card mt-3`} aria-label="README summary">
+  <p class={eyebrow}>README, rendered honestly</p>
+  <h2 class={`${h2} mt-1`}>What POLIS <em class={accent}>is</em></h2>
+  {META_README_SUMMARY.body.map((p) => <p class={`${body} ${muted} mt-2`}>{p}</p>)}
+  <p class="mt-3 flex flex-wrap gap-2">
+    <span class={chipGold}>concept {META_OVERALL.concept}/10</span>
+    <span class={chipTeal}>shipped instrument {META_OVERALL.instrument}/10</span>
+    <a class={link} href="/meta/analysis">Why those numbers →</a>
+  </p>
+</section>
+
+<section class="mt-4" aria-label="Meta sections">
+  <div class={grid2}>
+    {sections.map((s) => (
+      <article class={`${card} bevel-card`}>
+        <h2 class={h3}><a class={link} href={s.href}>{s.title}</a></h2>
+        <p class={`${body} ${muted} mt-1`}>{s.body}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<section class="mt-5" aria-label="Changelog">
+  <p class={eyebrow}>Changelog</p>
+  <h2 class={`${h2} mt-1`}>Every version, <em class={accent}>accounted for</em></h2>
+  <div class="mt-3 flex flex-col gap-3">
+    {META_CHANGELOG.map((c) => (
+      <article class={`${card} bevel-card`}>
+        <p class="flex flex-wrap items-baseline gap-x-2">
+          <span class={`${mono} font-bold text-polis-gold`}>v{c.version}</span>
+          <span class={chipTeal}>{c.status}</span>
+          <strong class={h3}>{c.title}</strong>
+        </p>
+        <p class={`${body} ${muted} mt-1`}>{c.body}</p>
+      </article>
+    ))}
+  </div>
+  <p class={`${small} ${muted} mt-3`}>Full history and release discipline: <a class={link} href="/meta/versioning">/meta/versioning</a>.</p>
+</section>

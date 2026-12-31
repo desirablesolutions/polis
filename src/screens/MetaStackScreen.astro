@@ -1,0 +1,40 @@
+---
+// Screen (v0.9.0, Lane B): /meta/stack — versions verbatim from package.json (0.8.0 manifest, 0.9.0 rebuild).
+import { META_NAV, META_STACK } from '../data/meta';
+import { accent, body, btn, card, eyebrow, h1, h2, h3, hero, lead, mono, muted, small } from '../components/tokens';
+---
+<section class={hero}>
+  <p class={eyebrow}>Meta · stack</p>
+  <h1 class={h1}>Boring where it <em class={accent}>counts</em></h1>
+  <p class={lead}>
+    Static-first, typed end to end, islands only where interaction earns hydration.
+    Every version below is copied from <span class={mono}>package.json</span> — if it
+    drifts from the manifest, the manifest wins and this page is the bug.
+  </p>
+  <nav aria-label="Meta sections" class="flex flex-wrap gap-1.5">
+    {META_NAV.map((n) => <a href={n.href} aria-current={n.href === '/meta/stack' ? 'page' : undefined} class={`${btn} bevel-btn ${n.href === '/meta/stack' ? 'border-polis-rose/60 text-polis-rose' : ''}`}>{n.label}</a>)}
+  </nav>
+</section>
+<section class="mt-4" aria-label="Dependencies">
+  <div class="flex flex-col gap-2">
+    {META_STACK.map((s) => (
+      <article class={`${card} bevel-card`}>
+        <p class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+          <strong class={h3}>{s.name}</strong>
+          <span class={`${mono} ${small} text-polis-gold`}>{s.version}</span>
+        </p>
+        <p class={`${body} mt-1`}>{s.role}</p>
+        {s.note ? <p class={`${small} ${muted} mt-0.5`}>{s.note}</p> : null}
+      </article>
+    ))}
+  </div>
+  <article class={`${card} bevel-card mt-3`}>
+    <h2 class={h2}>Deliberately <em class={accent}>not</em> in the stack</h2>
+    <ul class={`${body} ${muted} mt-2 list-disc space-y-1.5 pl-5`}>
+      <li><strong class="text-polis-text">No server runtime in production.</strong> Pages are files on a CDN; that is why 1M users is a four-figure bill, not a platform team.</li>
+      <li><strong class="text-polis-text">No ad/analytics SDKs.</strong> No engagement telemetry to sell or leak.</li>
+      <li><strong class="text-polis-text">No verbatim vendor UI copies.</strong> Cult/Tremor patterns are adapted in <span class={mono}>src/ui</span>, licenses respected, look owned.</li>
+      <li><strong class="text-polis-text">No fake auth.</strong> The DB adapter stub throws NotConfigured until real auth exists.</li>
+    </ul>
+  </article>
+</section>

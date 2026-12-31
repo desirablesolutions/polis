@@ -1,0 +1,146 @@
+---
+// Screen (v0.6.0): Living-cost equations + sensitivity lab. Registry owns route.
+import FeedbackDiagram from '../components/living-cost/FeedbackDiagram';
+import LivingCostNav from '../components/living-cost/LivingCostNav';
+import SensitivityLab from '../components/living-cost/SensitivityLab';
+import { accent, body, card, eyebrow, grid2, h1, h2, hero, lead, muted } from '../components/tokens';
+
+const eq = 'bevel-inset overflow-x-auto rounded-xl border border-polis-border bg-polis-surface px-3 py-2.5 font-mono text-[13.5px] leading-[1.7] tabular-nums';
+const eqs: [string, string, string][] = [
+  ['Cost', 'C(t) = Σᵢ cᵢ(t)', 'Minimal basket: the sum over sectors i (housing, food, healthcare, transport, childcare, taxes, …) of mean monthly sector costs cᵢ at time t. Flourishing F(t) = 1.25 · C(t).'],
+  ['Wage income', 'W(t) = w(t) · h · 52/12 · a', 'Gross monthly income: hourly wage w, hours per week h per adult, a adults working. The detector reads h = 40; baskets include taxes, so W is gross pay.'],
+  ['Gap', 'G(t) = C(t) − W(t)', 'Positive G is a shortfall that must be financed, transferred, worked extra, or gone without. The flourishing deficit is G_F(t) = F(t) − W(t).'],
+  ['Gap growth', 'dG/dt = dC/dt − dW/dt', 'The gap widens exactly when costs grow faster than wage income. A frozen wage floor (dW/dt = 0) under positive cost inflation guarantees dG/dt > 0.'],
+  ['Accumulated gap', '∫ G dt  (2015 → 2026)', 'The shaded area in the integral graph: cumulative dollars a full-time household had to find from somewhere other than the wage.'],
+  ['Debt dynamics', "D′ = max(G, 0) + r·D", 'Financing the gap: each month debt grows by the shortfall plus interest r on the stock. Closed form Dₙ = G·((1+r)ⁿ − 1)/r for constant G > 0.'],
+  ['Living wage', 'w* = C · 12 / (40 · 52 · a)', 'The hourly wage per adult at which G = 0 at 40 hrs/week. Flourishing wage w*_F = 1.25 · w*. Hours needed h* = C · 12 / (w · 52 · a).'],
+];
+---
+  <section class={hero}>
+    <p class={eyebrow}>Living-Cost Observatory · equations</p>
+    <h1 class={h1}>The gap, <em class={accent}>as mathematics</em></h1>
+    <p class={lead}>
+      Nothing here is metaphor. A basket sums, a wage multiplies, the difference
+      integrates, and debt compounds. The equations below are the whole detector —
+      and the lab at the bottom lets you move the levers yourself.
+    </p>
+    <LivingCostNav current="/living-cost/equations" />
+  </section>
+
+  <div class="mt-3 flex flex-col gap-3">
+    <section class={card} aria-label="Definitions">
+      <p class={eyebrow}>Definitions</p>
+      <h2 class={`${h2} mt-0.5`}>Seven equations, no hidden steps</h2>
+      <div class="mt-3 flex flex-col gap-3">
+        {eqs.map(([name, formula, note]) => (
+          <div class="min-w-0">
+            <p class="text-[12px] font-bold uppercase tracking-[0.12em] text-polis-gold">{name}</p>
+            <p class={`${eq} mt-1`}>{formula}</p>
+            <p class={`${body} ${muted} mt-1`}>{note}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class={card} aria-label="Feedback loops">
+      <p class={eyebrow}>Dynamics</p>
+      <h2 class={`${h2} mt-0.5`}>Why a static gap understates it: feedback</h2>
+      <p class={`${body} ${muted} mt-2`}>
+        G is not a constant subtracted from a life; it is a forcing term. Households close
+        it through channels — debt, deferred care, housing arrears, extra hours, going
+        without — and each channel degrades next month's capacity to earn or raises next
+        month's costs. Health, housing, and labour are the three big loops:
+      </p>
+      <div class="mt-2"><FeedbackDiagram client:load /></div>
+      <div class={`${grid2} mt-2`}>
+        <p class={`${body} ${muted}`}>
+          <strong class="text-polis-teal">Health loop.</strong> Skipped care and medication
+          convert cheap problems into expensive ones and cut the hours a body can sell:
+          C rises, W falls, G widens from both sides.
+        </p>
+        <p class={`${body} ${muted}`}>
+          <strong class="text-polis-rose">Housing loop.</strong> Arrears risk eviction;
+          eviction risks the job, the school, the address every form demands. Instability
+          is a cost multiplier disguised as a housing problem.
+        </p>
+        <p class={`${body} ${muted}`}>
+          <strong class="text-polis-gold">Labour loop.</strong> Extra hours close this
+          month's gap by spending rest and care capacity — the inputs to next month's
+          productivity, safety, and availability.
+        </p>
+        <p class={`${body} ${muted}`}>
+          <strong class="text-polis-gold">Debt loop.</strong> Interest is a new sector in
+          the basket that buys nothing: r·D added to C every month until the stock clears.
+        </p>
+      </div>
+    </section>
+
+    <section class={card} aria-label="Equilibrium and stability">
+      <p class={eyebrow}>Equilibrium &amp; stability</p>
+      <h2 class={`${h2} mt-0.5`}>When is the system at rest?</h2>
+      <div class="mt-2 flex flex-col gap-2">
+        <p class={eq}>Equilibrium: G* = 0 &nbsp;⇔&nbsp; W = C &nbsp;⇔&nbsp; w = w*</p>
+        <p class={`${body} ${muted}`}>
+          At G = 0 the household neither accumulates debt nor slack: a knife-edge, not a
+          resting place. The flourishing equilibrium G_F = 0 (W = 1.25·C) is the first
+          point with a buffer — savings absorb shocks instead of debt absorbing them.
+        </p>
+        <p class={eq}>Stability: dG/dt &lt; 0 near G* &nbsp;⇔&nbsp; wage growth &gt; cost growth</p>
+        <p class={`${body} ${muted}`}>
+          An equilibrium is stable only if perturbations decay. With feedback, a positive
+          gap raises future C (interest, deferred-care costs, instability) and lowers
+          future W (hours lost), so dG/dt picks up a term proportional to G itself —
+          the red region is <em>self-reinforcing</em>, not self-correcting. Indexing the
+          wage floor to cost growth (dW/dt = dC/dt) freezes G; closing it requires a
+          level shift in w, a level shift down in a big sector of C, or transfers that
+          enter W directly. The sensitivity lab prices each of those.
+        </p>
+      </div>
+    </section>
+
+    <section class={card} aria-label="Untenability theorem">
+      <p class={eyebrow}>Theorem, conditional</p>
+      <h2 class={`${h2} mt-0.5`}>The untenability theorem</h2>
+      <p class={`${body} ${muted} mt-2`}>
+        Stated with its axioms in the open, so it can be attacked at the axioms — which
+        is where honest argument belongs. It proves a conditional: <em>if</em> these hold,
+        a persistent positive gap cannot be a stable way of life.
+      </p>
+      <h3 class="mt-3 text-[14.5px] font-semibold">Axioms</h3>
+      <ol class={`${body} ${muted} mt-1 flex list-decimal flex-col gap-1.5 pl-5`}>
+        <li><strong class="text-[color:var(--polis-text)]">A1 — Basket floor.</strong> C(t) is a genuine minimum: spending below it means going without housing, food, care, or transport at a level that degrades health, housing stability, or employability.</li>
+        <li><strong class="text-[color:var(--polis-text)]">A2 — Bounded hours.</strong> Hours per week are bounded above (h ≤ h_max &lt; 168) by sleep, care duties, and the body; overtime at the floor wage is not guaranteed to be offered.</li>
+        <li><strong class="text-[color:var(--polis-text)]">A3 — Financing costs.</strong> Shortfalls financed by debt accrue interest r &gt; 0; shortfalls financed by going without accrue the feedback costs above. There is no free channel.</li>
+        <li><strong class="text-[color:var(--polis-text)]">A4 — No outside term.</strong> No transfers, pooling beyond the household, or informal income close the gap. (Where these exist, they enter W — the theorem then applies to the residual gap.)</li>
+      </ol>
+      <h3 class="mt-3 text-[14.5px] font-semibold">Claim</h3>
+      <p class={eq}>If G(t) ≥ g &gt; 0 persistently, then D(t) → ∞ or capacity → 0. No steady state exists.</p>
+      <h3 class="mt-3 text-[14.5px] font-semibold">Proof steps</h3>
+      <ol class={`${body} ${muted} mt-1 flex list-decimal flex-col gap-1.5 pl-5`}>
+        <li>Each month, the shortfall G must be covered by exactly the available channels: debt, extra hours, transfers, or going without (accounting identity).</li>
+        <li>By A4 transfers are zero; by A2 extra hours are bounded and, at wage w, close at most w·(h_max − 40)·52/12 — if G exceeds that, a residual g′ &gt; 0 remains every month.</li>
+        <li>The residual is split between debt and going without. Any share financed by debt obeys D′ = max(G,0) + rD with r &gt; 0 (A3), whose closed form Dₙ = G·((1+r)ⁿ − 1)/r grows without bound — exponential in n.</li>
+        <li>Any share taken as going without degrades health, housing, or labour capacity (A1 + feedback loops), raising future C or lowering future W, hence raising future G — the residual does not shrink on its own.</li>
+        <li>Therefore either debt diverges, capacity collapses toward the point where work itself fails, or an axiom breaks: the wage rises, a sector cost falls, transfers arrive, or the household dissolves/migrates. ∎</li>
+      </ol>
+      <p class={`${body} ${muted} mt-2`}>
+        The exits in step 5 are the policy menu, and they are all real: raise w to w*,
+        cut a big cᵢ (housing, childcare, healthcare, transport), add transfers to W, or
+        watch households exit by migration and dissolution — the exit that happens when
+        none of the others are chosen. What the theorem rules out is only the comfortable
+        story that a persistent red reading is a stable equilibrium people can simply
+        budget their way out of.
+      </p>
+    </section>
+
+    <section class={card} aria-label="Sensitivity lab">
+      <p class={eyebrow}>Sensitivity lab</p>
+      <h2 class={`${h2} mt-0.5`}>Move the levers, watch G and D</h2>
+      <p class={`${body} ${muted} mt-2`}>
+        Wage, rent, hours, household — and four policy-shaped scenarios. Every readout
+        recomputes live from the equations above, including the five-year debt path
+        D′ = max(G, 0) + rD against today's baseline.
+      </p>
+      <div class="mt-3"><SensitivityLab client:load /></div>
+    </section>
+  </div>

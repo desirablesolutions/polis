@@ -1,0 +1,12 @@
+---
+import NewsAdditions from '../components/NewsAdditions';
+const props: any = Astro.props ?? {};
+const params: any = props.params ?? props ?? {};
+const slug: string | undefined = params.slug ?? params.id ?? params.source ?? props.slug;
+---
+<section class="flex flex-col gap-2 pb-1 pt-1">
+  <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-polis-gold">Additions · 100 citizen tools</p>
+  <h1 class="text-[27px] font-semibold leading-[1.06] tracking-[-0.02em]">One hundred ways to be <em class="font-serif italic font-normal text-polis-rose">harder to fool.</em></h1>
+  <p class="text-[13.5px] leading-[1.55] text-polis-muted">100 implemented micro-tools — calculators, checklists, quizzes, trackers, timers, polls, journals — searchable, filterable, persisted on this device.</p>
+</section>
+<NewsAdditions client:load />

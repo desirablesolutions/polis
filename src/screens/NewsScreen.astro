@@ -1,0 +1,28 @@
+---
+import NewsExplorer from '../components/NewsExplorer';
+const props: any = Astro.props ?? {};
+const params: any = props.params ?? props ?? {};
+const slug: string | undefined = params.slug ?? params.id ?? params.source ?? props.slug;
+---
+<section class="flex flex-col gap-2 pb-1 pt-1">
+  <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-polis-gold">News · source ratings</p>
+  <h1 class="text-[27px] font-semibold leading-[1.06] tracking-[-0.02em]">Who to trust, <em class="font-serif italic font-normal text-polis-rose">and why.</em></h1>
+  <p class="text-[13.5px] leading-[1.55] text-polis-muted">24 sources rated on five published criteria — factuality, bias distance, ownership, corrections, sourcing — applied to left and right alike. Fox News is red/black-listed as propaganda under a labeled POLIS editorial classification, criteria shown.</p>
+</section>
+<nav class="flex flex-wrap gap-2 py-2 text-[12.5px] font-semibold">
+  <a class="rounded-full border border-polis-border px-3 py-1.5 hover:border-polis-rose" href="/news/sources">Sources</a>
+  <a class="rounded-full border border-polis-border px-3 py-1.5 hover:border-polis-rose" href="/news/criteria">Criteria</a>
+  <a class="rounded-full border border-polis-border px-3 py-1.5 hover:border-polis-rose" href="/news/ratings">Ratings table</a>
+  <a class="rounded-full border border-polis-border px-3 py-1.5 hover:border-polis-rose" href="/news/vote">Vote</a>
+  <a class="rounded-full border border-polis-border px-3 py-1.5 hover:border-polis-rose" href="/news/blindspot">Blindspot</a>
+  <a class="rounded-full border border-polis-border px-3 py-1.5 hover:border-polis-rose" href="/news/compare">Compare</a>
+</nav>
+<a href="/enemies" class="group flex items-center justify-between gap-3 rounded-2xl border border-polis-border bg-polis-surface px-4 py-3 hover:border-polis-rose">
+  <span class="flex flex-col gap-0.5">
+    <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-polis-gold">Enemies of the People · v0.7.0</span>
+    <span class="text-[14px] font-semibold leading-snug">When coverage names a culprit, check the case file</span>
+    <span class="text-[12.5px] leading-[1.5] text-polis-muted">Propaganda and capture leave receipts. Enemies of the People tracks the people and networks behind the stories — sourced, labeled, answerable.</span>
+  </span>
+  <span aria-hidden="true" class="text-polis-rose transition-transform group-hover:translate-x-0.5">→</span>
+</a>
+<NewsExplorer client:load />
